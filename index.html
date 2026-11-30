@@ -399,6 +399,43 @@ a.go.fbmail{display:inline-flex;align-items:center;text-decoration:none;min-heig
 .hb.sb{background:var(--mut)}
 .soonb{font:800 12px/1.2 "Noto Sans KR",sans-serif;color:var(--mut);text-align:right;letter-spacing:.06em}
 .quick{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
+.startc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px 16px;margin-top:10px;cursor:pointer;min-height:72px}
+.startc:hover{border-color:var(--bi)}
+.startc:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.startc svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--mut);stroke-width:1.8}
+.startc.gstart svg{stroke:none}
+.startc b{display:block;font-size:17px}
+.startc small{display:block;color:var(--mut);font-size:13.5px;margin-top:3px;line-height:1.45}
+.startc.gstart{border-color:var(--bi);background:color-mix(in srgb,var(--bi) 7%,var(--card))}
+.rec{font-style:normal;font-size:12px;background:var(--bi);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.gdone{background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;margin:0 0 10px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;border:2px solid var(--bi);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 18px;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;min-height:46px}
+.gbtn svg{width:22px;height:22px}
+.gbtn:hover{background:var(--soft)}
+.glogin{font-size:14px!important;font-weight:700;color:var(--bi)!important}
+
+/* 친구 */
+.tbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--bad);color:#fff;font:700 12px "Noto Sans KR",sans-serif;margin-left:6px;padding:0 6px}
+.frw{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;align-items:start}
+.frw .panel h3{margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.frwide{grid-column:1/-1}
+.frin{border-color:var(--bi)}
+.fcode{display:flex;align-items:center;gap:12px;margin:4px 0 8px}
+.fcode b{font:400 34px/1 "Black Han Sans",monospace;letter-spacing:.12em;color:var(--bi)}
+.frlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.frlist li{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+.frlist li.muted{border-style:dashed}
+.frn{flex:1;min-width:0}
+.frn b{font-size:16px}
+.frn small{display:block;font-size:13px;margin-top:2px}
+.frn small.onl{color:var(--ok);font-weight:700}
+.fra{display:flex;align-items:center;gap:8px;flex:none}
+.fra .go,.fra .ghost{min-height:40px;padding:6px 14px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line);flex:none}
+.dot.on{background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.frlock{max-width:640px}
+@media(max-width:480px){.frlist li{flex-wrap:wrap}.fra{width:100%;justify-content:flex-end}}
 @media(max-width:480px){.tabs{gap:2px}.tabs button{padding:10px 11px;font-size:15px}}
 
 .devp{text-align:center;padding:36px 20px;max-width:640px;margin:10px auto}
@@ -420,6 +457,8 @@ button.beta:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .admlogin{font-size:12px;color:var(--mut)}
 .glogin{font-size:13px;text-align:left}
 .gacct{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:480px){.crl{flex:1 1 100%}.crl div{flex-wrap:nowrap}}
 </style>
 </head>
 <body>
@@ -438,6 +477,7 @@ button.beta:focus-visible{outline:3px solid #fff;outline-offset:2px}
       <button role="tab" id="t-game" data-tab="game" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>게임</button>
       <button role="tab" id="t-board" data-tab="board" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M9 17h6v4H9zM7 21h10"/></svg>리더보드</button>
       <button role="tab" id="t-shop" data-tab="shop" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>상점</button>
+      <button role="tab" id="t-friends" data-tab="friends" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 13.3c.5-.2 1-.3 1.5-.3 2.5 0 4.5 2 4.5 4.5"/></svg>친구<span class="tbadge" id="frBadge" hidden></span></button>
       <button role="tab" id="t-admin" data-tab="admin" aria-selected="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>관리자</button>
     </nav>
   </div>
@@ -471,22 +511,34 @@ button.beta:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div class="try"><input class="inp" id="tryIn" placeholder="여기에 타이핑하면 장착한 타이핑 효과가 보여요" aria-label="효과 시험장" autocomplete="off"><button class="ghost" id="tryBurst" type="button">정답 이펙트 보기</button></div>
     <div id="shopBody"></div>
   </section>
+  <section id="v-friends" class="view" hidden><h2 style="margin:8px 0 12px">친구</h2><div id="friendsBody"></div></section>
   <section id="v-admin" class="view" hidden><h2 style="margin:8px 0 4px">관리자</h2><p class="muted" style="margin:0 0 12px">게임을 만든 계정에서만 보이는 화면이에요.</p><div id="adminBody"></div></section>
 </main>
 <footer class="credits"><div class="wrap crin"><div class="crt"><b>역사 연표 러시</b></div>
   <dl class="crl"><div><dt>제작</dt><dd>임윤찬</dd></div><div><dt>베타테스터</dt><dd>김이안</dd></div></dl>
-  <button class="ghost" type="button" data-open="fb">피드백 보내기</button><span class="gacct"><button class="ghost" type="button" id="admLogin" hidden>구글로 로그인</button><span id="gAcct" hidden><span class="muted">구글 계정으로 저장 중 · <b id="gMail"></b></span> <button class="lnk" type="button" id="gLogout">로그아웃</button></span></span></div></footer>
+  <button class="ghost" type="button" data-open="fb">피드백 보내기</button><span class="gacct"><button class="gbtn" type="button" id="admLogin" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>구글로 로그인 · 다른 기기에서도 기록 이어가기</button><span id="gAcct" hidden><span class="muted">구글 계정으로 저장 중 · <b id="gMail"></b></span> <button class="lnk" type="button" id="gLogout">로그아웃</button></span></span></div></footer>
 <div class="dlg" id="nick" hidden role="dialog" aria-modal="true" aria-labelledby="nickT">
   <form class="dlgbox" id="nf">
     <h2 id="nickT">어떻게 플레이할까요?</h2>
-    <p class="lbl" style="margin-top:4px">닉네임으로 플레이하기</p>
+    <div id="siteChoose" hidden>
+      <p class="muted" style="margin:0 0 12px">먼저 어떻게 시작할지 골라 주세요. 닉네임은 그다음에 정해요.</p>
+      <button class="startc gstart" type="button" id="gStart"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        <span><b>구글로 로그인 <em class="rec">추천</em></b><small>다른 기기·브라우저에서도 닉네임과 기록이 그대로 이어져요</small></span></button>
+      <button class="startc" type="button" id="guestStart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        <span><b>게스트로 시작</b><small>이 브라우저에만 저장돼요 · 나중에 구글로 로그인하면 기록을 옮길 수 있어요</small></span></button>
+      <p class="tip" style="margin-top:10px">카카오톡 안에서 열었다면 구글 로그인이 막혀요. 크롬이나 사파리로 열어 주세요.</p>
+    </div>
+    <div id="nickFields">
+    <p class="gdone" id="gDone" hidden></p>
+    <p class="lbl" style="margin-top:4px" id="nickLbl">닉네임으로 플레이하기</p>
     <p class="muted" id="nickSub" style="margin:0 0 10px">리더보드에 이 이름으로 올라가요. 이 브라우저에 저장돼 다음에도 이어져요.</p>
     <div class="af" style="margin-top:0"><input class="inp" id="nickIn" maxlength="12" placeholder="닉네임 2~12자" autocomplete="off" aria-label="닉네임"><button class="go" type="submit">시작</button></div>
     <p class="err" id="nickErr"></p>
+    </div>
     <div id="guestBox"><div class="or"><span>또는</span></div>
       <button class="ghost wide" type="button" id="guestBtn">게스트로 플레이하기</button>
       <p class="tip" style="text-align:center">게스트로 플레이하면 기록이 남지 않고, 상점 아이템도 유지되지 않아요.</p></div>
-    <div class="row" style="justify-content:space-between;align-items:center"><button class="lnk glogin" type="button" id="admLogin2" hidden>구글로 로그인하면 다른 기기에서도 기록이 이어져요</button><button class="ghost" type="button" id="nickCancel" style="margin-left:auto">닫기</button></div>
+    <div class="row" style="justify-content:space-between;align-items:center"><button class="lnk" type="button" id="backChoose" hidden>← 구글 로그인으로 바꾸기</button><button class="lnk glogin" type="button" id="admLogin2" hidden>구글로 로그인하면 다른 기기에서도 기록이 이어져요</button><button class="ghost" type="button" id="nickCancel" style="margin-left:auto">닫기</button></div>
   </form>
 </div>
 <div class="dlg" id="opt" hidden role="dialog" aria-modal="true" aria-labelledby="optT">
@@ -1161,7 +1213,7 @@ async function connect(){
     }catch(e){}
   }
   if(ON.ref)try{subAdmin()}catch(e){}
-  ON.state=!db?"off":(ON.ref&&ON.write!==false?"on":"ro");setMode();applyEq();showAdminTab();renderAll();
+  ON.state=!db?"off":(ON.ref&&ON.write!==false?"on":"ro");setMode();applyEq();showAdminTab();renderAll();if(SITE){const ft=$("#t-friends");if(ft)ft.hidden=false;startFriends()}
 }
 /* 리더보드 구독: Claude 판은 네 모드 모두, 사이트 판은 보고 있는 모드만 (하루 무료 읽기 한도를 아끼기 위해) */
 const BLIM=SITE?50:100,boardSubs=new Set();let t1=0;
@@ -1180,7 +1232,7 @@ function subscribe(){
   try{ON.db.doc("meta/config").onSnapshot(c=>{const d=c.exists?c.data()||{}:{};CONFIG={board:typeof d.board==="boolean"?d.board:null,fbmail:okMail(d.fbmail)?d.fbmail.slice(0,120):""};setMode();renderBoards();renderRecent();if(!run||run.phase==="over")renderPlay();else renderHud();if(tab==="admin"){renderAdminTop();renderAdminFb()}},()=>{})}catch(e){}
   t1=setTimeout(()=>{if(!MK.some(m=>ON.ok[m]))$("#boardNote").textContent="리더보드에 아직 연결되지 않았어요. 잠시 후 다시 확인해 주세요."},10000);
   if(SITE)subBoard(viewMode());else MK.forEach(subBoard);
-  ON.db.collection("players").orderBy("recentAt","desc").limit(6).onSnapshot(snap=>{ON.recent=snap.docs.filter(d=>d.exists).map(d=>{const x=d.data()||{};return{id:d.id,nick:typeof x.nick==="string"?x.nick.slice(0,12):"",s:Number(x.recentScore)||0,m:MK.includes(x.recentMode)?x.recentMode:"mod",at:Number(x.recentAt)||0}}).filter(r=>r.nick&&r.s>0);renderRecent()},()=>{});
+  ON.db.collection("players").orderBy("recentAt","desc").limit(6).onSnapshot(snap=>{ON.recent=snap.docs.filter(d=>d.exists).map(d=>{const x=d.data()||{};return{id:d.id,nick:typeof x.nick==="string"?x.nick.slice(0,12):"",title:titleOf(x),s:Number(x.recentScore)||0,m:MK.includes(x.recentMode)?x.recentMode:"mod",at:Number(x.recentAt)||0}}).filter(r=>r.nick&&r.s>0);renderRecent()},()=>{});
 }
 function setMode(){const m=$("#mode");if(ON.guest){m.innerHTML=`<span class="dot ro"></span><span>게스트로 플레이 중 · 기록과 상점 아이템이 저장되지 않아요 · <button class="lnk" data-open="nick" type="button">닉네임 만들기</button></span>`;return}const st=!ON.db?(ON.state==="connecting"?"connecting":"off"):(ON.ref&&ON.write!==false?"on":"ro");
   const bo=boardOpen(),txt={connecting:["","서버에 연결하는 중…"],on:["on",bo?"온라인 · 기록이 계정에 저장되고 모드별 리더보드가 실시간으로 갱신돼요.":"온라인 · 기록이 계정에 저장돼요 · 리더보드는 지금 개발 중이에요."],ro:["ro",SITE?"서버에 저장하지 못했어요 · 닉네임을 바꾸면 다시 저장돼요. 그동안 기록은 이 기기에 저장돼요.":bo?"리더보드는 볼 수 있지만 지금 권한으로는 점수를 올릴 수 없어요. 기록은 이 기기에만 저장돼요.":"기록은 이 기기에 저장돼요 · 리더보드는 지금 개발 중이에요."],off:["",SITE?"서버에 연결하지 못했어요 · 인터넷 연결을 확인해 주세요. 기록은 이 기기에 저장돼요.":bo?"오프라인 모드 · Claude에 로그인한 상태로 열면 공유 리더보드에 참여할 수 있어요. 기록은 이 기기에 저장돼요.":"오프라인 모드 · 기록은 이 기기에 저장돼요."]}[st];
@@ -1466,7 +1518,7 @@ const DEVTXT="리더보드는 지금 개발 중이에요. 그동안에도 내 �
 function renderMini(){const pr=$("#pRecent");if(pr)pr.hidden=!seeBoard();if(!seeBoard()){$("#miniSeg").innerHTML="";$("#miniBoard").innerHTML=`<li class="muted devli">${DEVTXT}</li>`;return}const m=viewMode();if(SITE)subBoard(m);$("#miniSeg").innerHTML=segHtml(m,"data-bm");const rows=boardRows(m).slice(0,10);
   $("#miniBoard").innerHTML=rows.length?rows.map((r,i)=>`<li class="${r.id===ON.uid?"mine":""}"><span class="rk">${i+1}</span><span class="nm">${esc(r.nick)}${r.title?` <span class="ttl">${esc(r.title)}</span>`:""}</span><span class="pt">${fmt(r.best)}</span></li>`).join(""):`<li class="muted">${ON.ok[m]?"첫 기록의 주인공이 되어 보세요":"이 기기 기록이 아직 없어요"}</li>`;
   if(!ON.ok[m]&&rows.length)$("#miniBoard").insertAdjacentHTML("beforeend",`<li class="muted" style="border:0">${ON.db?"공유 리더보드 연결 중…":"이 기기 기록만 보여요"}</li>`);if(!boardOpen())$("#miniBoard").insertAdjacentHTML("afterbegin",`<li class="admnote" style="display:block">관리자만 보여요 · 다른 사람에게는 개발 중</li>`)}
-function renderRecent(){if(!seeBoard())return;const rows=ON.recent.slice(0,6);$("#recent").innerHTML=rows.length?rows.map(r=>`<li><span class="nm">${esc(r.nick)} <span class="muted">${esc(MODES[r.m].n)}</span></span><span class="pt">${fmt(r.s)}</span><span class="muted" style="white-space:nowrap">${rel(r.at)}</span></li>`).join(""):`<li class="muted">${ON.db?"새 기록이 생기면 여기에 떠요":"온라인일 때 다른 사람 기록이 보여요"}</li>`}
+function renderRecent(){if(!seeBoard())return;const rows=ON.recent.slice(0,6);$("#recent").innerHTML=rows.length?rows.map(r=>`<li><span class="nm">${esc(r.nick)}${r.title?` <span class="ttl">${esc(r.title)}</span>`:""} <span class="muted">${esc(MODES[r.m].n)}</span></span><span class="pt">${fmt(r.s)}</span><span class="muted" style="white-space:nowrap">${rel(r.at)}</span></li>`).join(""):`<li class="muted">${ON.db?"새 기록이 생기면 여기에 떠요":"온라인일 때 다른 사람 기록이 보여요"}</li>`}
 let boardM=null;
 function renderBoard(){const dev=$("#boardDev"),main=$("#boardMain");if(dev&&main){dev.hidden=seeBoard();main.hidden=!seeBoard();
     if(!seeBoard()){dev.innerHTML=`<div class="panel devp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg><h2>리더보드 개발 중</h2><p>${DEVTXT}</p>${P.nick&&!ON.guest?`<p class="muted">내 최고 기록 · ${MK.map(k=>`${esc(MODES[k].n)} <b>${fmt(P[MODES[k].f])}</b>`).join(" · ")}</p>`:""}</div>`;return}
@@ -1494,12 +1546,19 @@ function demoType(s){const ti=$("#tryIn");if(!ti)return;clearTimeout(demoT);ti.v
   if(calm())toast("옵션에서 화면 효과를 ‘줄이기’로 해 두어서 움직임은 보이지 않아요");
   const step=()=>{if(!ON.preview&&P.eq.t!==s.k)return;ti.value=txt.slice(0,++i);ti.setSelectionRange(i,i);typeFx(ti,s.k);if(i<txt.length)demoT=setTimeout(step,120)};step()}
 /* ---------- 닉네임 · 옵션 ---------- */
-function openNick(){$("#guestBox").hidden=!!(P.nick&&!ON.guest);$("#nickCancel").hidden=!(P.nick);$("#nickT").textContent=P.nick&&!ON.guest?"닉네임 바꾸기":"어떻게 플레이할까요?";$("#nickSub").textContent=SITE?"리더보드에 이 이름으로 올라가요. 이 브라우저에 저장돼 다음에도 이어져요.":ON.db?"리더보드에 이 이름으로 올라가요. Claude 계정과 이 기기에 저장돼 다음에도 이어져요.":"리더보드에 이 이름으로 올라가요. 지금은 Claude에 로그인되어 있지 않아 이 기기에만 저장돼요.";$("#nick").hidden=false;$("#nickIn").value=ON.guest?"":P.nick||"";$("#nickErr").textContent="";setTimeout(()=>$("#nickIn").focus(),30)}
+/* 사이트 판: ① 구글 로그인 / 게스트 중 고르기 → ② 닉네임 정하기 */
+let nickStep="";
+function setNickStep(st){nickStep=st;const ch=st==="choose";$("#siteChoose").hidden=!ch;$("#nickFields").hidden=ch;$("#nickT").textContent=ch?"어떻게 시작할까요?":P.nick&&!ON.guest?"닉네임 바꾸기":"닉네임을 정해 주세요";
+  const g=$("#gDone");g.hidden=!(SITE&&!ch&&ON.gacct&&!P.nick);if(!g.hidden)g.textContent=`구글 계정(${ON.gacct.email})으로 로그인했어요. 이제 닉네임만 정하면 돼요.`;
+  $("#nickLbl").hidden=SITE;$("#backChoose").hidden=!(SITE&&!ch&&!ON.gacct&&!P.nick);$("#admLogin2").hidden=!(SITE&&!ch&&!ON.gacct&&P.nick);
+  if(!ch)setTimeout(()=>$("#nickIn").focus(),30);else setTimeout(()=>$("#gStart").focus(),30)}
+function openNick(){$("#guestBox").hidden=SITE||!!(P.nick&&!ON.guest);$("#nickCancel").hidden=!(P.nick);$("#nickT").textContent=P.nick&&!ON.guest?"닉네임 바꾸기":"어떻게 플레이할까요?";$("#nickSub").textContent=SITE?"리더보드에 이 이름으로 올라가요. 이 브라우저에 저장돼 다음에도 이어져요.":ON.db?"리더보드에 이 이름으로 올라가요. Claude 계정과 이 기기에 저장돼 다음에도 이어져요.":"리더보드에 이 이름으로 올라가요. 지금은 Claude에 로그인되어 있지 않아 이 기기에만 저장돼요.";$("#nick").hidden=false;$("#nickIn").value=ON.guest?"":P.nick||"";$("#nickErr").textContent="";if(SITE)setNickStep(!P.nick&&!ON.gacct&&!siteGuestChosen()?"choose":"nick");setTimeout(()=>$("#nickIn").focus(),30)}
 function closeNick(){$("#nick").hidden=true}
+const siteGuestChosen=()=>LS.get("hxr.start")==="guest";
 function enterGuest(){ON.guest=true;P=DEF();P.nick="게스트";closeNick();setMode();renderAll();toast("게스트로 시작해요 · 기록과 아이템은 저장되지 않아요")}
 async function submitNick(){const v=$("#nickIn").value.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯]/g,"").replace(/\s+/g," ").trim();
   if(v.length<2||v.length>12){$("#nickErr").textContent="2~12자로 정해 주세요.";return}
-  if(SITE&&!ON.owner&&RESERVED_NICKS.includes(v)){$("#nickErr").textContent="이 닉네임은 쓸 수 없어요. 관리자라면 아래 ‘구글로 로그인’을 먼저 눌러 주세요.";return}
+  if(SITE&&!ON.owner&&RESERVED_NICKS.includes(v)){$("#nickErr").textContent="이 닉네임은 쓸 수 없어요. 관리자라면 구글로 로그인한 뒤에 정해 주세요.";return}
   if(ON.db&&v!==P.nick){try{const s=await ON.db.collection("players").where("nick","==",v).limit(3).get();if(s.docs.some(d=>d.exists&&d.id!==ON.uid)){$("#nickErr").textContent="이미 누가 쓰고 있는 닉네임이에요.";return}}catch(e){}}
   const first=!P.nick||ON.guest;if(ON.guest){ON.guest=false;setMode()}P.nick=v;nickTouched=true;if(SITE&&ON.write===false&&ON.ref){ON.write=undefined;setMode()}save();closeNick();MK.forEach(upsertMe);renderAll();toast(first?`환영해요, ${v}님!`:`닉네임을 ${v}(으)로 바꿨어요`)}
 function renderOpt(){const S=spdOf(P.opt.spd);for(const b of document.querySelectorAll("#optSpd button"))b.setAttribute("aria-pressed",String(b.dataset.spd===P.opt.spd));$("#spdDesc").textContent=`${S.n}: 키워드 ${S.t}초 · O/X ${S.o}초에서 시작하고, 답이나 문장이 길면 시간이 더 붙어요. 점수 ×${S.m}${run&&run.phase!=="over"?" · 다음 문제부터 적용":""}`;for(const b of document.querySelectorAll("#optAdv button"))b.setAttribute("aria-pressed",String(b.dataset.adv===P.opt.adv));for(const b of document.querySelectorAll("#optSec button"))b.setAttribute("aria-pressed",String(+b.dataset.sec===P.opt.sec));for(const b of document.querySelectorAll("#optFx button"))b.setAttribute("aria-pressed",String(b.dataset.fx===P.opt.fx))}
@@ -1546,7 +1605,7 @@ function applyCmds(cmds){if(ON.guest||!P.nick)return;let ch=false;
 /* ---------- 관리자 화면 (게임을 만든 계정에서만 보임) ---------- */
 const isAdmin=()=>!!(ON.owner&&ON.db);
 let admPlayers=[],admSub=false,admOpen=null;
-function showAdminTab(){const b=$("#t-admin");if(b)b.hidden=!isAdmin();for(const al of [$("#admLogin"),$("#admLogin2")])if(al)al.hidden=!SITE||!!ON.gacct;const ga=$("#gAcct");if(ga){ga.hidden=!(SITE&&ON.gacct);if(SITE&&ON.gacct)$("#gMail").textContent=ON.gacct.email}if(isAdmin())admSubPlayers()}
+function showAdminTab(){const b=$("#t-admin");if(b)b.hidden=!isAdmin();const al=$("#admLogin");if(al)al.hidden=!SITE||!!ON.gacct;if(SITE&&!$("#nick").hidden)setNickStep(ON.gacct||P.nick||siteGuestChosen()?"nick":"choose");const ga=$("#gAcct");if(ga){ga.hidden=!(SITE&&ON.gacct);if(SITE&&ON.gacct)$("#gMail").textContent=ON.gacct.email}if(isAdmin())admSubPlayers()}
 function admSubPlayers(){if(admSub||!isAdmin())return;admSub=true;
   ON.db.collection("players").orderBy("lastAt","desc").limit(300).onSnapshot(s=>{admPlayers=s.docs.filter(d=>d.exists).map(d=>({id:d.id,d:d.data()||{}}));if(tab==="admin")renderAdminList()},()=>{toast("플레이어 목록을 불러오지 못했어요")})}
 const ADMICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>';
@@ -1673,9 +1732,93 @@ function renderAdminFb(){const l=$("#admFb");if(!l)return;const mi=$("#fbMailIn"
   l.innerHTML=fbAll.length?fbAll.slice(0,60).map(e=>`<li><div class="fbh"><span class="fbk fbk-${FBK[e.k]?e.k:"etc"}">${FBK[e.k]||"기타"}</span><b></b><small class="muted">${esc(rel(Number(e.at)||0))}</small></div><p class="fbt"></p>${e.q?`<p class="fbq"></p>`:""}</li>`).join(""):`<li class="muted">아직 모인 피드백이 없어요</li>`;
   [...l.children].forEach((li,i)=>{const e=fbAll[i];if(!e)return;li.querySelector("b").textContent=e.nick||"(이름 없음)";li.querySelector(".fbt").textContent=e.t;const q=li.querySelector(".fbq");if(q)q.textContent="관련 문제 · "+e.q})}
 
+/* ---------- 친구 (사이트 판 · 구글 로그인 사용자) ----------
+   fcodes/<코드>      : 친구 코드 → 주인 uid
+   friendships/<a_b>  : 두 사람의 관계 하나 (members[a,b] 정렬, from→to 신청, status pending|ok)
+   presence/<uid>     : 접속 신호 (1분마다 시각만 기록) */
+const FR={on:false,code:"",docs:[],first:true,info:{},pres:{},got:{},hb:0,poll:0,busy:false};
+const canFriend=()=>SITE&&!!ON.db&&!!ON.uid&&!!ON.gacct;
+const CODEA="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",FRMAX=50;
+const pairOf=(a,b)=>a<b?[a,b]:[b,a];
+const otherOf=d=>d.members&&d.members[0]===ON.uid?d.members[1]:d.members?d.members[0]:"";
+function newCode(){let s="";for(let i=0;i<6;i++)s+=CODEA[Math.floor(Math.random()*CODEA.length)];return s}
+async function ensureCode(){if(FR.code)return FR.code;
+  try{const q=await ON.db.collection("fcodes").where("uid","==",ON.uid).limit(1).get();if(q.docs.length){FR.code=q.docs[0].id;return FR.code}}catch(e){}
+  for(let t=0;t<6;t++){const c=newCode(),r=ON.db.doc("fcodes/"+c);try{const s=await r.get();if(s.exists)continue;await r.set({uid:ON.uid,at:Date.now()});FR.code=c;return c}catch(e){}}
+  return""}
+function heartbeat(){if(canFriend())ON.db.doc("presence/"+ON.uid).set({at:Date.now()}).catch(()=>{})}
+function startFriends(){if(FR.on||!canFriend())return;FR.on=true;
+  ensureCode().then(()=>{if(tab==="friends")renderFriends()});
+  ON.db.collection("friendships").where("members","array-contains",ON.uid).onSnapshot(s=>{
+      const before=new Set(FR.docs.map(d=>d.id+":"+d.status));
+      FR.docs=s.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},d.data()||{})).filter(d=>Array.isArray(d.members)&&d.members.length===2);
+      if(!FR.first)for(const d of FR.docs){if(before.has(d.id+":"+d.status))continue;const n=frNick(otherOf(d),d);
+        if(d.status==="pending"&&d.to===ON.uid)toast(`${n}님이 친구 신청을 보냈어요`);else if(d.status==="ok"&&d.from===ON.uid)toast(`${n}님이 친구 신청을 수락했어요`)}
+      FR.first=false;loadFriendInfo(false);renderFriendBadge();if(tab==="friends")renderFriends()},
+    ()=>{if(tab==="friends")renderFriends()});
+  heartbeat();FR.hb=setInterval(()=>{if(document.visibilityState==="visible")heartbeat()},60000);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")heartbeat()})}
+function frNick(uid,d){const i=FR.info[uid];return i&&i.nick?i.nick:d&&d.nicks&&typeof d.nicks[uid]==="string"?d.nicks[uid]:"(이름 없음)"}
+/* 친구들의 닉네임·칭호·점수(players)와 접속 시각(presence)을 1분에 한 번만 새로 읽는다 */
+async function loadFriendInfo(force){if(!canFriend())return;const now=Date.now(),ids=[...new Set(FR.docs.map(otherOf))].filter(u=>u&&(force||!(FR.got[u]>now-60000)));if(!ids.length)return;
+  ids.forEach(u=>FR.got[u]=now);
+  await Promise.all(ids.map(async u=>{try{const s=await ON.db.doc("players/"+u).get();if(s.exists){const x=s.data()||{};FR.info[u]={nick:typeof x.nick==="string"?x.nick.slice(0,12):"",title:titleOf(x),x}}}catch(e){}
+    try{const p=await ON.db.doc("presence/"+u).get();FR.pres[u]=p.exists?Number((p.data()||{}).at)||0:0}catch(e){}}));
+  if(tab==="friends")renderFriends()}
+function renderFriendBadge(){const b=$("#frBadge");if(!b)return;const n=FR.docs.filter(d=>d.status==="pending"&&d.to===ON.uid).length;b.hidden=!n;b.textContent=n}
+const GSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+function onlineTxt(u){const at=FR.pres[u]||0;if(!at)return["","접속 기록 없음"];const ago=Date.now()-at;return ago<150000?["on","지금 접속 중"]:["",`${rel(at)} 접속`]}
+function frRow(d,kind){const u=otherOf(d),n=frNick(u,d),i=FR.info[u],t=i&&i.title?`<span class="ttl">${esc(i.title)}</span>`:"";
+  if(kind==="in")return`<li><span class="frn"><b>${esc(n)}</b>${t}<small class="muted">${esc(rel(Number(d.at)||0))} 신청</small></span><span class="fra"><button class="go" type="button" data-fracc="${esc(d.id)}">수락</button><button class="ghost" type="button" data-frdel="${esc(d.id)}" data-frmsg="거절했어요">거절</button></span></li>`;
+  if(kind==="out")return`<li><span class="frn"><b>${esc(n)}</b>${t}<small class="muted">수락을 기다리는 중</small></span><span class="fra"><button class="ghost" type="button" data-frdel="${esc(d.id)}" data-frmsg="신청을 취소했어요">취소</button></span></li>`;
+  const [on,ot]=onlineTxt(u),x=i&&i.x||{};
+  return`<li><span class="dot ${on}" aria-hidden="true"></span><span class="frn"><b>${esc(n)}</b>${t}<small class="${on?"onl":"muted"}">${ot}</small><small class="muted">${MK.map(m=>`${esc(MODES[m].n)} ${fmt(Number(x[MODES[m].f])||0)}`).join(" · ")}</small></span>
+    <span class="fra"><button class="go" type="button" data-frduel="${esc(u)}">대결 신청</button><button class="lnk" type="button" data-frrm="${esc(d.id)}">삭제</button></span></li>`}
+function renderFriends(){const host=$("#friendsBody");if(!host)return;
+  if(!SITE||!ON.db){host.innerHTML=`<section class="panel"><p class="muted">친구 기능은 사이트에 접속해 있을 때 쓸 수 있어요.</p></section>`;return}
+  if(!ON.gacct){host.innerHTML=`<section class="panel frlock"><h3>친구는 구글 로그인 후에 쓸 수 있어요</h3><p>게스트 기록은 브라우저 기록을 지우면 사라지는데, 그러면 친구 목록도 같이 사라지기 때문이에요. 구글로 로그인하면 지금까지의 기록은 그대로 이어져요.</p><button class="gbtn" type="button" id="admLogin3">${GSVG}구글로 로그인하고 친구 기능 쓰기</button></section>`;return}
+  const inc=FR.docs.filter(d=>d.status==="pending"&&d.to===ON.uid),out=FR.docs.filter(d=>d.status==="pending"&&d.from===ON.uid),ok=FR.docs.filter(d=>d.status==="ok");
+  ok.sort((a,b)=>(FR.pres[otherOf(b)]||0)-(FR.pres[otherOf(a)]||0));
+  host.innerHTML=`<div class="frw">
+   <section class="panel"><h3>내 친구 코드</h3><div class="fcode"><b>${FR.code?esc(FR.code):"만드는 중…"}</b>${FR.code?`<button class="ghost" type="button" id="frCopy">복사</button>`:""}</div><p class="muted">친구에게 이 코드를 알려 주면 친구 신청을 받을 수 있어요.</p></section>
+   <section class="panel"><h3>친구 추가</h3><form class="af" id="frAddF" autocomplete="off"><input class="inp" id="frIn" maxlength="12" placeholder="친구 코드 6자리 또는 닉네임"><button class="go" type="submit">신청</button></form><p class="err" id="frErr" aria-live="polite"></p><p class="muted" style="margin:0">친구는 ${FRMAX}명까지 둘 수 있어요. 상대도 구글로 로그인한 사람이어야 해요.</p></section>
+   ${inc.length?`<section class="panel frwide frin"><h3>받은 친구 신청 ${inc.length}</h3><ul class="frlist">${inc.map(d=>frRow(d,"in")).join("")}</ul></section>`:""}
+   <section class="panel frwide"><h3>친구 ${ok.length}명 <button class="lnk" type="button" id="frRefresh">새로 고침</button></h3><ul class="frlist">${ok.length?ok.map(d=>frRow(d,"ok")).join(""):`<li class="muted">아직 친구가 없어요. 친구 코드로 신청해 보세요.</li>`}</ul></section>
+   ${out.length?`<section class="panel frwide"><h3>보낸 신청 ${out.length}</h3><ul class="frlist">${out.map(d=>frRow(d,"out")).join("")}</ul></section>`:""}
+  </div>`}
+function frErr(t){const e=$("#frErr");if(e)e.textContent=t;else toast(t)}
+/* 코드나 닉네임으로 상대를 찾아 신청한다. 상대가 먼저 나에게 신청했으면 바로 수락 */
+async function addFriend(raw){if(FR.busy||!canFriend())return;const v=String(raw||"").replace(/\s+/g,"").trim();if(!v){frErr("친구 코드나 닉네임을 적어 주세요.");return}
+  FR.busy=true;frErr("");
+  try{let uid="";const code=v.toUpperCase();
+    if(/^[A-Z2-9]{6}$/.test(code)){const s=await ON.db.doc("fcodes/"+code).get();if(s.exists)uid=(s.data()||{}).uid||""}
+    if(!uid){const q=await ON.db.collection("players").where("nick","==",String(raw).trim()).limit(3).get();const hit=q.docs.find(d=>d.exists&&d.id!==ON.uid);
+      if(hit){const c=await ON.db.collection("fcodes").where("uid","==",hit.id).limit(1).get();if(!c.docs.length){frErr("이 사람은 아직 구글로 로그인하지 않아서 친구 신청을 받을 수 없어요.");return}uid=hit.id}}
+    if(!uid){frErr("그 코드나 닉네임의 사람을 찾지 못했어요.");return}
+    if(uid===ON.uid){frErr("내 코드예요. 친구의 코드를 적어 주세요.");return}
+    const [a,b]=pairOf(ON.uid,uid),id=a+"_"+b,ex=FR.docs.find(d=>d.id===id);
+    if(ex){if(ex.status==="ok"){frErr("이미 친구예요.");return}if(ex.to===ON.uid){await acceptFriend(id);return}frErr("이미 신청을 보냈어요. 수락을 기다려 주세요.");return}
+    if(FR.docs.length>=FRMAX){frErr(`친구와 신청은 합쳐서 ${FRMAX}개까지예요.`);return}
+    let theirNick="";try{const p=await ON.db.doc("players/"+uid).get();if(p.exists)theirNick=String((p.data()||{}).nick||"").slice(0,12)}catch(e){}
+    await ON.db.doc("friendships/"+id).set({members:[a,b],from:ON.uid,to:uid,status:"pending",at:Date.now(),nicks:{[ON.uid]:P.nick||"",[uid]:theirNick}});
+    const i=$("#frIn");if(i)i.value="";toast(`${theirNick||"상대"}님에게 친구 신청을 보냈어요`)}
+  catch(e){frErr("신청하지 못했어요. 잠시 뒤 다시 해 주세요.")}
+  finally{FR.busy=false}}
+async function acceptFriend(id){const d=FR.docs.find(x=>x.id===id);if(!d)return;
+  try{await ON.db.doc("friendships/"+id).update({status:"ok",at:Date.now(),nicks:Object.assign({},d.nicks||{},{[ON.uid]:P.nick||""})});toast(`${frNick(otherOf(d),d)}님과 친구가 됐어요`)}catch(e){toast("수락하지 못했어요")}}
+async function dropFriend(id,msg){try{await ON.db.doc("friendships/"+id).delete();if(msg)toast(msg)}catch(e){toast("처리하지 못했어요")}}
+function friendsClick(t){
+  if(t.id==="frCopy"){const c=FR.code;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(()=>toast("친구 코드를 복사했어요")).catch(()=>toast(`내 친구 코드: ${c}`));return true}
+  if(t.id==="frRefresh"){loadFriendInfo(true);toast("친구 상태를 새로 불러왔어요");return true}
+  if(t.dataset.fracc){acceptFriend(t.dataset.fracc);return true}
+  if(t.dataset.frdel){dropFriend(t.dataset.frdel,t.dataset.frmsg||"");return true}
+  if(t.dataset.frrm){if(!armed(t,"삭제","정말 삭제할까요?"))return true;dropFriend(t.dataset.frrm,"친구를 삭제했어요");return true}
+  if(t.dataset.frduel){toast("친구와 친선전은 다음 업데이트에서 열려요!");return true}
+  return false}
+
 /* ---------- 탭 · 이벤트 ---------- */
 setInterval(()=>{if(tab==="admin")renderAdminTop()},30000);
-function setTab(t){tab=t;for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",String(b.dataset.tab===t));for(const v of["game","board","shop","admin"])$("#v-"+v).hidden=v!==t;if(t==="shop")renderShop();if(t==="admin")renderAdmin();if(t==="board")renderBoard();if(t==="game"&&run&&run.phase==="q"){const a=$("#ans");if(a&&matchMedia("(pointer:fine)").matches)a.focus({preventScroll:true})}}
+function setTab(t){tab=t;for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",String(b.dataset.tab===t));for(const v of["game","board","shop","friends","admin"])$("#v-"+v).hidden=v!==t;clearInterval(FR.poll);if(t==="friends"){renderFriends();loadFriendInfo(false);FR.poll=setInterval(()=>loadFriendInfo(true),60000)}if(t==="shop")renderShop();if(t==="admin")renderAdmin();if(t==="board")renderBoard();if(t==="game"&&run&&run.phase==="q"){const a=$("#ans");if(a&&matchMedia("(pointer:fine)").matches)a.focus({preventScroll:true})}}
 function renderAll(){renderMe();renderPlay();renderBoards();renderRecent();if(tab==="shop")renderShop()}
 const dlgOpen=()=>!$("#nick").hidden||!$("#opt").hidden||!$("#betaDlg").hidden||!$("#fbDlg").hidden;
 let betaFrom=null;
@@ -1684,15 +1827,19 @@ function closeBeta(){$("#betaDlg").hidden=true;if(betaFrom&&betaFrom.focus)betaF
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")return closeBeta();if(e.target&&e.target.id==="fbDlg")return closeFb();const t=e.target.closest("button");if(!t)return;
   if(t.id==="noticeX"){LS.set(NDKEY,NOTICE.id);renderNotice();return}
   if(adminClick(t))return;
+  if(friendsClick(t))return;
   if(t.dataset.tab){if(t.dataset.bbm)boardM=t.dataset.bbm;return setTab(t.dataset.tab)}
   if(t.dataset.open==="fb")return openFb("bug",false);if(t.dataset.open==="fbq")return openFb("q",true);
   if(t.dataset.fk){fbKind=t.dataset.fk;renderFbKind();return}if(t.id==="fbCancel")return closeFb();if(t.id==="fbCopy")return copyFb();
   if(t.dataset.soon){toast("온라인 1대1은 사이트 정식 출시 후에 열릴 예정이에요");return}
   if(t.dataset.open==="opt")return openOpt();if(t.dataset.open==="nick")return openNick();
   if(t.dataset.adv)return setOpt("adv",t.dataset.adv);if(t.dataset.spd)return setOpt("spd",t.dataset.spd);if(t.dataset.sec)return setOpt("sec",+t.dataset.sec);if(t.dataset.fx)return setOpt("fx",t.dataset.fx);
-  if(t.id==="admLogin"||t.id==="admLogin2"){if(typeof window.__fbGoogleLogin!=="function"){toast("서버에 연결된 뒤에 다시 눌러 주세요");return}t.disabled=true;
+  if(t.id==="admLogin"||t.id==="admLogin2"||t.id==="admLogin3"){if(typeof window.__fbGoogleLogin!=="function"){toast("서버에 연결된 뒤에 다시 눌러 주세요");return}t.disabled=true;
     window.__fbGoogleLogin().catch(err=>{t.disabled=false;const c=err&&err.code||"";if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;
       toast(c==="auth/popup-blocked"?"팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요":"구글 로그인을 하지 못했어요. 카카오톡 안에서 열었다면 크롬이나 사파리로 열어 주세요")});return}
+  if(t.id==="gStart"){t.disabled=true;if(typeof window.__fbGoogleLogin!=="function"){t.disabled=false;toast("서버에 연결된 뒤에 다시 눌러 주세요");return}window.__fbGoogleLogin().catch(err=>{t.disabled=false;const c=err&&err.code||"";if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;toast(c==="auth/popup-blocked"?"팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요":"구글 로그인을 하지 못했어요. 카카오톡 안에서 열었다면 크롬이나 사파리로 열어 주세요")});return}
+  if(t.id==="guestStart"){LS.set("hxr.start","guest");setNickStep("nick");return}
+  if(t.id==="backChoose"){LS.set("hxr.start","");setNickStep("choose");return}
   if(t.id==="gLogout"){if(!armed(t,"로그아웃","정말 로그아웃할까요? 한 번 더"))return;if(typeof window.__fbLogout==="function")window.__fbLogout();return}
   if(t.id==="betaBtn")return openBeta();if(t.id==="betaOk")return closeBeta();
   if(t.id==="optClose")return closeOpt();
@@ -1717,7 +1864,7 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")retur
   if(t.dataset.del){if(!t.classList.contains("arm")){t.classList.add("arm");t.textContent="정말 삭제";setTimeout(()=>{t.classList.remove("arm");t.textContent="삭제"},3000);return}
     const m=boardM||viewMode();admWipe(t.dataset.del,[m]);return}
 });
-document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="fbf"){submitFb();return}if(adminSubmit(e.target))return;if(e.target.id==="af"){const v=$("#ans").value;if(!v.trim())return;if(run)run.kb=true;answer(v)}if(e.target.id==="nf")submitNick()});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="fbf"){submitFb();return}if(e.target.id==="frAddF"){addFriend($("#frIn").value);return}if(adminSubmit(e.target))return;if(e.target.id==="af"){const v=$("#ans").value;if(!v.trim())return;if(run)run.kb=true;answer(v)}if(e.target.id==="nf")submitNick()});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){if(!$("#fbDlg").hidden)return closeFb();if(!$("#betaDlg").hidden)return closeBeta();if(!$("#opt").hidden)return closeOpt();if(!$("#nick").hidden&&P.nick)return closeNick()}
   if(dlgOpen()||tab!=="game"||!run)return;
