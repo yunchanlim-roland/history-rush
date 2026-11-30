@@ -418,6 +418,8 @@ button.beta:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .beta.static{vertical-align:.15em;margin:0 6px 0 0;cursor:default;box-shadow:none}
 .betawarn{background:color-mix(in srgb,var(--gold) 20%,transparent);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;line-height:1.55}
 .admlogin{font-size:12px;color:var(--mut)}
+.glogin{font-size:13px;text-align:left}
+.gacct{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -473,7 +475,7 @@ button.beta:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </main>
 <footer class="credits"><div class="wrap crin"><div class="crt"><b>역사 연표 러시</b></div>
   <dl class="crl"><div><dt>제작</dt><dd>임윤찬</dd></div><div><dt>베타테스터</dt><dd>김이안</dd></div></dl>
-  <button class="ghost" type="button" data-open="fb">피드백 보내기</button><button class="lnk admlogin" type="button" id="admLogin" hidden>관리자 로그인</button></div></footer>
+  <button class="ghost" type="button" data-open="fb">피드백 보내기</button><span class="gacct"><button class="ghost" type="button" id="admLogin" hidden>구글로 로그인</button><span id="gAcct" hidden><span class="muted">구글 계정으로 저장 중 · <b id="gMail"></b></span> <button class="lnk" type="button" id="gLogout">로그아웃</button></span></span></div></footer>
 <div class="dlg" id="nick" hidden role="dialog" aria-modal="true" aria-labelledby="nickT">
   <form class="dlgbox" id="nf">
     <h2 id="nickT">어떻게 플레이할까요?</h2>
@@ -484,7 +486,7 @@ button.beta:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div id="guestBox"><div class="or"><span>또는</span></div>
       <button class="ghost wide" type="button" id="guestBtn">게스트로 플레이하기</button>
       <p class="tip" style="text-align:center">게스트로 플레이하면 기록이 남지 않고, 상점 아이템도 유지되지 않아요.</p></div>
-    <div class="row" style="justify-content:space-between;align-items:center"><button class="lnk admlogin" type="button" id="admLogin2" hidden>관리자 로그인</button><button class="ghost" type="button" id="nickCancel" style="margin-left:auto">닫기</button></div>
+    <div class="row" style="justify-content:space-between;align-items:center"><button class="lnk glogin" type="button" id="admLogin2" hidden>구글로 로그인하면 다른 기기에서도 기록이 이어져요</button><button class="ghost" type="button" id="nickCancel" style="margin-left:auto">닫기</button></div>
   </form>
 </div>
 <div class="dlg" id="opt" hidden role="dialog" aria-modal="true" aria-labelledby="optT">
@@ -536,7 +538,7 @@ window.__SITE=true;
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInAnonymously,GoogleAuthProvider,linkWithPopup,signInWithPopup} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInAnonymously,GoogleAuthProvider,linkWithPopup,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import {getFirestore,doc,collection,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,limit,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const firebaseConfig={
   apiKey:"AIzaSyDjCN0lota1WiD1b7NBrNKFflVNrJcHWis",
@@ -565,13 +567,24 @@ try{
   let owner=null;
   /* 관리자 판별: 보안 규칙이 관리자 메일에게만 admin/check 읽기를 허용한다 */
   const user={id:async()=>auth.currentUser?auth.currentUser.uid:null,can:async()=>true,
+    /* 구글로 로그인한 상태면 메일 주소, 익명이면 null */
+    google:async()=>{const u=auth.currentUser;return u&&!u.isAnonymous?{email:u.email||"",name:u.displayName||""}:null},
     isOwner:async()=>{if(owner!==null)return owner;const u=auth.currentUser;if(!u||u.isAnonymous)return owner=false;try{await getDoc(doc(fs,"admin/check"));owner=true}catch(e){owner=false}return owner}};
   api={db:{doc:dref,collection:p=>qb(p,[])},user};
-  /* 관리자 로그인: 지금 익명 계정에 구글 계정을 이어 붙여 기록을 그대로 유지한다 */
-  window.__fbAdminLogin=async()=>{const p=new GoogleAuthProvider();const u=auth.currentUser;
-    if(u&&u.isAnonymous){try{await linkWithPopup(u,p)}catch(e){if(["auth/credential-already-in-use","auth/email-already-in-use","auth/provider-already-linked"].includes(e.code))await signInWithPopup(auth,p);else throw e}}
+  /* 구글 로그인 (모든 사람): 지금 익명 계정에 구글을 이어 붙여 기록을 그대로 유지한다.
+     이미 다른 기기에서 그 구글 계정을 쓰고 있었다면 그 계정으로 바꾸고,
+     이 기기에서 익명으로 쌓은 기록은 새로 고친 뒤 합친다 (익명 기록 문서는 지워서 리더보드 중복을 막음) */
+  window.__fbGoogleLogin=async()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});const u=auth.currentUser;
+    if(u&&u.isAnonymous){try{await linkWithPopup(u,p)}catch(e){
+      if(["auth/credential-already-in-use","auth/email-already-in-use","auth/provider-already-linked"].includes(e.code)){
+        const old=u.uid;try{sessionStorage.setItem("hxr.mergeFrom",old)}catch(_){}
+        try{await deleteDoc(doc(fs,"players/"+old))}catch(_){}
+        await signInWithPopup(auth,p)}else throw e}}
     else await signInWithPopup(auth,p);
     await auth.currentUser.getIdToken(true);location.reload()};
+  window.__fbAdminLogin=window.__fbGoogleLogin;
+  /* 로그아웃: 이 브라우저의 기록 사본도 지우고 처음 화면으로 (학교 공용 컴퓨터 대비) */
+  window.__fbLogout=async()=>{await signOut(auth);try{for(const k of Object.keys(localStorage))if(k.indexOf("hxr.")>=0)localStorage.removeItem(k)}catch(_){}location.reload()};
 }catch(e){console.error("Firebase 연결 실패",e);api=null}
 window.__fbResolve(api);
 </script>
@@ -1119,7 +1132,7 @@ function pushLocal(m,s){if(ON.guest)return;const h=(LS.get(HKEY)||[]).filter(Boo
 function use(name){try{if(!window.claude||typeof window.claude.use!=="function")return Promise.resolve(null);return Promise.race([Promise.resolve(window.claude.use(name)).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),10000))])}catch(e){return Promise.resolve(null)}}
 async function connect(){
   const[db,user]=await Promise.all([use("db"),use("user")]);ON.db=db;ON.user=user;
-  if(user){try{ON.uid=await user.id()}catch(e){}try{ON.owner=!!(await user.isOwner())}catch(e){}try{const c=await user.can("data.write");if(c===false)ON.write=false}catch(e){}}
+  if(user){try{ON.uid=await user.id()}catch(e){}try{ON.owner=!!(await user.isOwner())}catch(e){}try{const c=await user.can("data.write");if(c===false)ON.write=false}catch(e){}if(SITE&&typeof user.google==="function"){try{ON.gacct=await user.google()}catch(e){}}}
   if(db){try{subscribe()}catch(e){}}
   if(db&&ON.uid){try{ON.ref=db.doc("players/"+ON.uid)}catch(e){ON.ref=null}}
   if(ON.ref){
@@ -1129,10 +1142,15 @@ async function connect(){
         if(!local.uid||local.uid===ON.uid)for(const m of MK){const f=MODES[m].f,fa=MODES[m].fa;if(local[f]>d[f]){d[f]=local[f];d[fa]=local[fa]}}
         if(nickTouched&&local.nick)d.nick=local.nick;
         if(local.uid===ON.uid||!local.uid){d.mode=local.mode;d.opt=local.opt}
+        /* 다른 기기에서 쓰던 구글 계정으로 바꿨으면, 이 기기에서 익명으로 쌓은 기록을 합친다 */
+        let merged=false,mf="";try{mf=sessionStorage.getItem("hxr.mergeFrom")||""}catch(e){}
+        if(SITE&&mf&&local.uid===mf&&local.nick&&!ON.guest){for(const m of MK){const f=MODES[m].f,fa=MODES[m].fa;if(local[f]>d[f]){d[f]=local[f];d[fa]=local[fa]}}
+          d.points+=local.points;d.earned+=local.earned;d.games+=local.games;d.correct+=local.correct;d.owned=[...new Set([...d.owned,...local.owned])];merged=true;toast("이 기기에서 쌓은 기록을 구글 계정에 합쳤어요")}
+        if(mf)try{sessionStorage.removeItem("hxr.mergeFrom")}catch(e){}
         const was=P.nick,wasGuest=ON.guest;ON.guest=false;P=d;P.uid=ON.uid;lsP();if(wasGuest)toast("이 계정에 저장된 기록을 불러왔어요");
         if(!$("#nick").hidden&&P.nick){closeNick();toast(`다시 오셨네요, ${P.nick}님!`)}else if(!was&&P.nick)toast(`다시 오셨네요, ${P.nick}님!`);
-        if(ON.write!==false&&(nickTouched||!local.uid))save();
-      }else if(!ON.guest){let b=null;const r=bakRef();
+        if(ON.write!==false&&(nickTouched||!local.uid||merged))save();
+      }else if(!ON.guest){try{sessionStorage.removeItem("hxr.mergeFrom")}catch(e){}let b=null;const r=bakRef();
         if(r){try{const s2=await r.get();if(s2.exists){b=clean(s2.data());if(!b.nick)b=null}}catch(e){}}
         if(b){const local=P,mine=!local.uid||local.uid===ON.uid,useB=!local.nick||!mine||(b.lastAt||0)>=(local.lastAt||0),d=useB?b:local,o=useB?local:b;
           if(o.nick&&(useB?mine:true))for(const m of MK){const f=MODES[m].f,fa=MODES[m].fa;if(o[f]>d[f]){d[f]=o[f];d[fa]=o[fa]}}
@@ -1481,7 +1499,7 @@ function closeNick(){$("#nick").hidden=true}
 function enterGuest(){ON.guest=true;P=DEF();P.nick="게스트";closeNick();setMode();renderAll();toast("게스트로 시작해요 · 기록과 아이템은 저장되지 않아요")}
 async function submitNick(){const v=$("#nickIn").value.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯]/g,"").replace(/\s+/g," ").trim();
   if(v.length<2||v.length>12){$("#nickErr").textContent="2~12자로 정해 주세요.";return}
-  if(SITE&&!ON.owner&&RESERVED_NICKS.includes(v)){$("#nickErr").textContent="이 닉네임은 쓸 수 없어요. 관리자라면 아래 ‘관리자 로그인’을 먼저 눌러 주세요.";return}
+  if(SITE&&!ON.owner&&RESERVED_NICKS.includes(v)){$("#nickErr").textContent="이 닉네임은 쓸 수 없어요. 관리자라면 아래 ‘구글로 로그인’을 먼저 눌러 주세요.";return}
   if(ON.db&&v!==P.nick){try{const s=await ON.db.collection("players").where("nick","==",v).limit(3).get();if(s.docs.some(d=>d.exists&&d.id!==ON.uid)){$("#nickErr").textContent="이미 누가 쓰고 있는 닉네임이에요.";return}}catch(e){}}
   const first=!P.nick||ON.guest;if(ON.guest){ON.guest=false;setMode()}P.nick=v;nickTouched=true;if(SITE&&ON.write===false&&ON.ref){ON.write=undefined;setMode()}save();closeNick();MK.forEach(upsertMe);renderAll();toast(first?`환영해요, ${v}님!`:`닉네임을 ${v}(으)로 바꿨어요`)}
 function renderOpt(){const S=spdOf(P.opt.spd);for(const b of document.querySelectorAll("#optSpd button"))b.setAttribute("aria-pressed",String(b.dataset.spd===P.opt.spd));$("#spdDesc").textContent=`${S.n}: 키워드 ${S.t}초 · O/X ${S.o}초에서 시작하고, 답이나 문장이 길면 시간이 더 붙어요. 점수 ×${S.m}${run&&run.phase!=="over"?" · 다음 문제부터 적용":""}`;for(const b of document.querySelectorAll("#optAdv button"))b.setAttribute("aria-pressed",String(b.dataset.adv===P.opt.adv));for(const b of document.querySelectorAll("#optSec button"))b.setAttribute("aria-pressed",String(+b.dataset.sec===P.opt.sec));for(const b of document.querySelectorAll("#optFx button"))b.setAttribute("aria-pressed",String(b.dataset.fx===P.opt.fx))}
@@ -1528,7 +1546,7 @@ function applyCmds(cmds){if(ON.guest||!P.nick)return;let ch=false;
 /* ---------- 관리자 화면 (게임을 만든 계정에서만 보임) ---------- */
 const isAdmin=()=>!!(ON.owner&&ON.db);
 let admPlayers=[],admSub=false,admOpen=null;
-function showAdminTab(){const b=$("#t-admin");if(b)b.hidden=!isAdmin();for(const al of [$("#admLogin"),$("#admLogin2")])if(al)al.hidden=!SITE||isAdmin();if(isAdmin())admSubPlayers()}
+function showAdminTab(){const b=$("#t-admin");if(b)b.hidden=!isAdmin();for(const al of [$("#admLogin"),$("#admLogin2")])if(al)al.hidden=!SITE||!!ON.gacct;const ga=$("#gAcct");if(ga){ga.hidden=!(SITE&&ON.gacct);if(SITE&&ON.gacct)$("#gMail").textContent=ON.gacct.email}if(isAdmin())admSubPlayers()}
 function admSubPlayers(){if(admSub||!isAdmin())return;admSub=true;
   ON.db.collection("players").orderBy("lastAt","desc").limit(300).onSnapshot(s=>{admPlayers=s.docs.filter(d=>d.exists).map(d=>({id:d.id,d:d.data()||{}}));if(tab==="admin")renderAdminList()},()=>{toast("플레이어 목록을 불러오지 못했어요")})}
 const ADMICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>';
@@ -1672,7 +1690,10 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")retur
   if(t.dataset.soon){toast("온라인 1대1은 사이트 정식 출시 후에 열릴 예정이에요");return}
   if(t.dataset.open==="opt")return openOpt();if(t.dataset.open==="nick")return openNick();
   if(t.dataset.adv)return setOpt("adv",t.dataset.adv);if(t.dataset.spd)return setOpt("spd",t.dataset.spd);if(t.dataset.sec)return setOpt("sec",+t.dataset.sec);if(t.dataset.fx)return setOpt("fx",t.dataset.fx);
-  if(t.id==="admLogin"||t.id==="admLogin2"){if(typeof window.__fbAdminLogin!=="function"){toast("서버에 연결된 뒤에 다시 눌러 주세요");return}t.disabled=true;window.__fbAdminLogin().catch(err=>{t.disabled=false;toast(err&&err.code==="auth/popup-blocked"?"팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요":"관리자 로그인을 하지 못했어요")});return}
+  if(t.id==="admLogin"||t.id==="admLogin2"){if(typeof window.__fbGoogleLogin!=="function"){toast("서버에 연결된 뒤에 다시 눌러 주세요");return}t.disabled=true;
+    window.__fbGoogleLogin().catch(err=>{t.disabled=false;const c=err&&err.code||"";if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;
+      toast(c==="auth/popup-blocked"?"팝업이 막혔어요. 팝업을 허용하고 다시 눌러 주세요":"구글 로그인을 하지 못했어요. 카카오톡 안에서 열었다면 크롬이나 사파리로 열어 주세요")});return}
+  if(t.id==="gLogout"){if(!armed(t,"로그아웃","정말 로그아웃할까요? 한 번 더"))return;if(typeof window.__fbLogout==="function")window.__fbLogout();return}
   if(t.id==="betaBtn")return openBeta();if(t.id==="betaOk")return closeBeta();
   if(t.id==="optClose")return closeOpt();
   if(t.dataset.mode){P.mode=t.dataset.mode;lsP();ON.view=null;renderPlay();renderMini();return}
