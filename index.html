@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>역사 연표 러시</title>
+<title>역사 연표 러쉬</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -203,6 +203,13 @@ mark.kw{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;
 .rv .g{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dlg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(5,10,25,.55)}
 .dlg[hidden]{display:none}
+.dlnk{color:var(--bad)!important}
+.optacct{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+.delist{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.7}
+#delIn{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:var(--card);color:var(--ink)}
+#delIn:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.gobad{background:#c92a2a!important;border-color:#c92a2a!important}.gobad:disabled{opacity:.45;cursor:not-allowed}
+.dlgbox{max-height:calc(100dvh - 32px);overflow:auto}
 .duelbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px;padding:8px 14px;border-radius:14px;background:color-mix(in srgb,#e8590c 10%,var(--card));border:1px solid color-mix(in srgb,#e8590c 35%,var(--line));font-size:14px}
 .duelbar .hearts.sm svg{width:18px;height:18px}
 .vs{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border-radius:8px;background:#e8590c;color:#fff;font:400 14px/1 "Black Han Sans",sans-serif;letter-spacing:.04em}
@@ -212,10 +219,21 @@ mark.kw{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;
 .duelcmp>div.me{border-color:#e8590c}
 .duelcmp b{display:block;font:400 34px/1.1 "Black Han Sans",sans-serif;margin:4px 0}
 .duelcmp small{display:block;color:var(--mut)}
-.dres{font:400 40px/1.1 "Black Han Sans",sans-serif}.dres.win{color:#2b8a3e}.dres.lose{color:#c92a2a}.dres.draw{color:#7048e8}
-#duelMode{display:flex;flex-wrap:wrap;gap:6px}
-#duelMode button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-#duelMode button[aria-pressed="true"]{background:#e8590c;border-color:#e8590c;color:#fff}
+.dres{font:400 40px/1.1 "Black Han Sans",sans-serif}
+.dmode .qn{font-size:12px;opacity:.85}
+.duelbar .dbx{margin-left:auto}.duelbar .go{min-height:32px;padding:0 12px;font-size:14px}.duelbar .lnk.arm{color:#c92a2a;font-weight:700}
+.dtag{margin-top:4px}.dtag.ok b{color:var(--ok)}.dtag.bad b{color:var(--bad)}.dtag.ctx b{color:#c77700}
+.onesec{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px}.onesec h3{margin:0 0 4px;font-size:17px}.onesec p{margin:0 0 8px}
+.qspin{width:54px;height:54px;margin:8px auto 12px;border-radius:50%;border:5px solid color-mix(in srgb,#e8590c 22%,transparent);border-top-color:#e8590c;animation:qspin 1s linear infinite}
+@keyframes qspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.qspin{animation-duration:3s}}
+.duelinv{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:45;width:min(560px,calc(100% - 24px));display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border-radius:16px;background:var(--card);color:var(--ink);border:2px solid #e8590c;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.duelinv[hidden]{display:none}.duelinv .dit{flex:1;min-width:200px}.duelinv small{display:block;color:var(--mut)}.duelinv .go,.duelinv .ghost{min-height:38px}
+.dres.win{color:#2b8a3e}.dres.lose{color:#c92a2a}.dres.draw{color:#7048e8}
+.seg.dmode{display:flex;flex-wrap:wrap;gap:6px;background:transparent;padding:0}.seg.dmode button{flex:1 1 auto}
+.soonb.live{color:#e8590c;font:400 22px/1 "Black Han Sans",sans-serif;letter-spacing:.04em}
+.dmode button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.dmode button[aria-pressed="true"]{background:#e8590c;border-color:#e8590c;color:#fff}
 .dlgbox{width:min(460px,100%);background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--line);color:var(--ink)}
 .dlgbox h2{font:400 28px/1.1 "Black Han Sans",sans-serif;margin:0 0 8px}
 .lbl{font-weight:700;margin:16px 0 6px}
@@ -481,7 +499,7 @@ button.beta:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div class="wrap">
     <div class="topin">
       <div>
-        <h1>역사 연표 러시</h1>
+        <h1>역사 연표 러쉬</h1>
         <p class="sub">현대사 · 일제강점기 문제를 풀고 모드별 리더보드에 기록을 세우세요</p>
       </div>
       <div class="me" id="me"></div>
@@ -527,9 +545,9 @@ button.beta:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <section id="v-friends" class="view" hidden><h2 style="margin:8px 0 12px">친구</h2><div id="friendsBody"></div></section>
   <section id="v-admin" class="view" hidden><h2 style="margin:8px 0 4px">관리자</h2><p class="muted" style="margin:0 0 12px">게임을 만든 계정에서만 보이는 화면이에요.</p><div id="adminBody"></div></section>
 </main>
-<footer class="credits"><div class="wrap crin"><div class="crt"><b>역사 연표 러시</b></div>
+<footer class="credits"><div class="wrap crin"><div class="crt"><b>역사 연표 러쉬</b></div>
   <dl class="crl"><div><dt>제작</dt><dd>임윤찬</dd></div><div><dt>베타테스터</dt><dd>김이안</dd></div></dl>
-  <button class="ghost" type="button" data-open="fb">피드백 보내기</button><span class="gacct"><button class="gbtn" type="button" id="admLogin" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>구글로 로그인 · 다른 기기에서도 기록 이어가기</button><span id="gAcct" hidden><span class="muted">구글 계정으로 저장 중 · <b id="gMail"></b></span> <button class="lnk" type="button" id="gLogout">로그아웃</button></span></span></div></footer>
+  <button class="ghost" type="button" data-open="fb">피드백 보내기</button><span class="gacct"><button class="gbtn" type="button" id="admLogin" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>구글로 로그인 · 다른 기기에서도 기록 이어가기</button><span id="gAcct" hidden><span class="muted">구글 계정으로 저장 중 · <b id="gMail"></b></span> <button class="lnk" type="button" id="gLogout">로그아웃</button></span><button class="lnk dlnk" type="button" id="delFoot" hidden>계정 삭제</button></span></div></footer>
 <div class="dlg" id="nick" hidden role="dialog" aria-modal="true" aria-labelledby="nickT">
   <form class="dlgbox" id="nf">
     <h2 id="nickT">어떻게 플레이할까요?</h2>
@@ -568,8 +586,27 @@ button.beta:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div class="seg" id="optFx"><button type="button" data-fx="on">모두 보기</button><button type="button" data-fx="calm">줄이기</button></div>
     <p class="muted" style="margin:0">줄이기를 고르면 화면 흔들림과 반짝이·불꽃 같은 움직임 효과가 꺼져요.</p>
     <p class="muted">틀린 문제는 해설을 다 읽을 수 있게 항상 Enter(또는 ‘다음 문제’ 버튼)로 넘어가요. 이 설정은 계정과 기기에 기억돼요.</p>
+    <div id="optAcct" class="optacct" hidden><p class="lbl">계정</p><p class="muted" id="optAcctTxt" style="margin:0 0 6px"></p><button class="lnk dlnk" type="button" id="delOpen">계정 삭제…</button></div>
     <div class="row" style="justify-content:flex-end"><button class="go" type="button" id="optClose">닫기</button></div>
   </div>
+</div>
+<div class="dlg" id="delDlg" hidden role="dialog" aria-modal="true" aria-labelledby="delT">
+  <form class="dlgbox" id="delF" autocomplete="off">
+    <h2 id="delT">계정 삭제</h2>
+    <p class="muted" id="delWho" style="margin:0 0 8px"></p>
+    <p style="margin:0 0 6px">아래 내용이 <b>모두 지워지고 되돌릴 수 없어요.</b></p>
+    <ul class="delist">
+      <li>닉네임 · 포인트 · 모드별 최고 기록 · 리더보드 순위</li>
+      <li>상점에서 산 아이템과 칭호</li>
+      <li>친구 목록 · 친구 코드 · 1대1 대결 기록과 전적</li>
+      <li>보낸 피드백 기록 · 이 브라우저에 저장된 기록</li>
+    </ul>
+    <p class="muted" id="delNote" style="margin:0 0 10px"></p>
+    <label class="lbl" for="delIn">확인을 위해 내 닉네임 <b id="delNick"></b> 을(를) 똑같이 적어 주세요</label>
+    <input id="delIn" maxlength="20" autocomplete="off" spellcheck="false">
+    <p class="err" id="delErr" role="alert"></p>
+    <div class="row" style="justify-content:flex-end"><button class="ghost" type="button" id="delCancel">취소</button><button class="go gobad" type="button" id="delGo" disabled>영구 삭제</button></div>
+  </form>
 </div>
 <div class="dlg" id="fbDlg" hidden role="dialog" aria-modal="true" aria-labelledby="fbT">
   <form class="dlgbox" id="fbf" autocomplete="off">
@@ -596,6 +633,7 @@ button.beta:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div class="dlg" id="duelDlg" hidden role="dialog" aria-modal="true" aria-label="친선전">
   <div class="dlgbox" id="duelBox"></div>
 </div>
+<div class="duelinv" id="duelInv" hidden role="alert"></div>
 <div id="toasts" aria-live="polite"></div>
 <script>
 /* 사이트 판: 게임 코드는 Claude 판과 같고, 저장소만 Firebase로 바꿔 끼운다.
@@ -606,8 +644,8 @@ window.__SITE=true;
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInAnonymously,GoogleAuthProvider,linkWithPopup,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import {getFirestore,doc,collection,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,limit,where} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInAnonymously,GoogleAuthProvider,linkWithPopup,signInWithPopup,signOut,reauthenticateWithPopup,deleteUser} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,doc,collection,getDoc,getDocs,setDoc,updateDoc,deleteDoc,onSnapshot,query,orderBy,limit,where,runTransaction} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 const firebaseConfig={
   apiKey:"AIzaSyDjCN0lota1WiD1b7NBrNKFflVNrJcHWis",
   authDomain:"history-rush.firebaseapp.com",
@@ -638,7 +676,9 @@ try{
     /* 구글로 로그인한 상태면 메일 주소, 익명이면 null */
     google:async()=>{const u=auth.currentUser;return u&&!u.isAnonymous?{email:u.email||"",name:u.displayName||""}:null},
     isOwner:async()=>{if(owner!==null)return owner;const u=auth.currentUser;if(!u||u.isAnonymous)return owner=false;try{await getDoc(doc(fs,"admin/check"));owner=true}catch(e){owner=false}return owner}};
-  api={db:{doc:dref,collection:p=>qb(p,[])},user};
+  /* 트랜잭션 (랜덤 매칭): 읽은 문서가 그사이 바뀌면 자동으로 다시 시도한다 */
+  const tx=fn=>guard(runTransaction(fs,t=>fn({get:p=>t.get(doc(fs,p)).then(wd),set:(p,v)=>{t.set(doc(fs,p),v)},update:(p,v)=>{t.update(doc(fs,p),v)}})));
+  api={db:{doc:dref,collection:p=>qb(p,[]),tx},user};
   /* 구글 로그인 (모든 사람): 지금 익명 계정에 구글을 이어 붙여 기록을 그대로 유지한다.
      이미 다른 기기에서 그 구글 계정을 쓰고 있었다면 그 계정으로 바꾸고,
      이 기기에서 익명으로 쌓은 기록은 새로 고친 뒤 합친다 (익명 기록 문서는 지워서 리더보드 중복을 막음) */
@@ -651,6 +691,9 @@ try{
     else await signInWithPopup(auth,p);
     await auth.currentUser.getIdToken(true);location.reload()};
   window.__fbAdminLogin=window.__fbGoogleLogin;
+  /* 계정 삭제: 구글 사용자는 본인 확인(다시 로그인) 먼저, 그다음 로그인 계정 자체를 지운다 */
+  window.__fbReauth=async()=>{const u=auth.currentUser;if(!u||u.isAnonymous)return;const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});await reauthenticateWithPopup(u,p)};
+  window.__fbDeleteUser=async()=>{const u=auth.currentUser;if(!u)return;try{await deleteUser(u)}catch(e){try{await signOut(auth)}catch(_){}}};
   /* 로그아웃: 이 브라우저의 기록 사본도 지우고 처음 화면으로 (학교 공용 컴퓨터 대비) */
   window.__fbLogout=async()=>{await signOut(auth);try{for(const k of Object.keys(localStorage))if(k.indexOf("hxr.")>=0)localStorage.removeItem(k)}catch(_){}location.reload()};
 }catch(e){console.error("Firebase 연결 실패",e);api=null}
@@ -1186,9 +1229,9 @@ let chain=Promise.resolve();
    이 기기 저장이 비거나 접속 아이디가 바뀌어도 닉네임과 기록이 유지되게 하기 위함 */
 const bakRef=()=>ON.db&&ON.uid&&ON.bak!==false?ON.db.doc("data/users/"+ON.uid+"/hxr"):null;
 let bakChain=Promise.resolve(),bakT=0;
-function saveBak(){const r=bakRef();if(!r||ON.guest||!P.nick)return;clearTimeout(bakT);
+function saveBak(){const r=bakRef();if(!r||ON.guest||!P.nick||ON.deleting)return;clearTimeout(bakT);
   bakT=setTimeout(()=>{const body=toDoc(P);bakChain=bakChain.then(()=>r.set(body)).catch(err=>{const c=err&&err.code;if(c==="not_granted"||c==="revoked"||c==="invalid_argument"||c==="permission_denied")ON.bak=false})},400)}
-function save(){if(ON.guest)return chain;P.uid=ON.uid||P.uid;lsP();if(!ON.ref||ON.write===false){saveBak();return chain}const body=toDoc(P);
+function save(){if(ON.guest||ON.deleting)return chain;P.uid=ON.uid||P.uid;lsP();if(!ON.ref||ON.write===false){saveBak();return chain}const body=toDoc(P);
   chain=chain.then(()=>ON.ref.set(body)).catch(err=>{const c=err&&err.code;
     if(c==="invalid_argument"||c==="revoked"||c==="not_granted"){ON.write=false;setMode();saveBak()}
     else if(c==="quota_exceeded"){toast("서버 저장 공간이 가득 찼어요. 기록은 이 기기에 저장됐어요.")}
@@ -1337,7 +1380,7 @@ function applyEq(){const s=P.eq.s;if(s&&s!=="base")document.documentElement.data
 function toast(msg){const d=document.createElement("div");d.className="toast";d.textContent=msg;$("#toasts").appendChild(d);setTimeout(()=>d.remove(),3800)}
 
 /* ---------- 머리말 ---------- */
-function renderMe(){const ttl=titleOf(P);if(ON.guest){$("#me").innerHTML=`<span class="pill"><b>게스트</b></span><span class="pill">포인트 <b>${fmt(P.points)}</b></span><button class="pill pillbtn" data-open="nick" type="button">닉네임 만들기</button><button class="pill pillbtn" data-open="opt" type="button">옵션</button>`;return}
+function renderMe(){renderAcctFoot();const ttl=titleOf(P);if(ON.guest){$("#me").innerHTML=`<span class="pill"><b>게스트</b></span><span class="pill">포인트 <b>${fmt(P.points)}</b></span><button class="pill pillbtn" data-open="nick" type="button">닉네임 만들기</button><button class="pill pillbtn" data-open="opt" type="button">옵션</button>`;return}
   $("#me").innerHTML=(P.nick?`<span class="pill">${ttl?`<span class="ttl">${esc(ttl)}</span>`:""}<b>${esc(P.nick)}</b></span><span class="pill">포인트 <b>${fmt(P.points)}</b></span><button class="pill pillbtn" data-open="nick" type="button">닉네임 변경</button>`:`<button class="pill pillbtn" data-open="nick" type="button">닉네임 정하기</button>`)+`<button class="pill pillbtn" data-open="opt" type="button">옵션</button>`}
 
 /* ---------- 게임 ---------- */
@@ -1374,7 +1417,7 @@ function makeOrder(m){const sets=MODES[m].sets,set=sets[Math.floor(Math.random()
   const sorted=pick.slice().sort((x,y)=>sy(ITEMS[x])-sy(ITEMS[y]));const ans=sorted.map(i=>ORD[pick.indexOf(i)]).join("");
   if(run){run.ordRecent=(run.ordRecent||[]).concat(pick).slice(-12)}
   return{ord:pick,ans,theme}}
-function startGame(){if(!P.nick){openNick();return}if(run&&run.duel){clearInterval(DU.hb);if(DU.un){DU.un();DU.un=null}DU.match=null}const m=P.mode;ON.view=null;
+function startGame(){if(!P.nick){openNick();return}if(run&&run.duel)leaveDuel();const m=P.mode;ON.view=null;
   run={m,score:0,lives:3,combo:0,maxC:0,n:0,ok:0,deck:deckFor(m),di:0,cycle:1,q:null,hist:[],phase:"q",r0:rankOf(m,P[MODES[m].f]),b0:P[MODES[m].f],broke:false,kb:false};nextQ();renderMini()}
 function nextQ(){if(run&&run.duel){if(run.n>=run.duel.N||run.lives<=0){duelDone();return}return seeded(nextQ0)}return nextQ0()}
 function nextQ0(){ordCount=0;clearWho();
@@ -1501,12 +1544,12 @@ function ordPick(c){const a=$("#ans");if(!a||!run||run.phase!=="q")return;let s=
 function lobbyHtml(){const m=P.mode,S=spdOf(P.opt.spd);const cnt=k=>ITEMS.filter(it=>MODES[k].sets.includes(it.set)&&(HARD(k)?it.kind==="ev"&&(it.one||it.nm):!(it.kind==="ev"&&it.ko))).length;
   const cards=MK.map(k=>{const b=P[MODES[k].f],rk=rankOf(k,b);return`<button class="mcard${HARD(k)?" hardc":""}" type="button" data-mode="${k}" aria-pressed="${k===m}"><span class="mt"><b>${esc(MODES[k].n)}${HARD(k)?` <span class="hb">어려움</span>`:""}</b><small>${esc(MODES[k].d)} · ${cnt(k)}문항 + 순서 문제</small></span><span class="mb">내 최고${rk?` · ${rk}위`:""}<b>${fmt(b)}</b></span></button>`}).join("");
   return`<div class="lobby"><div><h2>모드를 골라 도전하세요</h2>
-  <div class="modes" role="group" aria-label="모드">${cards}${SITE?`<button class="mcard" type="button" data-soon="1v1"><span class="mt"><b>온라인 1대1 <span class="hb sb">친선전</span></b><small>구글 로그인한 친구와 같은 문제로 실시간 대결 · 랜덤 매칭은 준비 중</small></span>`:`<button class="mcard soon" type="button" data-soon="1v1" aria-disabled="true"><span class="mt"><b>온라인 1대1 <span class="hb sb">개발 중</span></b><small>친구와 같은 문제로 실시간 대결 · 사이트 정식 출시 후 열려요</small></span>`}<span class="mb soonb">COMING<br>SOON</span></button></div>
+  <div class="modes" role="group" aria-label="모드">${cards}${SITE?`<button class="mcard" type="button" data-soon="1v1"><span class="mt"><b>온라인 1대1 <span class="hb sb">NEW</span></b><small>랜덤 매칭 · 친구와 친선전 · 같은 문제로 실시간 대결</small></span>`:`<button class="mcard soon" type="button" data-soon="1v1" aria-disabled="true"><span class="mt"><b>온라인 1대1 <span class="hb sb">개발 중</span></b><small>친구와 같은 문제로 실시간 대결 · 사이트 정식 출시 후 열려요</small></span>`}${SITE?`<span class="mb soonb live">VS</span>`:`<span class="mb soonb">COMING<br>SOON</span>`}</button></div>
   <button class="go big" id="startBtn" type="button">${ICON.play}${esc(MODES[m].n)} 시작</button>
   ${quickHtml(m)}
   <ul class="rules"><li>문제 카드 맨 위 <b>‘답’</b> 칸에 무엇을 써야 하는지(<b>정부 · 시기 · O/X · 순서</b>) 나와요</li><li>일반 모드는 사건의 <b>정부·시기</b>만 맞히면 돼요. 정확한 연도와 사건 이름은 <b>고난도</b>에 모았어요</li><li>몇 문제마다 사건 4개를 <b>ㄱㄴㄷㄹ 순서</b>로 쓰는 문제가 나와요. 사건을 눌러도 되고 자판으로 쳐도 돼요</li><li>사건 3개를 틀리면 게임 끝 · 제한 시간(${esc(S.n)}) ${S.t}초·O/X ${S.o}초부터</li><li>오타나 다른 시기를 쓰면 오답이에요. 무엇이 틀렸는지 바로 알려 줘요</li><li>포인트: 정답 1개 2P (고난도 3P) · 점수 500점마다 1P · 최고 기록 경신 +10P</li></ul>
   <p class="tip">${tipHtml()}</p></div>
-  <div class="qcard sample" aria-label="예시 문제"><div class="atype"><span class="atl">답</span><b>정부</b><small>정부 이름을 써요</small></div><div class="qtop"><span class="qtype">이 사건은 어느 정부 때?</span><span class="cat" style="--c:${CATC["사회"]}">사회</span><span class="kt">연표</span><span class="qno">예시</span></div><p class="ev">전태일 분신 사건이 일어났다.</p><div class="meta"><span class="tag">1970</span></div><p class="ctxh"><b>맥락</b>평화시장 재단사가 ‘근로 기준법을 지켜라’를 외치며 분신</p><p class="sans">박정희 (유신 이전)</p><div class="seal">참 잘했어요</div></div></div>`}
+  ${sampleHtml(m)}</div>`}
 function overBoard(m,top){if(!seeBoard())return`<p class="muted devli">${DEVTXT}</p>`;
   return`<ol class="mini">${top.length?top.map((x,i)=>`<li class="${x.id===ON.uid?"mine":""}"><span class="rk">${i+1}</span><span class="nm">${esc(x.nick)}${x.title?` <span class="ttl">${esc(x.title)}</span>`:""}</span><span class="pt">${fmt(x.best)}</span></li>`).join(""):`<li class="muted">아직 기록이 없어요</li>`}</ol>`}
 function overHtml(){const r=run.res,m=run.m,r1=rankOf(m,P[MODES[m].f]);let move="";
@@ -1525,9 +1568,36 @@ function renderReview(){const f=$("#flt"),l=$("#rv");if(!f||!l)return;const H=ru
   const rows=H.map((h,ix)=>({h,ix})).filter(({h})=>reviewF==="all"||(reviewF==="bad"&&h.v===0)||(reviewF==="ctx"&&h.v===1)||(reviewF==="ok"&&h.v===2));
   l.innerHTML=rows.length?rows.map(({h,ix})=>{const it=ITEMS[h.i];if(!it||!AT[h.type])return"";const cls=h.v===2?"ok":h.v===1?"ctx":"bad";
     if(h.type==="order"&&h.ord){const sorted=h.ord.slice().sort((a,b)=>sy(ITEMS[a])-sy(ITEMS[b])),my=/^[ㄱㄴㄷㄹ]+$/.test(h.a||"")?h.a:"";
-      return`<li class="${cls}"><span class="mk">${h.v===2?"○":"×"}</span><div><p class="m">${ix+1}번 · ${esc(SETN[ITEMS[h.ord[0]].set])} · 답: 순서${h.th?` · ${esc(h.th)}`:""}${h.hint?" · 힌트":""}</p><div class="seqs sm"><p><span class="sl2">내 답</span>${my?seqHtml(my,h.ans):`<b>${esc(h.why||"없음")}</b>`}</p><p><span class="sl2">정답</span>${seqHtml(h.ans,h.ans)}</p></div>${h.note?`<p class="a">${esc(h.note)}</p>`:""}<ol class="m rvord">${sorted.map(i=>`<li><b>${ORD[h.ord.indexOf(i)]}</b> ${esc(ITEMS[i].t)} <span class="muted">(${esc(ITEMS[i].y)} · ${esc(whenOf(ITEMS[i]))})</span></li>`).join("")}</ol></div><span class="g">${h.gain?"+"+fmt(h.gain):""}</span></li>`}
+      return`<li class="${cls}"><span class="mk">${h.v===2?"○":"×"}</span><div><p class="m">${ix+1}번 · ${esc(SETN[ITEMS[h.ord[0]].set])} · 답: 순서${h.th?` · ${esc(h.th)}`:""}${h.hint?" · 힌트":""}</p><div class="seqs sm"><p><span class="sl2">내 답</span>${my?seqHtml(my,h.ans):`<b>${esc(h.why||"없음")}</b>`}</p><p><span class="sl2">정답</span>${seqHtml(h.ans,h.ans)}</p></div>${h.note?`<p class="a">${esc(h.note)}</p>`:""}<ol class="m rvord">${sorted.map(i=>`<li><b>${ORD[h.ord.indexOf(i)]}</b> ${esc(ITEMS[i].t)} <span class="muted">(${esc(ITEMS[i].y)} · ${esc(whenOf(ITEMS[i]))})</span></li>`).join("")}</ol>${run.duel?duelTag(ix):""}</div><span class="g">${h.gain?"+"+fmt(h.gain):""}</span></li>`}
     const note=it.kind==="ev"?`${esc(it.y)} · ${esc(whenOf(it))} · ${esc(it.c)} · ${esc(it.h)}`:it.kind==="match"?`${esc(it.con)} · ${esc(it.y)} · ${esc(whenOf(it))}`:esc(it.ex);
-    return`<li class="${cls}"><span class="mk">${h.v===2?"○":h.v===1?"△":"×"}</span><div><p class="m">${ix+1}번 · ${esc(SETN[it.set])} · 답: ${AT[h.type][0]}${h.hint?" · 힌트":""}</p><p class="q">${it.kind==="ev"?sentence(it,"mark"):esc(it.t)}</p><p class="a">내 답: <b>${h.a?esc(h.a):esc(h.why||"없음")}</b> · 정확한 답: <b>${esc(rightAns(it,h.type))}</b>${h.v===1?` (${esc(h.why)})`:""}${h.note?` · ${esc(h.note)}`:""}</p><p class="m">${note}${it.pg?` <span class="pg">정리노트 ${esc(it.pg)}</span>`:""}</p></div><span class="g">${h.gain?"+"+fmt(h.gain):""}</span></li>`}).join(""):`<li class="muted" style="display:block">해당하는 문제가 없어요</li>`}
+    return`<li class="${cls}"><span class="mk">${h.v===2?"○":h.v===1?"△":"×"}</span><div><p class="m">${ix+1}번 · ${esc(SETN[it.set])} · 답: ${AT[h.type][0]}${h.hint?" · 힌트":""}</p><p class="q">${it.kind==="ev"?sentence(it,"mark"):esc(it.t)}</p><p class="a">내 답: <b>${h.a?esc(h.a):esc(h.why||"없음")}</b> · 정확한 답: <b>${esc(rightAns(it,h.type))}</b>${h.v===1?` (${esc(h.why)})`:""}${h.note?` · ${esc(h.note)}`:""}</p><p class="m">${note}${it.pg?` <span class="pg">정리노트 ${esc(it.pg)}</span>`:""}</p>${run.duel?duelTag(ix):""}</div><span class="g">${h.gain?"+"+fmt(h.gain):""}</span></li>`}).join(""):`<li class="muted" style="display:block">해당하는 문제가 없어요</li>`}
+
+
+/* ---------- 로비 예시 문제: 화면에 새로 들어올 때마다 지난번과 다른 주제로 ----------
+   주제 = 사건의 분야(정치·경제·사회·통일·독도 / 통치·수탈·민족 운동·무장 투쟁) · 사례 묶음 · O/X.
+   최근에 보여 준 주제(현대사 기준 5개)와 문제 20개는 피한다 (이 브라우저에 기억해서 새로 고쳐도 겹치지 않게). */
+let sampleQ=null;
+const SKEY="hxr.sample";
+const topicOf=it=>it.kind==="ev"?"c:"+it.set+":"+it.c:it.kind+":"+it.set;
+const STYP={gov:["정부","정부 이름을 써요"],era:["시기","시기를 써요"],year:["연도","연도 4자리를 써요"],name:["이름","빈칸의 사건 이름을 써요"],ox:["O/X","맞으면 O, 틀리면 X"]};
+function rollSample(m){const pool=ITEMS.filter(it=>it&&MODES[m].sets.includes(it.set)&&(HARD(m)?it.kind==="ev"&&(it.one||it.nm):["ev","match","ox"].includes(it.kind)&&!(it.kind==="ev"&&it.ko)));
+  if(!pool.length)return null;const mem=LS.get(SKEY)||{},lastT=Array.isArray(mem.t)?mem.t:[],lastI=Array.isArray(mem.i)?mem.i:[];
+  const topics=[...new Set(pool.map(topicOf))],avoid=lastT.slice(-Math.max(1,Math.min(5,topics.length-2))),fresh=topics.filter(t=>!avoid.includes(t)),tp=fresh.length?fresh:topics.filter(t=>t!==lastT[lastT.length-1]);
+  const topic=(tp.length?tp:topics)[Math.floor(Math.random()*(tp.length||topics.length))];
+  let cand=pool.filter(it=>topicOf(it)===topic&&!lastI.includes(it.i));if(!cand.length)cand=pool.filter(it=>topicOf(it)===topic);
+  const it=cand[Math.floor(Math.random()*cand.length)];let type=it.kind;
+  if(HARD(m)){const ts=[...(it.one?["year"]:[]),...(it.nm?["name"]:[])];type=ts[Math.floor(Math.random()*ts.length)]}
+  else if(it.kind==="ev"||it.kind==="match")type=it.g!=null?"gov":"era";
+  LS.set(SKEY,{t:lastT.concat(topic).slice(-6),i:lastI.concat(it.i).slice(-20)});
+  return sampleQ={m,i:it.i,type}}
+function sampleHtml(m){const q=sampleQ&&sampleQ.m===m&&ITEMS[sampleQ.i]?sampleQ:rollSample(m);if(!q)return"";const it=ITEMS[q.i],ty=STYP[q.type]||STYP.gov;
+  const chip=it.kind==="ev"?`<span class="cat" style="--c:${CATC[it.c]||"#666"}">${esc(it.c)}</span>`:"";
+  const set=m!=="mod"&&m!=="jpn"?`<span class="kt">${esc(SETN[it.set])}</span>`:"";
+  const body=q.type==="name"?`<p class="ev">${sentence(it,"mark")}</p>`:`<p class="ev${it.kind==="ev"?"":" sm"}">${esc(it.t)}</p>`;
+  const tag=q.type!=="year"&&q.type!=="ox"&&it.y?`<div class="meta"><span class="tag">${esc(String(it.y))}</span></div>`:"";
+  const ctx=q.type!=="ox"&&it.h?`<p class="ctxh"><b>맥락</b>${esc(it.h)}</p>`:q.type==="ox"&&it.ex?`<p class="ctxh"><b>해설</b>${esc(it.ex)}</p>`:"";
+  const ans=q.type==="gov"?GOV[it.g].n:q.type==="ox"?(it.a?"O":"X"):rightAns(it,q.type);
+  return`<div class="qcard sample" aria-label="예시 문제"><div class="atype"><span class="atl">답</span><b>${ty[0]}</b><small>${ty[1]}</small></div><div class="qtop"><span class="qtype">${qLabel(it,q.type)}</span>${chip}<span class="kt">${esc(KT[it.kind]||"")}</span>${set}<span class="qno">예시</span></div>${body}${tag}${ctx}<p class="sans">${esc(ans)}</p><div class="seal">참 잘했어요</div></div>`}
 
 /* ---------- 리더보드 ---------- */
 const segHtml=(cur,attr)=>MK.map(k=>`<button type="button" ${attr}="${k}" aria-pressed="${k===cur}">${esc(MODES[k].n)}</button>`).join("");
@@ -1578,7 +1648,7 @@ async function submitNick(){const v=$("#nickIn").value.replace(/[\u0000-\u001f\u
   if(SITE&&!ON.owner&&RESERVED_NICKS.includes(v)){$("#nickErr").textContent="이 닉네임은 쓸 수 없어요. 관리자라면 구글로 로그인한 뒤에 정해 주세요.";return}
   if(ON.db&&v!==P.nick){try{const s=await ON.db.collection("players").where("nick","==",v).limit(3).get();if(s.docs.some(d=>d.exists&&d.id!==ON.uid)){$("#nickErr").textContent="이미 누가 쓰고 있는 닉네임이에요.";return}}catch(e){}}
   const first=!P.nick||ON.guest;if(ON.guest){ON.guest=false;setMode()}P.nick=v;nickTouched=true;if(SITE&&ON.write===false&&ON.ref){ON.write=undefined;setMode()}save();closeNick();MK.forEach(upsertMe);renderAll();toast(first?`환영해요, ${v}님!`:`닉네임을 ${v}(으)로 바꿨어요`)}
-function renderOpt(){const S=spdOf(P.opt.spd);for(const b of document.querySelectorAll("#optSpd button"))b.setAttribute("aria-pressed",String(b.dataset.spd===P.opt.spd));$("#spdDesc").textContent=`${S.n}: 키워드 ${S.t}초 · O/X ${S.o}초에서 시작하고, 답이나 문장이 길면 시간이 더 붙어요. 점수 ×${S.m}${run&&run.phase!=="over"?" · 다음 문제부터 적용":""}`;for(const b of document.querySelectorAll("#optAdv button"))b.setAttribute("aria-pressed",String(b.dataset.adv===P.opt.adv));for(const b of document.querySelectorAll("#optSec button"))b.setAttribute("aria-pressed",String(+b.dataset.sec===P.opt.sec));for(const b of document.querySelectorAll("#optFx button"))b.setAttribute("aria-pressed",String(b.dataset.fx===P.opt.fx))}
+function renderOpt(){renderAcctOpt();const S=spdOf(P.opt.spd);for(const b of document.querySelectorAll("#optSpd button"))b.setAttribute("aria-pressed",String(b.dataset.spd===P.opt.spd));$("#spdDesc").textContent=`${S.n}: 키워드 ${S.t}초 · O/X ${S.o}초에서 시작하고, 답이나 문장이 길면 시간이 더 붙어요. 점수 ×${S.m}${run&&run.phase!=="over"?" · 다음 문제부터 적용":""}`;for(const b of document.querySelectorAll("#optAdv button"))b.setAttribute("aria-pressed",String(b.dataset.adv===P.opt.adv));for(const b of document.querySelectorAll("#optSec button"))b.setAttribute("aria-pressed",String(+b.dataset.sec===P.opt.sec));for(const b of document.querySelectorAll("#optFx button"))b.setAttribute("aria-pressed",String(b.dataset.fx===P.opt.fx))}
 function openOpt(){renderOpt();$("#opt").hidden=false;const b=$("#optAdv button[aria-pressed=true]");if(b)b.focus()}
 function closeOpt(){$("#opt").hidden=true;if(run&&run.phase==="q"){const a=$("#ans");if(a)a.focus({preventScroll:true})}}
 function setOpt(k,v){P.opt[k]=v;save();renderOpt();if(k==="fx"){applyEq();return}
@@ -1622,7 +1692,7 @@ function applyCmds(cmds){if(ON.guest||!P.nick)return;let ch=false;
 /* ---------- 관리자 화면 (게임을 만든 계정에서만 보임) ---------- */
 const isAdmin=()=>!!(ON.owner&&ON.db);
 let admPlayers=[],admSub=false,admOpen=null;
-function showAdminTab(){const b=$("#t-admin");if(b)b.hidden=!isAdmin();const al=$("#admLogin");if(al)al.hidden=!SITE||!!ON.gacct;if(SITE&&!$("#nick").hidden)setNickStep(ON.gacct||P.nick||siteGuestChosen()?"nick":"choose");const ga=$("#gAcct");if(ga){ga.hidden=!(SITE&&ON.gacct);if(SITE&&ON.gacct)$("#gMail").textContent=ON.gacct.email}if(isAdmin())admSubPlayers()}
+function showAdminTab(){const b=$("#t-admin");if(b)b.hidden=!isAdmin();const al=$("#admLogin");if(al)al.hidden=!SITE||!!ON.gacct;if(SITE&&!$("#nick").hidden)setNickStep(ON.gacct||P.nick||siteGuestChosen()?"nick":"choose");renderAcctFoot();const ga=$("#gAcct");if(ga){ga.hidden=!(SITE&&ON.gacct);if(SITE&&ON.gacct)$("#gMail").textContent=ON.gacct.email}if(isAdmin())admSubPlayers()}
 function admSubPlayers(){if(admSub||!isAdmin())return;admSub=true;
   ON.db.collection("players").orderBy("lastAt","desc").limit(300).onSnapshot(s=>{admPlayers=s.docs.filter(d=>d.exists).map(d=>({id:d.id,d:d.data()||{}}));if(tab==="admin")renderAdminList()},()=>{toast("플레이어 목록을 불러오지 못했어요")})}
 const ADMICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>';
@@ -1723,7 +1793,7 @@ function openFb(kind,attach){fbKind=FBK[kind]?kind:"bug";const q=fbQ();$("#fbAtt
   $("#fbDlg").hidden=false;setTimeout(()=>$("#fbTx").focus(),30)}
 function closeFb(){$("#fbDlg").hidden=true;if(fbPaused){fbPaused=false;if(run&&run.phase==="q")startTimer()}}
 function renderFbKind(){for(const b of document.querySelectorAll("#fbKind button"))b.setAttribute("aria-pressed",String(b.dataset.fk===fbKind))}
-function fbText(e){return`[역사 연표 러시 피드백] ${FBK[e.k]}\n닉네임: ${e.nick||"(없음)"}\n\n${e.t}${e.q?`\n\n관련 문제: ${e.q}`:""}`}
+function fbText(e){return`[역사 연표 러쉬 피드백] ${FBK[e.k]}\n닉네임: ${e.nick||"(없음)"}\n\n${e.t}${e.q?`\n\n관련 문제: ${e.q}`:""}`}
 /* 저장할 수 있는 계정은 서버(feedback/<내 아이디>)에, 아니면 메일·복사로 */
 async function submitFb(){const t=$("#fbTx").value.replace(/\r/g,"").trim().slice(0,1000);if(t.length<2){$("#fbErr").textContent="내용을 적어 주세요.";return}
   if(Date.now()-fbLast<20000){$("#fbErr").textContent="조금 뒤에 다시 보내 주세요.";return}
@@ -1735,7 +1805,7 @@ async function submitFb(){const t=$("#fbTx").value.replace(/\r/g,"").trim().slic
   btn.disabled=false;fbLast=Date.now();
   if(saved){$("#fbOut").innerHTML=`<p class="fbok">보냈어요! 소중한 의견 고마워요.</p>`;$("#fbTx").value="";btn.hidden=true;setTimeout(()=>{if(!$("#fbDlg").hidden)closeFb()},1500);return}
   const txt=fbText(e),mail=CONFIG.fbmail;
-  $("#fbOut").innerHTML=`<div class="fbalt">${mail?`<p>${SITE?"지금 서버에 저장하지 못했어요. 메일로 보내 주세요.":"베타 버전에서는 링크로 들어온 계정이 서버에 글을 남길 수 없어서, 메일로 보내 주세요."}</p><div class="row"><a class="go fbmail" target="_blank" rel="noopener" href="mailto:${encodeURIComponent(mail).replace(/%40/g,"@")}?subject=${encodeURIComponent("[역사 연표 러시 피드백] "+FBK[e.k])}&body=${encodeURIComponent(txt)}">메일 앱으로 보내기</a><button class="ghost" type="button" id="fbCopy">내용 복사</button></div><p class="muted">메일 앱이 안 열리면 내용을 복사해서 <b></b>으로 보내 주세요.</p>`:`<p>${SITE?"지금 서버에 저장하지 못했어요.":"베타 버전에서는 링크로 들어온 계정이 서버에 글을 남길 수 없어요."} 아래 내용을 복사해서 제작자에게 카톡 등으로 보내 주세요.</p><div class="row"><button class="go" type="button" id="fbCopy">내용 복사</button></div>`}<textarea class="inp fbta" id="fbCopyTx" readonly rows="4"></textarea></div>`;
+  $("#fbOut").innerHTML=`<div class="fbalt">${mail?`<p>${SITE?"지금 서버에 저장하지 못했어요. 메일로 보내 주세요.":"베타 버전에서는 링크로 들어온 계정이 서버에 글을 남길 수 없어서, 메일로 보내 주세요."}</p><div class="row"><a class="go fbmail" target="_blank" rel="noopener" href="mailto:${encodeURIComponent(mail).replace(/%40/g,"@")}?subject=${encodeURIComponent("[역사 연표 러쉬 피드백] "+FBK[e.k])}&body=${encodeURIComponent(txt)}">메일 앱으로 보내기</a><button class="ghost" type="button" id="fbCopy">내용 복사</button></div><p class="muted">메일 앱이 안 열리면 내용을 복사해서 <b></b>으로 보내 주세요.</p>`:`<p>${SITE?"지금 서버에 저장하지 못했어요.":"베타 버전에서는 링크로 들어온 계정이 서버에 글을 남길 수 없어요."} 아래 내용을 복사해서 제작자에게 카톡 등으로 보내 주세요.</p><div class="row"><button class="go" type="button" id="fbCopy">내용 복사</button></div>`}<textarea class="inp fbta" id="fbCopyTx" readonly rows="4"></textarea></div>`;
   $("#fbCopyTx").value=txt;const mb=$("#fbOut .muted b");if(mb)mb.textContent=mail}
 async function copyFb(){const ta=$("#fbCopyTx");if(!ta)return;let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){}
   if(!ok){try{ta.focus();ta.select();ok=document.execCommand("copy")}catch(e){}}
@@ -1763,7 +1833,7 @@ async function ensureCode(){if(FR.code)return FR.code;
   try{const q=await ON.db.collection("fcodes").where("uid","==",ON.uid).limit(1).get();if(q.docs.length){FR.code=q.docs[0].id;return FR.code}}catch(e){}
   for(let t=0;t<6;t++){const c=newCode(),r=ON.db.doc("fcodes/"+c);try{const s=await r.get();if(s.exists)continue;await r.set({uid:ON.uid,at:Date.now()});FR.code=c;return c}catch(e){}}
   return""}
-function heartbeat(){if(canFriend())ON.db.doc("presence/"+ON.uid).set({at:Date.now()}).catch(()=>{})}
+function heartbeat(){if(canFriend()&&!ON.deleting)ON.db.doc("presence/"+ON.uid).set({at:Date.now()}).catch(()=>{})}
 function startFriends(){if(FR.on||!canFriend())return;FR.on=true;try{startDuelSubs()}catch(e){}
   ensureCode().then(()=>{if(tab==="friends")renderFriends()});
   ON.db.collection("friendships").where("members","array-contains",ON.uid).onSnapshot(s=>{
@@ -1789,7 +1859,7 @@ function frRow(d,kind){const u=otherOf(d),n=frNick(u,d),i=FR.info[u],t=i&&i.titl
   if(kind==="in")return`<li><span class="frn"><b>${esc(n)}</b>${t}<small class="muted">${esc(rel(Number(d.at)||0))} 신청</small></span><span class="fra"><button class="go" type="button" data-fracc="${esc(d.id)}">수락</button><button class="ghost" type="button" data-frdel="${esc(d.id)}" data-frmsg="거절했어요">거절</button></span></li>`;
   if(kind==="out")return`<li><span class="frn"><b>${esc(n)}</b>${t}<small class="muted">수락을 기다리는 중</small></span><span class="fra"><button class="ghost" type="button" data-frdel="${esc(d.id)}" data-frmsg="신청을 취소했어요">취소</button></span></li>`;
   const [on,ot]=onlineTxt(u),x=i&&i.x||{};
-  return`<li><span class="dot ${on}" aria-hidden="true"></span><span class="frn"><b>${esc(n)}</b>${t}<small class="${on?"onl":"muted"}">${ot}</small><small class="muted">${MK.map(m=>`${esc(MODES[m].n)} ${fmt(Number(x[MODES[m].f])||0)}`).join(" · ")}</small></span>
+  return`<li><span class="dot ${on}" aria-hidden="true"></span><span class="frn"><b>${esc(n)}</b>${t}<small class="${on?"onl":"muted"}">${ot}</small><small class="muted">${MK.map(m=>`${esc(MODES[m].n)} ${fmt(Number(x[MODES[m].f])||0)}`).join(" · ")}</small>${frRecHtml(u)}</span>
     <span class="fra"><button class="go" type="button" data-frduel="${esc(u)}">대결 신청</button><button class="lnk" type="button" data-frrm="${esc(d.id)}">삭제</button></span></li>`}
 function renderFriends(){const host=$("#friendsBody");if(!host)return;
   if(!SITE||!ON.db){host.innerHTML=`<section class="panel"><p class="muted">친구 기능은 사이트에 접속해 있을 때 쓸 수 있어요.</p></section>`;return}
@@ -1832,102 +1902,268 @@ function friendsClick(t){
   if(t.dataset.frrm){if(!armed(t,"삭제","정말 삭제할까요?"))return true;dropFriend(t.dataset.frrm,"친구를 삭제했어요");return true}
   return false}
 
-/* ---------- 친선전 (사이트 판 · 친구끼리) ----------
-   matches/<id> : a(신청한 사람) b(받은 사람) mode seed n status(invite|live|done|declined|cancelled) startAt
-                  st.<uid> = {n 푼 문제, s 점수, l 목숨, ok 정답 수, hb 마지막 신호, done}
-   두 사람이 같은 seed로 문제를 뽑아서 똑같은 문제를 같은 순서로 푼다. 점수·포인트·리더보드에는 남지 않는다. */
-const DUELN=15,DUEL_WAIT=60000,DUEL_LEFT=25000;
-const DU={invites:[],seen:new Set(),wait:null,un:null,match:null,hb:0,lastW:0,cd:0,poll:0};
+/* ---------- 온라인 1대1 (사이트 판): 친구와 친선전 · 랜덤 매칭 ----------
+   matches/<id> : a(만든 사람) b nicks mode seed n status(invite|live|declined|cancelled) at startAt [kind:"rand"]
+                  st.<uid> = {n 푼 문제, s 점수, l 목숨, ok 정답 수, h 문제별 결과("2010…"), hb 마지막 신호, done, ff 기권}
+   queue/<uid>  : 랜덤 매칭 대기열 {mode nick at hb status(wait|idle|matched) match}
+   data/users/<uid>/duel : 내 1대1 전적 {r 랜덤전 {w,l,d}, f 친구별 친선전 {<uid>:{w,l,d}}, ids 이미 반영한 대결}
+   두 사람이 같은 seed로 문제를 뽑아서 똑같은 문제를 같은 순서로 푼다. 최고 기록·리더보드에는 남지 않는다.
+   기기마다 시계가 조금씩 다를 수 있어서, '상대가 나갔는지'와 카운트다운은 내 기기에서 신호를 받은 시각으로 판단한다. */
+const DUELN=15,DUEL_WAIT=60000,DUEL_LEFT=25000,Q_FRESH=20000,Q_MAX=120000,RPTS={w:10,d:6,l:4};
+const DU={invites:[],seen:new Set(),wait:null,un:null,match:null,hb:0,lastW:0,cd:0,sub:false,setup:null,inv:null,invT:0,dlg:null,
+  q:null,qdocs:[],qhb:{},qinit:false,qun:null,qme:null,qt:0,rmode:null,rec:null,recP:null,ffAt:0};
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* 문제마다 (seed, 몇 번째 문제)로 난수를 새로 만든다 → 화면 그리기에서 난수를 몇 번 쓰든 두 사람 문제가 어긋나지 않음 */
 function seeded(fn,k){if(!run||!run.duel)return fn();const r0=Math.random;Math.random=mulberry((run.duel.seed^Math.imul((k==null?run.n:k)+1,0x9E3779B1))|0);try{return fn()}finally{Math.random=r0}}
 const duelSpd=()=>run&&run.duel?"normal":P.opt.spd;
 const inDuel=()=>!!(run&&run.duel&&run.phase!=="over");
+const canRand=()=>SITE&&!!ON.db&&!!ON.uid&&!!P.nick&&typeof ON.db.tx==="function";
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function duelOther(m){return m.a===ON.uid?m.b:m.a}
 function duelNick(m,u){return m&&m.nicks&&typeof m.nicks[u]==="string"&&m.nicks[u]?m.nicks[u]:"상대"}
-function startDuelSubs(){if(DU.sub||!canFriend())return;DU.sub=true;
+/* 전적 */
+const recOf=x=>({w:Number(x&&x.w)||0,l:Number(x&&x.l)||0,d:Number(x&&x.d)||0});
+const recTxt=x=>{const r=recOf(x);return r.w+r.l+r.d?`${r.w}승 ${r.l}패${r.d?` ${r.d}무`:""}`:"아직 없음"};
+const recPath=()=>"data/users/"+ON.uid+"/duel";
+function loadRec(){if(DU.recP||!SITE||!ON.db||!ON.uid)return DU.recP||Promise.resolve();DU.rec={r:recOf(),f:{},ids:[]};
+  DU.recP=ON.db.doc(recPath()).get().then(s=>{if(s.exists){const d=s.data()||{};DU.rec={r:recOf(d.r),f:d.f&&typeof d.f==="object"?d.f:{},ids:Array.isArray(d.ids)?d.ids.slice(-30):[]}}if(tab==="friends")renderFriends()}).catch(()=>{});return DU.recP}
+function frRecHtml(u){const r=DU.rec&&DU.rec.f[u];return r&&(r.w||r.l||r.d)?`<small class="muted">친선전 ${recTxt(r)}</small>`:""}
+async function settle(k){const d=run.duel;if(d.settled)return;d.settled=true;await loadRec();const R=DU.rec;if(R.ids.includes(d.id))return;R.ids=R.ids.concat(d.id).slice(-30);
+  if(d.rand){R.r=recOf(R.r);R.r[k]++;const p=d.ff?0:RPTS[k];if(p){P.points+=p;P.earned+=p;save();renderMe()}d.pts=p}
+  else{const x=recOf(R.f[d.opp]);x[k]++;R.f[d.opp]=x}
+  ON.db.doc(recPath()).set({r:R.r,f:R.f,ids:R.ids}).catch(()=>{});
+  if(run&&run.duel===d&&run.phase==="over"){d.key="";duelRefresh()}}
+/* 받은 친선전 신청 구독 (구글 로그인한 사람만) */
+function startDuelSubs(){if(DU.sub||!canFriend())return;DU.sub=true;loadRec();
   ON.db.collection("matches").where("b","==",ON.uid).where("status","==","invite").onSnapshot(s=>{const now=Date.now();
     DU.invites=s.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},d.data()||{})).filter(m=>now-(Number(m.at)||0)<DUEL_WAIT).sort((x,y)=>(y.at||0)-(x.at||0));showInvite()},()=>{})}
-/* 대결 창 (설정 · 기다림 · 받은 신청 · 카운트다운을 한 창에서) */
-function duelDlg(html){const d=$("#duelDlg");$("#duelBox").innerHTML=html;d.hidden=false;const f=d.querySelector("button.go");if(f)setTimeout(()=>f.focus(),30)}
-function closeDuelDlg(){$("#duelDlg").hidden=true;$("#duelBox").innerHTML=""}
-function openDuelSetup(uid){if(!canFriend())return;if(inDuel()){toast("지금 대결 중이에요");return}
-  const n=frNick(uid);DU.setup={uid,mode:MK.includes(P.mode)?P.mode:"mod"};
-  duelDlg(`<h2>${esc(n)}님에게 친선전 신청</h2><p class="muted" style="margin:0 0 10px">${DUELN}문제 · 목숨 3개 · 속도 ‘보통’으로 같은 문제를 동시에 풀어요. 친선전 점수는 기록·포인트에 남지 않아요.</p>
-    <p class="lbl">모드</p><div class="seg" id="duelMode">${MK.map(k=>`<button type="button" data-dmode="${k}" aria-pressed="${k===DU.setup.mode}">${esc(MODES[k].n)}</button>`).join("")}</div>
-    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="ghost" type="button" data-dclose="1">닫기</button><button class="go" type="button" id="duelSend">신청하기</button></div>`)}
+/* 대결 창 하나를 여러 용도로 쓴다: hub(1대1 메뉴) setup(친선전 설정) wait(수락 기다림) invite(받은 신청) search(랜덤 찾는 중) cd(카운트다운) */
+function duelDlg(html,kind){const d=$("#duelDlg");$("#duelBox").innerHTML=html;d.hidden=false;DU.dlg=kind||"x";const f=d.querySelector("button.go");if(f&&kind!=="cd")setTimeout(()=>f.focus(),30)}
+function closeDuelDlg(){$("#duelDlg").hidden=true;$("#duelBox").innerHTML="";DU.dlg=null;if(!DU.q)unwatchQueue()}
+const modeSeg=(attr,cur,cnt)=>`<div class="seg dmode">${MK.map(k=>`<button type="button" ${attr}="${k}" aria-pressed="${k===cur}">${esc(MODES[k].n)}${cnt&&cnt[k]?` <small class="qn">대기 ${cnt[k]}</small>`:""}</button>`).join("")}</div>`;
+/* ----- 친선전 ----- */
+function openDuelSetup(uid,mode){if(!canFriend())return;if(inDuel()){toast("지금 대결 중이에요");return}if(DU.q){toast("랜덤 매칭을 기다리는 중이에요");return}
+  const n=frNick(uid);DU.setup={uid,mode:MK.includes(mode)?mode:MK.includes(P.mode)?P.mode:"mod"};const r=DU.rec&&DU.rec.f[uid];
+  duelDlg(`<h2>${esc(n)}님에게 친선전 신청</h2><p class="muted" style="margin:0 0 10px">${DUELN}문제 · 목숨 3개 · 속도 ‘보통’으로 같은 문제를 동시에 풀어요. 친선전은 기록·포인트에 남지 않아요.</p>${r&&(r.w||r.l||r.d)?`<p class="muted" style="margin:0 0 10px">${esc(n)}님과 친선전 전적: <b>${recTxt(r)}</b></p>`:""}
+    <p class="lbl">모드</p>${modeSeg("data-dmode",DU.setup.mode)}
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="ghost" type="button" data-dclose="1">닫기</button><button class="go" type="button" id="duelSend">신청하기</button></div>`,"setup")}
 async function sendDuel(){const st=DU.setup;if(!st)return;const b=$("#duelSend");if(b)b.disabled=true;
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8),seed=Math.floor(Math.random()*2147483647);
   const m={a:ON.uid,b:st.uid,nicks:{[ON.uid]:P.nick||"",[st.uid]:frNick(st.uid)},mode:st.mode,seed,n:DUELN,status:"invite",at:Date.now(),st:{},startAt:0};
   try{await ON.db.doc("matches/"+id).set(m)}catch(e){if(b)b.disabled=false;toast("신청하지 못했어요. 서로 친구인지 확인해 주세요");return}
-  DU.wait=Object.assign({id},m);watchMatch(id);waitUI()}
-function waitUI(){const w=DU.wait;if(!w)return;clearInterval(DU.cd);const draw=()=>{const left=Math.max(0,Math.ceil((w.at+DUEL_WAIT-Date.now())/1000));
-    const el=$("#duelLeft");if(el)el.textContent=left;if(left<=0){clearInterval(DU.cd);ON.db.doc("matches/"+w.id).update({status:"cancelled"}).catch(()=>{});endWait("상대가 응답하지 않았어요")}};
-  duelDlg(`<h2>대결 신청을 보냈어요</h2><p>${esc(duelNick(w,w.b))}님이 수락하기를 기다리는 중이에요 · <b id="duelLeft">60</b>초</p><p class="muted">${esc(MODES[w.mode].n)} · ${w.n}문제</p><div class="row" style="justify-content:flex-end"><button class="ghost" type="button" id="duelCancel">취소</button></div>`);
+  DU.setup=null;DU.wait=Object.assign({id,t0:Date.now()},m);watchMatch(id);waitUI()}
+function waitUI(){const w=DU.wait;if(!w)return;clearInterval(DU.cd);
+  duelDlg(`<h2>대결 신청을 보냈어요</h2><p>${esc(duelNick(w,w.b))}님이 수락하기를 기다리는 중이에요 · <b id="duelLeft">60</b>초</p><p class="muted">${esc(MODES[w.mode].n)} · ${w.n}문제</p><div class="row" style="justify-content:flex-end"><button class="ghost" type="button" id="duelCancel">취소</button></div>`,"wait");
+  const draw=()=>{if(DU.wait!==w){clearInterval(DU.cd);return}const left=Math.max(0,Math.ceil((w.t0+DUEL_WAIT-Date.now())/1000));const el=$("#duelLeft");if(el)el.textContent=left;
+    if(left<=0){clearInterval(DU.cd);ON.db.doc("matches/"+w.id).update({status:"cancelled"}).then(()=>endWait("상대가 응답하지 않았어요")).catch(()=>{if(DU.wait===w&&!(DU.match&&DU.match.id===w.id&&DU.match.status==="live"))endWait("")})}};
   draw();DU.cd=setInterval(draw,1000)}
 function endWait(msg){clearInterval(DU.cd);DU.wait=null;if(DU.un&&!(DU.match&&DU.match.status==="live")){DU.un();DU.un=null}closeDuelDlg();if(msg)toast(msg)}
-/* 받은 신청: 가장 최근 것 하나를 창으로 보여 준다 */
-function showInvite(){if(inDuel()||DU.wait||!$("#duelDlg").hidden)return;const m=DU.invites.find(x=>!DU.seen.has(x.id));if(!m)return;DU.seen.add(m.id);DU.inv=m;
-  duelDlg(`<h2>친선전 신청이 왔어요!</h2><p><b>${esc(duelNick(m,m.a))}</b>님이 <b>${esc(MODES[m.mode]?MODES[m.mode].n:"")}</b> ${m.n}문제 대결을 신청했어요.</p>${run&&run.phase!=="over"?`<p class="muted">수락하면 지금 하던 게임은 끝나요.</p>`:""}
-    <div class="row" style="justify-content:flex-end"><button class="ghost" type="button" id="duelNo">거절</button><button class="go" type="button" id="duelYes">수락하고 시작</button></div>`)}
-async function answerInvite(yes){const m=DU.inv;DU.inv=null;closeDuelDlg();if(!m)return;
+/* 받은 신청: 화면이 비어 있으면 창으로, 게임 중이거나 다른 창이 떠 있으면 아래쪽 알림 줄로 (게임을 가리지 않게) */
+function showInvite(){if(inDuel()||DU.inv)return;const now=Date.now(),m=DU.invites.find(x=>!DU.seen.has(x.id)&&now-(Number(x.at)||0)<DUEL_WAIT);if(!m)return;DU.seen.add(m.id);DU.inv=m;
+  const playing=run&&!run.duel&&run.phase!=="over",who=esc(duelNick(m,m.a)),what=`${esc(MODES[m.mode]?MODES[m.mode].n:"")} ${m.n}문제`;
+  if(!playing&&!DU.q&&!dlgOpen())duelDlg(`<h2>친선전 신청이 왔어요!</h2><p><b>${who}</b>님이 <b>${what}</b> 대결을 신청했어요.</p>
+    <div class="row" style="justify-content:flex-end"><button class="ghost" type="button" data-dinv="no">거절</button><button class="go" type="button" data-dinv="yes">수락하고 시작</button></div>`,"invite");
+  else{const b=$("#duelInv");b.innerHTML=`<span class="dit"><b>${who}</b>님의 친선전 신청 · ${what}${playing?`<small>수락하면 지금 게임은 여기까지 점수로 끝나요</small>`:DU.q?`<small>수락하면 랜덤 매칭은 그만둬요</small>`:""}</span><span class="fra"><button class="ghost" type="button" data-dinv="no">거절</button><button class="go" type="button" data-dinv="yes">수락</button></span>`;b.hidden=false}
+  clearTimeout(DU.invT);DU.invT=setTimeout(()=>{if(DU.inv===m){DU.inv=null;hideInvBar();if(DU.dlg==="invite")closeDuelDlg();toast("친선전 신청 시간이 지났어요");setTimeout(showInvite,300)}},Math.max(1000,DUEL_WAIT-(now-(Number(m.at)||0))))}
+function hideInvBar(){const b=$("#duelInv");if(b){b.hidden=true;b.innerHTML=""}}
+async function answerInvite(yes){const m=DU.inv;DU.inv=null;clearTimeout(DU.invT);hideInvBar();if(DU.dlg==="invite")closeDuelDlg();if(!m)return;
   if(!yes){ON.db.doc("matches/"+m.id).update({status:"declined"}).catch(()=>{});setTimeout(showInvite,300);return}
-  try{await ON.db.doc("matches/"+m.id).update({status:"live",startAt:Date.now()+4000})}catch(e){toast("대결을 시작하지 못했어요. 신청이 취소됐을 수 있어요");return}
+  if(DU.q)leaveQueue("");if(DU.wait){ON.db.doc("matches/"+DU.wait.id).update({status:"cancelled"}).catch(()=>{});endWait("")}if(DU.dlg){closeDuelDlg();DU.setup=null}
+  if(run&&!run.duel&&run.phase!=="over"){clearTimeout(advT);cancelAnimationFrame(raf);endGame()}
+  try{await ON.db.doc("matches/"+m.id).update({status:"live",startAt:Date.now()+4000})}catch(e){toast("대결을 시작하지 못했어요. 신청이 취소됐거나 시간이 지났을 수 있어요");setTimeout(showInvite,300);return}
   watchMatch(m.id)}
+/* 대결 문서 지켜보기 (친선전·랜덤 공통) */
 function watchMatch(id){if(DU.un){DU.un();DU.un=null}
   DU.un=ON.db.doc("matches/"+id).onSnapshot(s=>{if(!s.exists)return;const m=Object.assign({id},s.data()||{});const prev=DU.match;DU.match=m;
     if(DU.wait&&DU.wait.id===id){if(m.status==="declined"){endWait(`${duelNick(m,m.b)}님이 대결을 거절했어요`);return}if(m.status==="cancelled"){endWait("");return}}
-    if(m.status==="live"&&(!prev||prev.status!=="live"||prev.id!==id))countdown(m);
-    if(run&&run.duel&&run.duel.id===id){renderHud();if(run.phase==="over")renderPlay()}},()=>{})}
-function countdown(m){clearInterval(DU.cd);DU.wait=null;const go=Number(m.startAt)||Date.now();
+    if(m.status==="live"&&(!prev||prev.id!==id||prev.status!=="live")&&!(run&&run.duel&&run.duel.id===id))countdown(m);
+    if(run&&run.duel&&run.duel.id===id){const op=m.st&&m.st[run.duel.opp];if(op&&op.hb!==run.duel.opHb){run.duel.opHb=op.hb;run.duel.opSeen=Date.now()}duelRefresh()}},()=>{})}
+function countdown(m){clearInterval(DU.cd);DU.wait=null;hideInvBar();const now=Date.now(),go=now+Math.min(4500,Math.max(1500,(Number(m.startAt)||now)-now));
   const draw=()=>{const left=Math.ceil((go-Date.now())/1000);if(left<=0){clearInterval(DU.cd);closeDuelDlg();beginDuel(m);return}
-    duelDlg(`<div class="duelcd"><p>${esc(duelNick(m,m.a))} <span class="vs">VS</span> ${esc(duelNick(m,m.b))}</p><b>${left}</b><p class="muted">${esc(MODES[m.mode].n)} · ${m.n}문제 · 같은 문제가 나와요</p></div>`)};
+    duelDlg(`<div class="duelcd">${m.kind==="rand"?`<p class="kicker">랜덤 매칭 성공!</p>`:""}<p>${esc(duelNick(m,m.a))} <span class="vs">VS</span> ${esc(duelNick(m,m.b))}</p><b>${left}</b><p class="muted">${esc(MODES[m.mode].n)} · ${m.n}문제 · 같은 문제가 나와요</p></div>`,"cd")};
   draw();DU.cd=setInterval(draw,250)}
-function beginDuel(m){clearTimeout(advT);cancelAnimationFrame(raf);setTab("game");const opp=duelOther(m);
+function beginDuel(m){if(run&&!run.duel&&run.phase!=="over"){clearTimeout(advT);cancelAnimationFrame(raf);endGame()}
+  clearTimeout(advT);cancelAnimationFrame(raf);setTab("game");const opp=duelOther(m);DU.ffAt=0;
   run={m:m.mode,score:0,lives:3,combo:0,maxC:0,n:0,ok:0,deck:null,di:0,cycle:1,q:null,hist:[],phase:"q",r0:null,b0:0,broke:true,kb:false,
-    duel:{id:m.id,opp,N:Number(m.n)||DUELN,seed:Number(m.seed)||1,oppNick:duelNick(m,opp)}};
+    duel:{id:m.id,opp,N:Number(m.n)||DUELN,seed:Number(m.seed)||1,oppNick:duelNick(m,opp),rand:m.kind==="rand",t0:Date.now(),opSeen:0,opHb:null,key:""}};
   run.deck=seeded(()=>deckFor(run.m),-7);duelPush();nextQ();clearInterval(DU.hb);
-  DU.hb=setInterval(()=>{if(!run||!run.duel){clearInterval(DU.hb);return}if(run.phase!=="over"&&Date.now()-DU.lastW>6000)duelPush();if(run.phase==="over")renderPlay();else renderHud()},3000)}
-function duelPush(){if(!run||!run.duel)return;DU.lastW=Date.now();const d=run.duel;
-  ON.db.doc("matches/"+d.id).update({["st."+ON.uid]:{n:run.n,s:run.score,l:run.lives,ok:run.ok,hb:Date.now(),done:run.phase==="over"||run.lives<=0||run.n>=d.N}}).catch(()=>{})}
-function duelDone(){if(!run||!run.duel)return;clearTimeout(advT);cancelAnimationFrame(raf);run.phase="over";duelPush();renderAll();window.scrollTo({top:0,behavior:"auto"})}
-function duelState(){const m=DU.match,d=run.duel;const st=m&&m.st||{},me=st[ON.uid]||{},op=st[d.opp]||null,now=Date.now();
-  const opLeft=op?(!op.done&&now-(Number(op.hb)||0)>DUEL_LEFT):(m&&m.status==="live"&&now-(Number(m.startAt)||now)>DUEL_LEFT);
-  return{me,op:op||{n:0,s:0,l:3,ok:0},opDone:!!(op&&op.done),opLeft}}
-function duelHudHtml(){if(!run||!run.duel)return"";const{op,opDone,opLeft}=duelState(),d=run.duel;
-  return`<div class="duelbar"><span class="vs">VS</span><b>${esc(d.oppNick)}</b><span>${opLeft?"연결이 끊긴 것 같아요":opDone?"다 풀었어요":`${Math.min(op.n+1,d.N)}/${d.N}번째`}</span><span>점수 <b>${fmt(op.s||0)}</b></span><span class="hearts sm">${[0,1,2].map(i=>heart(i<(op.l??3))).join("")}</span></div>`}
-function duelOverHtml(){const d=run.duel,{op,opDone,opLeft}=duelState(),me={s:run.score,ok:run.ok};
-  const fin=opDone||opLeft;let res="",cls="";
-  if(fin){if(opLeft&&!opDone){res="승리 (상대가 나갔어요)";cls="win"}else if(me.s!==op.s){const w=me.s>op.s;res=w?"승리!":"패배";cls=w?"win":"lose"}else if(me.ok!==op.ok){const w=me.ok>op.ok;res=w?"승리! (정답 수)":"패배 (정답 수)";cls=w?"win":"lose"}else{res="무승부";cls="draw"}}
-  return`<div class="over duelover"><p class="kicker">친선전 · ${esc(MODES[run.m].n)} · ${d.N}문제</p>
-  ${fin?`<h2 class="dres ${cls}">${res}</h2>`:`<h2>다 풀었어요!</h2><p class="muted">${esc(d.oppNick)}님이 끝나기를 기다리는 중이에요 · 지금 ${Math.min(op.n+1,d.N)}/${d.N}번째</p>`}
-  <div class="duelcmp"><div class="me"><small>나 · ${esc(P.nick||"")}</small><b>${fmt(me.s)}</b><small>정답 ${me.ok}개</small></div><span class="vs">VS</span><div><small>${esc(d.oppNick)}</small><b>${fmt(op.s||0)}</b><small>정답 ${op.ok||0}개${opDone?"":" · 진행 중"}</small></div></div>
-  <p class="muted">친선전 점수는 기록·포인트에 남지 않아요.</p>
-  <div class="row">${fin?`<button class="go" type="button" data-frduel="${esc(d.opp)}">${ICON.play}다시 대결 신청</button>`:""}<button class="ghost" id="lobbyBtn" type="button">로비로</button></div>
-  <h3 style="margin-top:22px">정답 다시 보기</h3><div class="flt" id="flt"></div><ul class="rv" id="rv"></ul></div>`}
+  DU.hb=setInterval(()=>{if(!run||!run.duel){clearInterval(DU.hb);return}if(run.phase!=="over"&&Date.now()-DU.lastW>6000)duelPush();duelRefresh();if(run.phase==="over"&&run.duel.final)clearInterval(DU.hb)},3000)}
+function leaveDuel(){clearInterval(DU.hb);if(DU.un){DU.un();DU.un=null}DU.match=null}
+function duelPush(){if(!run||!run.duel||ON.deleting)return;DU.lastW=Date.now();const d=run.duel;
+  const me={n:run.n,s:run.score,l:run.lives,ok:run.ok,h:run.hist.map(h=>h.v||0).join("").slice(0,40),hb:Date.now(),done:run.phase==="over"||run.lives<=0||run.n>=d.N};if(d.ff)me.ff=true;
+  ON.db.doc("matches/"+d.id).update({["st."+ON.uid]:me}).catch(()=>{})}
+function duelDone(ff){if(!run||!run.duel||run.phase==="over")return;clearTimeout(advT);cancelAnimationFrame(raf);if(ff)run.duel.ff=true;run.phase="over";reviewF="all";duelPush();renderAll();window.scrollTo({top:0,behavior:"auto"})}
+function duelState(){const m=DU.match,d=run.duel,st=m&&m.id===d.id&&m.st||{},op=st[d.opp]||null,now=Date.now(),opFF=!!(op&&op.ff),opDone=!!(op&&op.done);
+  const opLeft=!opFF&&!opDone&&now-(d.opSeen||d.t0)>DUEL_LEFT;
+  return{op:op||{n:0,s:0,l:3,ok:0,h:""},opDone,opLeft,opFF}}
+/* 결과는 한 번 정해지면 고정 (전적·포인트도 그때 한 번만 반영) */
+function duelResult(){const d=run.duel;if(d.final)return d.final;const{op,opDone,opLeft,opFF}=duelState(),me={s:run.score,ok:run.ok};let r=null;
+  if(d.ff)r={k:"l",t:"기권패"};
+  else if(opFF)r={k:"w",t:"승리! (상대가 기권했어요)"};
+  else if(opLeft)r={k:"w",t:"승리! (상대가 나갔어요)"};
+  else if(opDone){const os=Number(op.s)||0,ook=Number(op.ok)||0;r=me.s!==os?(me.s>os?{k:"w",t:"승리!"}:{k:"l",t:"패배"}):me.ok!==ook?(me.ok>ook?{k:"w",t:"승리! (정답 수)"}:{k:"l",t:"패배 (정답 수)"}):{k:"d",t:"무승부"}}
+  if(r){d.final=r;settle(r.k)}return r}
+function duelRefresh(){if(!run||!run.duel)return;if(run.phase!=="over"){renderHud();return}
+  const{op,opLeft}=duelState(),d=run.duel,k=JSON.stringify(op)+opLeft+!!d.final+(d.pts||0)+(DU.rec?JSON.stringify(DU.rec.r):"");if(k===d.key)return;d.key=k;renderPlay()}
+function duelHudHtml(){if(!run||!run.duel)return"";const{op,opDone,opLeft,opFF}=duelState(),d=run.duel,arm=Date.now()-DU.ffAt<4000;
+  const st=opFF?"기권했어요":opLeft?"연결이 끊긴 것 같아요":opDone?"다 풀었어요":`${Math.min((op.n||0)+1,d.N)}/${d.N}번째`;
+  return`<div class="duelbar"><span class="vs">VS</span><b>${esc(d.oppNick)}</b><span>${st}</span><span>점수 <b>${fmt(op.s||0)}</b></span><span class="hearts sm">${[0,1,2].map(i=>heart(i<(op.l??3))).join("")}</span>
+    <span class="dbx">${opLeft||opFF?`<button class="go" type="button" data-dend="1">지금 끝내고 승리</button>`:`<button class="lnk${arm?" arm":""}" type="button" data-dff="1">${arm?"정말 기권할까요?":"기권"}</button>`}</span></div>`}
+function duelTag(ix){if(!run||!run.duel)return"";const{op}=duelState(),c=(op.h||"")[ix],t=c==="2"?["ok","○ 정답"]:c==="1"?["ctx","△ 부분 정답"]:c==="0"?["bad","× 틀림"]:["","아직 안 풀었어요"];
+  return`<p class="m dtag ${t[0]}">${esc(run.duel.oppNick)}: <b>${t[1]}</b></p>`}
+function duelOverHtml(){const d=run.duel,{op}=duelState(),r=duelResult(),me={s:run.score,ok:run.ok};
+  const again=d.rand?`<button class="go" type="button" data-rand="${esc(run.m)}">${ICON.play}다시 랜덤 매칭</button>`:`<button class="go" type="button" data-frduel="${esc(d.opp)}" data-frmode="${esc(run.m)}">${ICON.play}다시 대결 신청</button>`;
+  const isFr=FR.docs.some(x=>Array.isArray(x.members)&&x.members.includes(d.opp));
+  const addf=d.rand&&canFriend()&&!isFr?`<button class="ghost" type="button" data-raddf="${esc(d.opp)}">친구 신청</button>`:"";
+  const rec=DU.rec?(d.rand?`랜덤전 전적 ${recTxt(DU.rec.r)}`:`${esc(d.oppNick)}님과 친선전 전적 ${recTxt(DU.rec.f[d.opp])}`):"";
+  const note=d.rand?`${d.pts?`이번 랜덤전으로 <b>+${d.pts}P</b>를 받았어요 · `:""}랜덤전은 승리 +${RPTS.w}P · 무승부 +${RPTS.d}P · 패배 +${RPTS.l}P (기권은 0P)`:"친선전은 기록·포인트에 남지 않아요";
+  return`<div class="over duelover"><p class="kicker">${d.rand?"랜덤 매칭":"친선전"} · ${esc(MODES[run.m].n)} · ${d.N}문제</p>
+  ${r?`<h2 class="dres ${{w:"win",l:"lose",d:"draw"}[r.k]}">${r.t}</h2>`:`<h2>다 풀었어요!</h2><p class="muted">${esc(d.oppNick)}님이 끝나기를 기다리는 중이에요 · 지금 ${Math.min((op.n||0)+1,d.N)}/${d.N}번째</p>`}
+  <div class="duelcmp"><div class="me"><small>나 · ${esc(P.nick||"")}</small><b>${fmt(me.s)}</b><small>정답 ${me.ok}개</small></div><span class="vs">VS</span><div><small>${esc(d.oppNick)}</small><b>${fmt(op.s||0)}</b><small>정답 ${op.ok||0}개${op.done||r?"":" · 진행 중"}</small></div></div>
+  <p class="muted">${note}${rec?` · ${rec}`:""}</p>
+  <div class="row">${r?again+addf:""}<button class="ghost" id="lobbyBtn" type="button">로비로</button></div>
+  <h3 style="margin-top:22px">정답 다시 보기 <small class="muted" style="font-size:14px">문제마다 ${esc(d.oppNick)}님 결과도 함께 보여요</small></h3><div class="flt" id="flt"></div><ul class="rv" id="rv"></ul></div>`}
+/* 랜덤전 상대에게 친구 신청 (상대도 구글 로그인이어야 함) */
+async function reqFriendUid(uid,btn){if(!canFriend()||FR.busy)return;if(btn)btn.disabled=true;
+  try{const c=await ON.db.collection("fcodes").where("uid","==",uid).limit(1).get();if(!c.docs.length){toast("상대가 구글로 로그인하지 않아서 친구 신청을 보낼 수 없어요");return}
+    const [a,b]=pairOf(ON.uid,uid),id=a+"_"+b;if(FR.docs.some(x=>x.id===id)){toast("이미 친구거나 친구 신청을 주고받은 상대예요");return}
+    if(FR.docs.length>=FRMAX){toast(`친구와 신청은 합쳐서 ${FRMAX}개까지예요`);return}
+    const nick=run&&run.duel&&run.duel.opp===uid?run.duel.oppNick:"";
+    await ON.db.doc("friendships/"+id).set({members:[a,b],from:ON.uid,to:uid,status:"pending",at:Date.now(),nicks:{[ON.uid]:P.nick||"",[uid]:nick}});
+    toast(`${nick||"상대"}님에게 친구 신청을 보냈어요`);if(btn)btn.hidden=true}
+  catch(e){toast("친구 신청을 보내지 못했어요")}finally{if(btn)btn.disabled=false}}
+/* ----- 1대1 메뉴 · 랜덤 매칭 -----
+   대기열에서 '나보다 먼저 기다린 사람'에게만 내가 먼저 연결을 시도한다 (두 사람이 서로를 동시에 잡는 일을 막음).
+   연결은 트랜잭션으로: 상대가 아직 기다리는 중일 때만 대결 문서를 만들고 두 사람 대기열 표시를 '연결됨'으로 바꾼다.
+   상대가 살아 있는지는 상대 신호(hb)가 내 기기에서 바뀌는 걸 본 시각으로 판단한다. */
+function open1v1(){if(!SITE){toast("온라인 1대1은 사이트 정식 출시 후에 열릴 예정이에요");return}if(inDuel()){toast("지금 대결 중이에요");return}if(DU.q){searchUI();return}
+  if(!canRand()){toast("닉네임을 정한 뒤에 할 수 있어요");return}DU.rmode=DU.rmode||(MK.includes(P.mode)?P.mode:"mod");watchQueue();render1v1();loadRec().then(()=>{if(DU.dlg==="hub")render1v1()})}
+function render1v1(){const c=qCount(),r=DU.rec&&(DU.rec.r.w||DU.rec.r.l||DU.rec.r.d)?` · 내 전적 <b>${recTxt(DU.rec.r)}</b>`:"";
+  duelDlg(`<h2>온라인 1대1</h2><p class="muted" style="margin:0 0 12px">같은 문제 ${DUELN}개를 동시에 풀어서 점수로 겨뤄요 · 목숨 3개 · 속도 ‘보통’ 고정</p>
+    <div class="onesec"><h3>랜덤 매칭</h3><p class="muted">같은 모드를 고른 사람과 자동으로 연결돼요 · 승리 +${RPTS.w}P · 무승부 +${RPTS.d}P · 패배 +${RPTS.l}P${r}</p>${modeSeg("data-rmode",DU.rmode,c)}
+      <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="go" type="button" id="randGo">${ICON.play}랜덤 매칭 시작</button></div></div>
+    <div class="onesec"><h3>친구와 친선전</h3><p class="muted">${ON.gacct?"친구 탭에서 친구 옆의 ‘대결 신청’을 눌러요 · 기록·포인트에 남지 않아요":"구글로 로그인한 친구끼리 할 수 있어요"}</p>
+      <div class="row" style="justify-content:flex-end"><button class="ghost" type="button" id="goFriends">친구 탭으로</button></div></div>
+    <div class="row" style="justify-content:flex-end;margin-top:6px"><button class="ghost" type="button" data-dclose="1">닫기</button></div>`,"hub")}
+function watchQueue(){if(DU.qun||!ON.db)return;DU.qinit=false;DU.qhb={};
+  DU.qun=ON.db.collection("queue").where("status","==","wait").onSnapshot(s=>{const now=Date.now();DU.qdocs=s.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},d.data()||{}));
+    for(const d of DU.qdocs){const p=DU.qhb[d.id];if(!p)DU.qhb[d.id]={hb:d.hb,seen:DU.qinit?now:0};else if(p.hb!==d.hb){p.hb=d.hb;p.seen=now}}
+    const had=DU.qinit;DU.qinit=true;if(DU.dlg==="hub"&&had)render1v1();if(DU.q)tryMatch()},()=>{})}
+function unwatchQueue(){if(DU.qun){DU.qun();DU.qun=null}DU.qdocs=[];DU.qhb={}}
+const qAlive=(d,now)=>d.id!==ON.uid&&d.status==="wait"&&!d.match&&DU.qhb[d.id]&&now-DU.qhb[d.id].seen<Q_FRESH;
+function qCount(){const now=Date.now(),c={};for(const d of DU.qdocs)if(qAlive(d,now))c[d.mode]=(c[d.mode]||0)+1;return c}
+async function joinQueue(m){if(!canRand()||inDuel()||DU.q)return;if(!MK.includes(m))m="mod";DU.rmode=m;const now=Date.now();
+  DU.q={mode:m,at:now,t0:now,hb:now,busy:false,tries:{}};watchQueue();searchUI();
+  try{await ON.db.doc("queue/"+ON.uid).set({mode:m,nick:String(P.nick||"").slice(0,12),at:now,hb:now,status:"wait",match:""})}
+  catch(e){stopQueue();closeDuelDlg();toast("랜덤 매칭을 시작하지 못했어요. 잠시 뒤 다시 해 주세요");return}
+  if(!DU.q)return;if(DU.qme)DU.qme();
+  DU.qme=ON.db.doc("queue/"+ON.uid).onSnapshot(s=>{if(!DU.q||!s.exists)return;const d=s.data()||{};if(d.status==="matched"&&d.match)gotMatch(d.match)},()=>{});
+  clearInterval(DU.qt);DU.qt=setInterval(qTick,1000)}
+function qTick(){const q=DU.q;if(!q||ON.deleting)return;const now=Date.now(),el=$("#qTime");if(el)el.textContent=mmss(now-q.t0);const c=$("#qCnt");if(c)c.textContent=qCount()[q.mode]||0;
+  /* 신호는 hb 칸만 바꾼다 (그 사이 상대가 나를 '연결됨'으로 바꿔도 덮어쓰지 않게) */
+  if(now-q.hb>5000){q.hb=now;ON.db.doc("queue/"+ON.uid).update({hb:now}).catch(()=>{})}
+  if(now-q.t0>Q_MAX){leaveQueue("지금은 함께 할 사람이 없어요. 조금 뒤에 다시 하거나 친구에게 친선전을 신청해 보세요");return}
+  tryMatch()}
+async function tryMatch(){const q=DU.q;if(!q||q.busy)return;const now=Date.now();
+  const c=DU.qdocs.filter(d=>qAlive(d,now)&&d.mode===q.mode&&((Number(d.at)||0)<q.at||((Number(d.at)||0)===q.at&&d.id<ON.uid))&&!(q.tries[d.id]>now)).sort((x,y)=>(x.at||0)-(y.at||0))[0];
+  if(!c)return;q.busy=true;q.tries[c.id]=now+6000;
+  const mid="r"+now.toString(36)+Math.random().toString(36).slice(2,7),seed=Math.floor(Math.random()*2147483647);let ok=false;
+  try{ok=await ON.db.tx(async t=>{const xs=await t.get("queue/"+c.id),ys=await t.get("queue/"+ON.uid);const x=xs.exists?xs.data()||{}:{},y=ys.exists?ys.data()||{}:{};
+      if(x.status!=="wait"||x.match||x.mode!==q.mode||y.status!=="wait"||y.match)return false;const t1=Date.now();
+      t.set("matches/"+mid,{a:ON.uid,b:c.id,nicks:{[ON.uid]:String(P.nick||"").slice(0,12),[c.id]:String(x.nick||"").slice(0,12)},mode:q.mode,seed,n:DUELN,status:"live",at:t1,st:{},startAt:t1+4000,kind:"rand"});
+      t.update("queue/"+c.id,{status:"matched",match:mid});t.update("queue/"+ON.uid,{status:"matched",match:mid});return true})}catch(e){ok=false}
+  if(DU.q===q)q.busy=false;if(ok)gotMatch(mid)}
+function gotMatch(mid){if(!DU.q)return;stopQueue();ON.db.doc("queue/"+ON.uid).update({status:"idle",match:""}).catch(()=>{});watchMatch(mid)}
+function stopQueue(){clearInterval(DU.qt);if(DU.qme){DU.qme();DU.qme=null}DU.q=null}
+function leaveQueue(msg){if(!DU.q)return;stopQueue();ON.db.doc("queue/"+ON.uid).update({status:"idle",match:""}).catch(()=>{});if(DU.dlg==="search")closeDuelDlg();else unwatchQueue();if(msg)toast(msg);setTimeout(showInvite,300)}
+function searchUI(){const q=DU.q;if(!q)return;
+  duelDlg(`<h2>상대를 찾는 중…</h2><div class="qspin" aria-hidden="true"></div><p style="text-align:center"><b>${esc(MODES[q.mode].n)}</b> 랜덤 매칭 · <b id="qTime">${mmss(Date.now()-q.t0)}</b></p>
+    <p class="muted" style="text-align:center">지금 같은 모드로 기다리는 사람 <b id="qCnt">${qCount()[q.mode]||0}</b>명 · 최대 2분까지 찾아요</p>
+    <div class="row" style="justify-content:flex-end"><button class="ghost" type="button" id="randStop">그만두기</button></div>`,"search")}
+/* 대결 중에 창을 닫으려 하면 한 번 묻고, 대기열에 있었다면 빠져나간다 */
+addEventListener("beforeunload",e=>{if(SITE&&inDuel()){e.preventDefault();e.returnValue=""}});
+addEventListener("pagehide",()=>{if(DU.q&&ON.db)try{ON.db.doc("queue/"+ON.uid).update({status:"idle",match:""}).catch(()=>{})}catch(e){}});
+function duelEsc(){if($("#duelDlg").hidden)return false;if(DU.dlg==="setup"||DU.dlg==="hub"){closeDuelDlg();DU.setup=null;setTimeout(showInvite,300);return true}if(DU.dlg==="search"){leaveQueue("랜덤 매칭을 그만뒀어요");return true}return false}
 function duelClick(t){
-  if(t.dataset.frduel){if(!canFriend()){toast("친선전은 구글로 로그인한 친구끼리 할 수 있어요");return true}openDuelSetup(t.dataset.frduel);return true}
-  if(t.dataset.dmode&&DU.setup){DU.setup.mode=t.dataset.dmode;for(const b of document.querySelectorAll("#duelMode button"))b.setAttribute("aria-pressed",String(b.dataset.dmode===DU.setup.mode));return true}
+  if(t.dataset.frduel){if(!canFriend()){toast("친선전은 구글로 로그인한 친구끼리 할 수 있어요");return true}openDuelSetup(t.dataset.frduel,t.dataset.frmode);return true}
+  if(t.dataset.dmode&&DU.setup){DU.setup.mode=t.dataset.dmode;for(const b of document.querySelectorAll("[data-dmode]"))b.setAttribute("aria-pressed",String(b.dataset.dmode===DU.setup.mode));return true}
+  if(t.dataset.rmode){DU.rmode=t.dataset.rmode;for(const b of document.querySelectorAll("[data-rmode]"))b.setAttribute("aria-pressed",String(b.dataset.rmode===DU.rmode));return true}
   if(t.id==="duelSend"){sendDuel();return true}
   if(t.id==="duelCancel"){const w=DU.wait;if(w)ON.db.doc("matches/"+w.id).update({status:"cancelled"}).catch(()=>{});endWait("대결 신청을 취소했어요");return true}
-  if(t.id==="duelYes"){answerInvite(true);return true}
-  if(t.id==="duelNo"){answerInvite(false);return true}
+  if(t.dataset.dinv){answerInvite(t.dataset.dinv==="yes");return true}
   if(t.dataset.dclose){closeDuelDlg();DU.setup=null;setTimeout(showInvite,300);return true}
-  if(t.dataset.soon){if(!SITE){toast("온라인 1대1은 사이트 정식 출시 후에 열릴 예정이에요");return true}
-    if(!ON.gacct){toast("친선전은 구글로 로그인한 친구끼리 할 수 있어요");setTab("friends");return true}
-    setTab("friends");toast("대결할 친구 옆의 ‘대결 신청’을 눌러 주세요 · 랜덤 매칭은 준비 중이에요");return true}
+  if(t.id==="randGo"){joinQueue(DU.rmode);return true}
+  if(t.dataset.rand){if(run&&run.duel&&run.phase==="over"){leaveDuel();run=null;renderAll()}joinQueue(t.dataset.rand);return true}
+  if(t.id==="randStop"){leaveQueue("랜덤 매칭을 그만뒀어요");return true}
+  if(t.id==="goFriends"){closeDuelDlg();if(!ON.gacct)toast("친선전은 구글로 로그인한 친구끼리 할 수 있어요");setTab("friends");return true}
+  if(t.dataset.raddf){reqFriendUid(t.dataset.raddf,t);return true}
+  if(t.dataset.dend){duelDone(false);return true}
+  if(t.dataset.dff){if(Date.now()-DU.ffAt<4000){DU.ffAt=0;duelDone(true)}else{DU.ffAt=Date.now();renderHud();setTimeout(()=>{if(run&&run.duel&&run.phase!=="over")renderHud()},4100)}return true}
+  if(t.dataset.soon){open1v1();return true}
   return false}
+
+/* ---------- 계정 삭제 · 게스트 탈퇴 (사이트 판) ----------
+   지우는 것: players(닉네임·포인트·기록·아이템·칭호) · 친구 관계 · 친구 코드 · 접속 표시 · 1대1 대결과 전적 · 랜덤 대기열
+             · 보낸 피드백 · 관리자 알림 · 백업 · 이 브라우저에 저장된 사본 · 로그인 계정(익명/구글 연결)
+   구글 계정 자체는 지우지 않는다. 구글 사용자는 본인 확인을 위해 맨 먼저 구글 로그인 창을 한 번 더 띄운다
+   (클릭 직후에 띄워야 팝업 차단에 안 걸림). 지우는 동안에는 저장·신호 보내기를 모두 멈춘다. */
+function canDelete(){return SITE&&!!ON.db&&!!ON.uid&&!ON.guest&&!!P.nick}
+const DEL={busy:false,auth:false};
+function acctKind(){return ON.gacct?{h:"계정 삭제",b:"계정 삭제",who:`구글 계정(${ON.gacct.email})으로 저장 중`}:{h:"게스트 계정 탈퇴",b:"게스트 탈퇴",who:"게스트 계정 · 이 브라우저에만 저장 중"}}
+function renderAcctOpt(){const box=$("#optAcct");if(!box)return;box.hidden=!canDelete();if(box.hidden)return;const k=acctKind();
+  $("#optAcctTxt").textContent=k.who+(ON.gacct?"":" · 구글로 로그인하면 다른 기기에서도 이어서 할 수 있어요");$("#delOpen").textContent=k.b+"…"}
+function renderAcctFoot(){const b=$("#delFoot");if(!b)return;b.hidden=!canDelete();if(!b.hidden)b.textContent=acctKind().b}
+function openDel(){if(!canDelete())return;if(inDuel()){toast("대결 중에는 계정을 지울 수 없어요");return}if(!$("#opt").hidden)closeOpt();const k=acctKind();
+  $("#delT").textContent=k.h;$("#delWho").textContent=k.who;$("#delNick").textContent=P.nick;$("#delIn").value="";$("#delErr").textContent="";$("#delGo").disabled=true;$("#delGo").textContent="영구 삭제";
+  $("#delNote").textContent=ON.gacct?"구글 계정 자체는 지워지지 않고, 이 게임과의 연결만 끊겨요. 본인 확인을 위해 구글 로그인 창이 한 번 더 떠요.":"게스트 기록은 이 브라우저에만 연결돼 있어서, 탈퇴하면 어디서도 다시 찾을 수 없어요.";
+  for(const e of document.querySelectorAll("#delDlg input,#delDlg button"))e.disabled=false;$("#delGo").disabled=true;
+  $("#delDlg").hidden=false;setTimeout(()=>$("#delIn").focus(),30)}
+function closeDel(){if(DEL.busy)return;$("#delDlg").hidden=true}
+function delReady(){const i=$("#delIn");return!!i&&i.value.trim()===String(P.nick||"").trim()}
+async function runDelete(){if(DEL.busy||!canDelete()||!delReady())return;const err=$("#delErr"),go=$("#delGo");err.textContent="";
+  /* 1) 구글: 본인 확인 먼저 (클릭 바로 다음에 팝업) */
+  if(ON.gacct){if(DEL.auth)return;DEL.auth=true;try{await window.__fbReauth()}catch(e){DEL.auth=false;const c=e&&e.code||"";
+    err.textContent=c==="auth/user-mismatch"?"지금 로그인한 구글 계정과 다른 계정을 골랐어요. 같은 계정으로 다시 해 주세요.":c==="auth/popup-blocked"?"팝업이 막혔어요. 브라우저에서 팝업을 허용한 뒤 다시 눌러 주세요.":"본인 확인이 끝나지 않았어요. 다시 눌러 주세요.";return}}
+  DEL.auth=false;DEL.busy=true;ON.deleting=true;for(const e of document.querySelectorAll("#delDlg input,#delDlg button"))e.disabled=true;go.textContent="지우는 중…";
+  try{if(DU.q)stopQueue();leaveDuel();clearTimeout(bakT);clearInterval(FR.hb);clearInterval(FR.poll)}catch(e){}
+  const u=ON.uid,db=ON.db,fails=[];
+  const del=p=>db.doc(p).delete().catch(e=>{fails.push(p);throw e});
+  const qdel=async(col,f,op,v)=>{try{const s=await db.collection(col).where(f,op,v).get();await Promise.all(s.docs.map(d=>del(col+"/"+d.id).catch(()=>{})))}catch(e){}};
+  /* 2) 다른 사람과 이어진 것부터: 친구 관계 · 친구 코드 · 대결 */
+  await qdel("friendships","members","array-contains",u);
+  await qdel("fcodes","uid","==",u);
+  await qdel("matches","a","==",u);await qdel("matches","b","==",u);
+  /* 3) 내 문서들 */
+  for(const p of["queue/"+u,"presence/"+u,"feedback/"+u,"adm/"+u,"data/users/"+u+"/hxr","data/users/"+u+"/duel"])await del(p).catch(()=>{});
+  let okP=true;try{await del("players/"+u)}catch(e){okP=false}
+  if(!okP){DEL.busy=false;ON.deleting=false;for(const e of document.querySelectorAll("#delDlg input,#delDlg button"))e.disabled=false;go.textContent="영구 삭제";go.disabled=!delReady();
+    err.textContent="기록을 지우지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.";return}
+  /* 4) 로그인 계정 지우기 → 이 브라우저 사본 지우기 → 처음 화면 */
+  try{await window.__fbDeleteUser()}catch(e){}
+  try{for(const k of Object.keys(localStorage))if(k.indexOf("hxr.")>=0)localStorage.removeItem(k);for(const k of Object.keys(sessionStorage))if(k.indexOf("hxr.")>=0)sessionStorage.removeItem(k);sessionStorage.setItem("hxr.deleted",fails.length?"2":"1")}catch(e){}
+  location.reload()}
+function delAfterLoad(){let v="";try{v=sessionStorage.getItem("hxr.deleted")||"";sessionStorage.removeItem("hxr.deleted")}catch(e){}
+  if(v)setTimeout(()=>toast(v==="2"?"계정을 지웠어요 · 일부 자료는 지우지 못해서 관리자에게 문의해 주세요":"계정과 기록을 모두 지웠어요 · 그동안 이용해 주셔서 고마워요"),900)}
+function delClick(t){
+  if(t.id==="delOpen"||t.id==="delFoot"){openDel();return true}
+  if(t.id==="delCancel"){closeDel();return true}
+  if(t.id==="delGo"){runDelete();return true}
+  return false}
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="delIn"){$("#delGo").disabled=!delReady();$("#delErr").textContent=""}});
+document.addEventListener("submit",e=>{if(e.target&&e.target.id==="delF"){e.preventDefault();runDelete()}});
 
 /* ---------- 탭 · 이벤트 ---------- */
 setInterval(()=>{if(tab==="admin")renderAdminTop()},30000);
-function setTab(t){tab=t;for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",String(b.dataset.tab===t));for(const v of["game","board","shop","friends","admin"])$("#v-"+v).hidden=v!==t;clearInterval(FR.poll);if(t==="friends"){renderFriends();loadFriendInfo(false);FR.poll=setInterval(()=>loadFriendInfo(true),60000)}if(t==="shop")renderShop();if(t==="admin")renderAdmin();if(t==="board")renderBoard();if(t==="game"&&run&&run.phase==="q"){const a=$("#ans");if(a&&matchMedia("(pointer:fine)").matches)a.focus({preventScroll:true})}}
+function setTab(t){const reroll=t==="game"&&tab!=="game"&&!run;tab=t;for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",String(b.dataset.tab===t));for(const v of["game","board","shop","friends","admin"])$("#v-"+v).hidden=v!==t;clearInterval(FR.poll);if(t==="friends"){renderFriends();loadFriendInfo(false);FR.poll=setInterval(()=>loadFriendInfo(true),60000)}if(t==="shop")renderShop();if(t==="admin")renderAdmin();if(t==="board")renderBoard();if(reroll){sampleQ=null;renderPlay()}if(t==="game"&&run&&run.phase==="q"){const a=$("#ans");if(a&&matchMedia("(pointer:fine)").matches)a.focus({preventScroll:true})}}
 function renderAll(){renderMe();renderPlay();renderBoards();renderRecent();if(tab==="shop")renderShop()}
-const dlgOpen=()=>!$("#nick").hidden||!$("#opt").hidden||!$("#betaDlg").hidden||!$("#fbDlg").hidden||!$("#duelDlg").hidden;
+const dlgOpen=()=>!$("#nick").hidden||!$("#opt").hidden||!$("#betaDlg").hidden||!$("#fbDlg").hidden||!$("#duelDlg").hidden||!$("#delDlg").hidden;
 let betaFrom=null;
 function openBeta(){betaFrom=document.activeElement;$("#betaDlg").hidden=false;$("#betaOk").focus()}
 function closeBeta(){$("#betaDlg").hidden=true;if(betaFrom&&betaFrom.focus)betaFrom.focus({preventScroll:true})}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")return closeBeta();if(e.target&&e.target.id==="fbDlg")return closeFb();const t=e.target.closest("button");if(!t)return;
   if(t.id==="noticeX"){LS.set(NDKEY,NOTICE.id);renderNotice();return}
   if(adminClick(t))return;
+  if(delClick(t))return;
   if(duelClick(t))return;
   if(friendsClick(t))return;
   if(t.dataset.tab){if(t.dataset.bbm)boardM=t.dataset.bbm;return setTab(t.dataset.tab)}
@@ -1948,7 +2184,7 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")retur
   if(t.dataset.bm){ON.view=t.dataset.bm;renderMini();return}
   if(t.dataset.bb){boardM=t.dataset.bb;renderBoard();return}
   if(t.id==="startBtn"||t.id==="againBtn")return startGame();
-  if(t.id==="lobbyBtn"){if(run&&run.duel){clearInterval(DU.hb);if(DU.un){DU.un();DU.un=null}DU.match=null}run=null;renderAll();setTimeout(showInvite,300);return}
+  if(t.id==="lobbyBtn"){sampleQ=null;if(run&&run.duel)leaveDuel();run=null;renderAll();setTimeout(showInvite,300);return}
   if(t.id==="nextBtn")return advance();
   if(t.id==="passBtn")return answer("");
   if(t.dataset.ox&&run&&run.phase==="q")return answer(t.dataset.ox==="1");
@@ -1967,7 +2203,7 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")retur
 });
 document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="fbf"){submitFb();return}if(e.target.id==="frAddF"){addFriend($("#frIn").value);return}if(adminSubmit(e.target))return;if(e.target.id==="af"){const v=$("#ans").value;if(!v.trim())return;if(run)run.kb=true;answer(v)}if(e.target.id==="nf")submitNick()});
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){if(!$("#duelDlg").hidden&&DU.setup&&!DU.wait){closeDuelDlg();DU.setup=null;return}if(!$("#fbDlg").hidden)return closeFb();if(!$("#betaDlg").hidden)return closeBeta();if(!$("#opt").hidden)return closeOpt();if(!$("#nick").hidden&&P.nick)return closeNick()}
+  if(e.key==="Escape"){if(!$("#delDlg").hidden)return closeDel();if(duelEsc())return;if(!$("#fbDlg").hidden)return closeFb();if(!$("#betaDlg").hidden)return closeBeta();if(!$("#opt").hidden)return closeOpt();if(!$("#nick").hidden&&P.nick)return closeNick()}
   if(dlgOpen()||tab!=="game"||!run)return;
   if(e.key==="Enter"&&!e.isComposing&&(run.phase==="fb"||run.phase==="dead")&&performance.now()-run.fbAt>450){e.preventDefault();advance();return}
   if(run.phase!=="q"||e.ctrlKey||e.metaKey||e.altKey)return;
@@ -1988,7 +2224,7 @@ setInterval(()=>{if(tab==="game"&&(!run||run.phase!=="q"))renderRecent()},60000)
 /* ---------- 시작 ---------- */
 const hot=window.claude&&window.claude.hot;
 try{if(hot&&typeof hot.snapshot==="function")hot.snapshot(()=>({run:run?JSON.parse(JSON.stringify(run)):null,tab}))}catch(e){}
-function start(data){data=data||{};
+function start(data){data=data||{};if(SITE)delAfterLoad();
   if(data.run&&Array.isArray(data.run.deck)&&data.run.q&&MK.includes(data.run.m)&&ITEMS[data.run.q.i]&&ITEMS[data.run.q.i].kind!=="mcq"&&["gov","era","year","ox","name","order"].includes(data.run.q.type)){run=data.run;run.fbAt=0;run.deck=run.deck.filter(i=>ITEMS[i]);if(run.q.lim>10){run.q.lim=10;run.q.left=Math.min(run.q.left,10)}if(run.phase==="q"){renderPlay();startTimer()}}
   applyEq();renderAll();if(data.tab)setTab(data.tab);setMode();
   if(!P.nick)nickWait=setTimeout(askNick,2500);
