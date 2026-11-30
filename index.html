@@ -203,6 +203,19 @@ mark.kw{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;
 .rv .g{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dlg{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(5,10,25,.55)}
 .dlg[hidden]{display:none}
+.duelbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px;padding:8px 14px;border-radius:14px;background:color-mix(in srgb,#e8590c 10%,var(--card));border:1px solid color-mix(in srgb,#e8590c 35%,var(--line));font-size:14px}
+.duelbar .hearts.sm svg{width:18px;height:18px}
+.vs{display:inline-grid;place-items:center;min-width:34px;height:24px;padding:0 6px;border-radius:8px;background:#e8590c;color:#fff;font:400 14px/1 "Black Han Sans",sans-serif;letter-spacing:.04em}
+.duelcd{text-align:center}.duelcd>b{display:block;font:400 84px/1 "Black Han Sans",sans-serif;margin:10px 0;color:#e8590c}
+.duelcmp{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0}
+.duelcmp>div{flex:1;max-width:220px;text-align:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.duelcmp>div.me{border-color:#e8590c}
+.duelcmp b{display:block;font:400 34px/1.1 "Black Han Sans",sans-serif;margin:4px 0}
+.duelcmp small{display:block;color:var(--mut)}
+.dres{font:400 40px/1.1 "Black Han Sans",sans-serif}.dres.win{color:#2b8a3e}.dres.lose{color:#c92a2a}.dres.draw{color:#7048e8}
+#duelMode{display:flex;flex-wrap:wrap;gap:6px}
+#duelMode button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+#duelMode button[aria-pressed="true"]{background:#e8590c;border-color:#e8590c;color:#fff}
 .dlgbox{width:min(460px,100%);background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--line);color:var(--ink)}
 .dlgbox h2{font:400 28px/1.1 "Black Han Sans",sans-serif;margin:0 0 8px}
 .lbl{font-weight:700;margin:16px 0 6px}
@@ -579,6 +592,9 @@ button.beta:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <p class="betawarn">정식 출시 이후에는 <b>포인트와 기록이 이월되지 않을 예정</b>이니 유의 바랍니다.</p>
     <div class="row" style="justify-content:flex-end"><button class="go" type="button" id="betaOk">확인했어요</button></div>
   </div>
+</div>
+<div class="dlg" id="duelDlg" hidden role="dialog" aria-modal="true" aria-label="친선전">
+  <div class="dlgbox" id="duelBox"></div>
 </div>
 <div id="toasts" aria-live="polite"></div>
 <script>
@@ -1330,7 +1346,7 @@ const SPD={slow:{n:"느리게",t:15,o:10,m:.8,x:1.3},normal:{n:"보통",t:10,o:7
 const spdOf=k=>SPD[k]||SPD.normal;
 const plain=s=>norm(String(s).replace(/\(.*?\)/g,""));
 function ansLen(it,type){if(type==="gov")return plain(GOV[it.g].n).length;if(type==="era")return 6;if(type==="year")return 4;if(type==="name")return plain(it.k).length;return 3}
-function limFor(it,type,n,ord){const S=spdOf(P.opt.spd),prog=Math.max(.7,1-Math.floor(n/10)*.05);
+function limFor(it,type,n,ord){const S=spdOf(duelSpd()),prog=Math.max(.7,1-Math.floor(n/10)*.05);
   if(type==="ox"){const read=Math.min(4,Math.max(0,(it.t.length-25)*.07))*S.x;return Math.max(3,Math.round((S.o+read)*prog))}
   if(type==="order"){const len=ord.reduce((a,i)=>a+ITEMS[i].t.length,0),read=Math.min(12,len*.06)*S.x;return Math.max(10,Math.round((S.t+4+read)*prog))}
   const extra=Math.min(8,Math.max(0,ansLen(it,type)-3)*.7)*S.x,read=Math.min(3,Math.max(0,(it.t.length-25)*.05))*S.x;
@@ -1358,16 +1374,17 @@ function makeOrder(m){const sets=MODES[m].sets,set=sets[Math.floor(Math.random()
   const sorted=pick.slice().sort((x,y)=>sy(ITEMS[x])-sy(ITEMS[y]));const ans=sorted.map(i=>ORD[pick.indexOf(i)]).join("");
   if(run){run.ordRecent=(run.ordRecent||[]).concat(pick).slice(-12)}
   return{ord:pick,ans,theme}}
-function startGame(){if(!P.nick){openNick();return}const m=P.mode;ON.view=null;
+function startGame(){if(!P.nick){openNick();return}if(run&&run.duel){clearInterval(DU.hb);if(DU.un){DU.un();DU.un=null}DU.match=null}const m=P.mode;ON.view=null;
   run={m,score:0,lives:3,combo:0,maxC:0,n:0,ok:0,deck:deckFor(m),di:0,cycle:1,q:null,hist:[],phase:"q",r0:rankOf(m,P[MODES[m].f]),b0:P[MODES[m].f],broke:false,kb:false};nextQ();renderMini()}
-function nextQ(){ordCount=0;clearWho();
+function nextQ(){if(run&&run.duel){if(run.n>=run.duel.N||run.lives<=0){duelDone();return}return seeded(nextQ0)}return nextQ0()}
+function nextQ0(){ordCount=0;clearWho();
   const every=HARD(run.m)?4:5;
-  if((run.n+1)%every===0){const o=makeOrder(run.m);if(o){const L=limFor(null,"order",run.n,o.ord);run.q={i:o.ord[0],type:"order",ord:o.ord,ans:o.ans,theme:o.theme,hint:false,cut:[],lim:L,left:L,spd:P.opt.spd};run.phase="q";renderPlay();startTimer();return}}
+  if((run.n+1)%every===0){const o=makeOrder(run.m);if(o){const L=limFor(null,"order",run.n,o.ord);run.q={i:o.ord[0],type:"order",ord:o.ord,ans:o.ans,theme:o.theme,hint:false,cut:[],lim:L,left:L,spd:duelSpd()};run.phase="q";renderPlay();startTimer();return}}
   if(run.di>=run.deck.length){run.deck=deckFor(run.m);run.di=0;run.cycle++;toast(`${run.deck.length}문제 완주! ${run.cycle}회차 시작`)}
   const i=run.deck[run.di++],it=ITEMS[i];let type=it.kind;
   if(HARD(run.m)){const ts=[...(it.one?["year"]:[]),...(it.nm?["name"]:[])];type=ts[Math.floor(Math.random()*ts.length)]}
   else if(it.kind==="ev"||it.kind==="match")type=it.g!=null?"gov":"era";
-  const L=limFor(it,type,run.n);run.q={i,type,hint:false,cut:[],lim:L,left:L,spd:P.opt.spd};run.phase="q";renderPlay();startTimer()}
+  const L=limFor(it,type,run.n);run.q={i,type,hint:false,cut:[],lim:L,left:L,spd:duelSpd()};run.phase="q";renderPlay();startTimer()}
 let deadline=0,raf=0,advT=0;
 function startTimer(){cancelAnimationFrame(raf);deadline=performance.now()+run.q.left*1000;const tick=()=>{if(!run||run.phase!=="q")return;run.q.left=Math.max(0,(deadline-performance.now())/1000);drawTimer();if(run.q.left<=0){answer(null);return}raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
 function drawTimer(){const b=$("#tbar");if(!b||!run||!run.q)return;const f=run.q.left/run.q.lim;b.firstElementChild.style.width=(f*100).toFixed(1)+"%";b.classList.toggle("low",f<.3);const s=$("#tleft");if(s)s.textContent=Math.ceil(run.q.left)+"초"}
@@ -1384,18 +1401,18 @@ function answer(val){if(!run||run.phase!=="q")return;cancelAnimationFrame(raf);c
   run.n++;run.hist.push({i:q.i,type:q.type,ord:q.ord||null,ans:q.ans||"",th:q.theme||"",a:disp,sel:typeof val==="boolean"?val:null,v:res.v,why:res.why||"",got:res.got||"",note:res.note||"",gain,hint:q.hint});
   run.phase=run.lives<=0?"dead":"fb";run.fbAt=performance.now();
   if(!run.broke&&run.b0>0&&run.score>run.b0){run.broke=true;toast("최고 기록 돌파! 계속 가 보세요")}
-  renderPlay();
+  renderPlay();if(run.duel)duelPush();
   if(res.v>0){burst($("#qcard"));clearTimeout(advT);if(P.opt.adv==="auto"&&run.phase==="fb"){const tok=run.n;advT=setTimeout(()=>{if(run&&run.phase==="fb"&&run.n===tok)nextQ()},P.opt.sec*1000)}}
 }
-function advance(){if(!run)return;clearTimeout(advT);if(run.phase==="fb")nextQ();else if(run.phase==="dead")endGame()}
+function advance(){if(!run)return;clearTimeout(advT);if(run.phase==="fb")nextQ();else if(run.phase==="dead"){if(run.duel)duelDone();else endGame()}}
 /* 포인트: 정답 1개 2P(고난도 3P) · 부분 정답 1P · 점수 500점마다 1P · 최고 기록 경신 +10P */
 const PT={per:2,perH:3,part:1,div:500,nb:10};
 function ptsOf(m,hist,s,nb){const per=HARD(m)?PT.perH:PT.per,ok2=hist.filter(h=>h.v===2).length,ok1=hist.filter(h=>h.v===1).length,a=ok2*per+ok1*PT.part,b=Math.floor(s/PT.div),c=nb&&s>0?PT.nb:0;return{ok2,ok1,per,a,b,c,t:a+b+c}}
 function endGame(){const m=run.m,f=MODES[m].f,fa=MODES[m].fa,s=run.score,nb=s>P[f],pts=ptsOf(m,run.hist,s,nb),earned=pts.t;P.games++;P.last=s;P.lastAt=Date.now();P.points+=earned;P.earned+=earned;P.correct+=run.ok;
   if(nb){P[f]=s;P[fa]=Date.now();P.recentAt=P[fa];P.recentMode=m;P.recentScore=s}
   run.phase="over";run.res={s,earned,nb,b0:run.b0,r0:run.r0,pts};reviewF="all";pushLocal(m,s);save();upsertMe(m);renderAll();window.scrollTo({top:0,behavior:reduced?"auto":"smooth"})}
-function renderHud(){const h=$("#hud");if(!h||!run)return;const rk=rankOf(run.m,run.score);
-  h.innerHTML=`<div class="score"><small>${esc(MODES[run.m].n)} 점수</small><b>${fmt(run.score)}</b></div><div><div class="hearts" aria-label="목숨 ${run.lives}개">${[0,1,2].map(i=>heart(i<run.lives)).join("")}</div><div class="chips" style="margin-top:6px"><span>연속 <b>${run.combo}</b></span><span>배율 <b>×${mult(run.combo).toFixed(1)}</b></span><span>${rk?`실시간 <b>${rk}</b>위`:`문제 <b>${run.n+(run.phase==="q"?1:0)}</b>`}</span><span>속도 <b>${spdOf(run.q&&run.q.spd).n}</b></span><span id="tleft">${run.q?Math.ceil(run.q.left):0}초</span></div></div>`}
+function renderHud(){const h=$("#hud");if(!h||!run)return;const rk=run.duel?0:rankOf(run.m,run.score);
+  h.innerHTML=`<div class="score"><small>${esc(MODES[run.m].n)} 점수</small><b>${fmt(run.score)}</b></div><div><div class="hearts" aria-label="목숨 ${run.lives}개">${[0,1,2].map(i=>heart(i<run.lives)).join("")}</div><div class="chips" style="margin-top:6px"><span>연속 <b>${run.combo}</b></span><span>배율 <b>×${mult(run.combo).toFixed(1)}</b></span><span>${rk?`실시간 <b>${rk}</b>위`:`문제 <b>${run.n+(run.phase==="q"?1:0)}</b>`}</span><span>속도 <b>${spdOf(run.q&&run.q.spd).n}</b></span><span id="tleft">${run.q?Math.ceil(run.q.left):0}초</span></div></div>${duelHudHtml()}`}
 function tipHtml(){return P.opt.adv==="auto"?`정답 해설은 ${P.opt.sec}초 동안 보여 주고 자동으로 넘어가요 · <button class="lnk" data-open="opt" type="button">옵션</button>에서 Enter로 넘기기로 바꿀 수 있어요`:`정답 해설은 Enter를 누르면 넘어가요 · <button class="lnk" data-open="opt" type="button">옵션</button>에서 자동 넘김으로 바꿀 수 있어요`}
 const AT={gov:["정부","김영삼 · 노태우 · 신군부 · 미군정 · 박정희(유신 체제)처럼 정부 이름"],era:["시기","1910년대 · 1920년대 · 1930년대 · 1940년대 (또는 무단 통치 · 문화 통치 · 민족 말살 통치)"],year:["연도","숫자 4자리 (예: 1987)"],name:["사건 이름 (정확히)","띄어쓰기·가운뎃점(·)은 상관없지만 글자는 하나도 틀리면 안 돼요"],order:["순서 (ㄱㄴㄷㄹ)","오래된 것부터 ㄱ·ㄴ·ㄷ·ㄹ을 차례로 (예: ㄷㄱㄹㄴ)"],ox:["O 또는 X","화면을 누르거나 키보드 O·X (←·→)"]};
 const PH={gov:"정부 이름 (예: 김영삼, 박정희 유신 체제)",era:"시기 (예: 1920년대, 문화 통치)",year:"연도 4자리 (예: 1987)",name:"빈칸에 들어갈 이름 그대로",order:"예: ㄷㄱㄹㄴ"};
@@ -1415,7 +1432,7 @@ function expHtml(it){
   if(it.kind==="match")return`<p class="full">${esc(it.t)} → <b>${esc(it.con)}</b></p><p class="muted">${esc(it.y)} · ${esc(whenOf(it))}</p>`;
   return`<p>${esc(it.ex)}</p>${it.h?`<p class="muted">포인트 · ${esc(it.h)}</p>`:""}`}
 function renderPlay(){const host=$("#play");
-  if(!run||run.phase==="over"){host.innerHTML=run?overHtml():lobbyHtml();if(run)renderReview();return}
+  if(!run||run.phase==="over"){host.innerHTML=run?(run.duel?duelOverHtml():overHtml()):lobbyHtml();if(run)renderReview();return}
   const q=run.q,it=ITEMS[q.i],done=run.phase!=="q",last=done?run.hist[run.hist.length-1]:null,isOrd=q.type==="order";
   const chip=isOrd?`<span class="cat" style="--c:#7048e8">${q.theme?"주제 · "+esc(q.theme):"여러 분야 섞음"}</span>`:it.kind==="ev"?`<span class="cat" style="--c:${CATC[it.c]||"#666"}">${esc(it.c)}</span>`:"";
   const kt=isOrd?"순서":KT[it.kind];
@@ -1484,7 +1501,7 @@ function ordPick(c){const a=$("#ans");if(!a||!run||run.phase!=="q")return;let s=
 function lobbyHtml(){const m=P.mode,S=spdOf(P.opt.spd);const cnt=k=>ITEMS.filter(it=>MODES[k].sets.includes(it.set)&&(HARD(k)?it.kind==="ev"&&(it.one||it.nm):!(it.kind==="ev"&&it.ko))).length;
   const cards=MK.map(k=>{const b=P[MODES[k].f],rk=rankOf(k,b);return`<button class="mcard${HARD(k)?" hardc":""}" type="button" data-mode="${k}" aria-pressed="${k===m}"><span class="mt"><b>${esc(MODES[k].n)}${HARD(k)?` <span class="hb">어려움</span>`:""}</b><small>${esc(MODES[k].d)} · ${cnt(k)}문항 + 순서 문제</small></span><span class="mb">내 최고${rk?` · ${rk}위`:""}<b>${fmt(b)}</b></span></button>`}).join("");
   return`<div class="lobby"><div><h2>모드를 골라 도전하세요</h2>
-  <div class="modes" role="group" aria-label="모드">${cards}<button class="mcard soon" type="button" data-soon="1v1" aria-disabled="true"><span class="mt"><b>온라인 1대1 <span class="hb sb">개발 중</span></b><small>친구와 같은 문제로 실시간 대결 · 사이트 정식 출시 후 열려요</small></span><span class="mb soonb">COMING<br>SOON</span></button></div>
+  <div class="modes" role="group" aria-label="모드">${cards}${SITE?`<button class="mcard" type="button" data-soon="1v1"><span class="mt"><b>온라인 1대1 <span class="hb sb">친선전</span></b><small>구글 로그인한 친구와 같은 문제로 실시간 대결 · 랜덤 매칭은 준비 중</small></span>`:`<button class="mcard soon" type="button" data-soon="1v1" aria-disabled="true"><span class="mt"><b>온라인 1대1 <span class="hb sb">개발 중</span></b><small>친구와 같은 문제로 실시간 대결 · 사이트 정식 출시 후 열려요</small></span>`}<span class="mb soonb">COMING<br>SOON</span></button></div>
   <button class="go big" id="startBtn" type="button">${ICON.play}${esc(MODES[m].n)} 시작</button>
   ${quickHtml(m)}
   <ul class="rules"><li>문제 카드 맨 위 <b>‘답’</b> 칸에 무엇을 써야 하는지(<b>정부 · 시기 · O/X · 순서</b>) 나와요</li><li>일반 모드는 사건의 <b>정부·시기</b>만 맞히면 돼요. 정확한 연도와 사건 이름은 <b>고난도</b>에 모았어요</li><li>몇 문제마다 사건 4개를 <b>ㄱㄴㄷㄹ 순서</b>로 쓰는 문제가 나와요. 사건을 눌러도 되고 자판으로 쳐도 돼요</li><li>사건 3개를 틀리면 게임 끝 · 제한 시간(${esc(S.n)}) ${S.t}초·O/X ${S.o}초부터</li><li>오타나 다른 시기를 쓰면 오답이에요. 무엇이 틀렸는지 바로 알려 줘요</li><li>포인트: 정답 1개 2P (고난도 3P) · 점수 500점마다 1P · 최고 기록 경신 +10P</li></ul>
@@ -1747,7 +1764,7 @@ async function ensureCode(){if(FR.code)return FR.code;
   for(let t=0;t<6;t++){const c=newCode(),r=ON.db.doc("fcodes/"+c);try{const s=await r.get();if(s.exists)continue;await r.set({uid:ON.uid,at:Date.now()});FR.code=c;return c}catch(e){}}
   return""}
 function heartbeat(){if(canFriend())ON.db.doc("presence/"+ON.uid).set({at:Date.now()}).catch(()=>{})}
-function startFriends(){if(FR.on||!canFriend())return;FR.on=true;
+function startFriends(){if(FR.on||!canFriend())return;FR.on=true;try{startDuelSubs()}catch(e){}
   ensureCode().then(()=>{if(tab==="friends")renderFriends()});
   ON.db.collection("friendships").where("members","array-contains",ON.uid).onSnapshot(s=>{
       const before=new Set(FR.docs.map(d=>d.id+":"+d.status));
@@ -1813,25 +1830,109 @@ function friendsClick(t){
   if(t.dataset.fracc){acceptFriend(t.dataset.fracc);return true}
   if(t.dataset.frdel){dropFriend(t.dataset.frdel,t.dataset.frmsg||"");return true}
   if(t.dataset.frrm){if(!armed(t,"삭제","정말 삭제할까요?"))return true;dropFriend(t.dataset.frrm,"친구를 삭제했어요");return true}
-  if(t.dataset.frduel){toast("친구와 친선전은 다음 업데이트에서 열려요!");return true}
+  return false}
+
+/* ---------- 친선전 (사이트 판 · 친구끼리) ----------
+   matches/<id> : a(신청한 사람) b(받은 사람) mode seed n status(invite|live|done|declined|cancelled) startAt
+                  st.<uid> = {n 푼 문제, s 점수, l 목숨, ok 정답 수, hb 마지막 신호, done}
+   두 사람이 같은 seed로 문제를 뽑아서 똑같은 문제를 같은 순서로 푼다. 점수·포인트·리더보드에는 남지 않는다. */
+const DUELN=15,DUEL_WAIT=60000,DUEL_LEFT=25000;
+const DU={invites:[],seen:new Set(),wait:null,un:null,match:null,hb:0,lastW:0,cd:0,poll:0};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function seeded(fn,k){if(!run||!run.duel)return fn();const r0=Math.random;Math.random=mulberry((run.duel.seed^Math.imul((k==null?run.n:k)+1,0x9E3779B1))|0);try{return fn()}finally{Math.random=r0}}
+const duelSpd=()=>run&&run.duel?"normal":P.opt.spd;
+const inDuel=()=>!!(run&&run.duel&&run.phase!=="over");
+function duelOther(m){return m.a===ON.uid?m.b:m.a}
+function duelNick(m,u){return m&&m.nicks&&typeof m.nicks[u]==="string"&&m.nicks[u]?m.nicks[u]:"상대"}
+function startDuelSubs(){if(DU.sub||!canFriend())return;DU.sub=true;
+  ON.db.collection("matches").where("b","==",ON.uid).where("status","==","invite").onSnapshot(s=>{const now=Date.now();
+    DU.invites=s.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},d.data()||{})).filter(m=>now-(Number(m.at)||0)<DUEL_WAIT).sort((x,y)=>(y.at||0)-(x.at||0));showInvite()},()=>{})}
+/* 대결 창 (설정 · 기다림 · 받은 신청 · 카운트다운을 한 창에서) */
+function duelDlg(html){const d=$("#duelDlg");$("#duelBox").innerHTML=html;d.hidden=false;const f=d.querySelector("button.go");if(f)setTimeout(()=>f.focus(),30)}
+function closeDuelDlg(){$("#duelDlg").hidden=true;$("#duelBox").innerHTML=""}
+function openDuelSetup(uid){if(!canFriend())return;if(inDuel()){toast("지금 대결 중이에요");return}
+  const n=frNick(uid);DU.setup={uid,mode:MK.includes(P.mode)?P.mode:"mod"};
+  duelDlg(`<h2>${esc(n)}님에게 친선전 신청</h2><p class="muted" style="margin:0 0 10px">${DUELN}문제 · 목숨 3개 · 속도 ‘보통’으로 같은 문제를 동시에 풀어요. 친선전 점수는 기록·포인트에 남지 않아요.</p>
+    <p class="lbl">모드</p><div class="seg" id="duelMode">${MK.map(k=>`<button type="button" data-dmode="${k}" aria-pressed="${k===DU.setup.mode}">${esc(MODES[k].n)}</button>`).join("")}</div>
+    <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="ghost" type="button" data-dclose="1">닫기</button><button class="go" type="button" id="duelSend">신청하기</button></div>`)}
+async function sendDuel(){const st=DU.setup;if(!st)return;const b=$("#duelSend");if(b)b.disabled=true;
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8),seed=Math.floor(Math.random()*2147483647);
+  const m={a:ON.uid,b:st.uid,nicks:{[ON.uid]:P.nick||"",[st.uid]:frNick(st.uid)},mode:st.mode,seed,n:DUELN,status:"invite",at:Date.now(),st:{},startAt:0};
+  try{await ON.db.doc("matches/"+id).set(m)}catch(e){if(b)b.disabled=false;toast("신청하지 못했어요. 서로 친구인지 확인해 주세요");return}
+  DU.wait=Object.assign({id},m);watchMatch(id);waitUI()}
+function waitUI(){const w=DU.wait;if(!w)return;clearInterval(DU.cd);const draw=()=>{const left=Math.max(0,Math.ceil((w.at+DUEL_WAIT-Date.now())/1000));
+    const el=$("#duelLeft");if(el)el.textContent=left;if(left<=0){clearInterval(DU.cd);ON.db.doc("matches/"+w.id).update({status:"cancelled"}).catch(()=>{});endWait("상대가 응답하지 않았어요")}};
+  duelDlg(`<h2>대결 신청을 보냈어요</h2><p>${esc(duelNick(w,w.b))}님이 수락하기를 기다리는 중이에요 · <b id="duelLeft">60</b>초</p><p class="muted">${esc(MODES[w.mode].n)} · ${w.n}문제</p><div class="row" style="justify-content:flex-end"><button class="ghost" type="button" id="duelCancel">취소</button></div>`);
+  draw();DU.cd=setInterval(draw,1000)}
+function endWait(msg){clearInterval(DU.cd);DU.wait=null;if(DU.un&&!(DU.match&&DU.match.status==="live")){DU.un();DU.un=null}closeDuelDlg();if(msg)toast(msg)}
+/* 받은 신청: 가장 최근 것 하나를 창으로 보여 준다 */
+function showInvite(){if(inDuel()||DU.wait||!$("#duelDlg").hidden)return;const m=DU.invites.find(x=>!DU.seen.has(x.id));if(!m)return;DU.seen.add(m.id);DU.inv=m;
+  duelDlg(`<h2>친선전 신청이 왔어요!</h2><p><b>${esc(duelNick(m,m.a))}</b>님이 <b>${esc(MODES[m.mode]?MODES[m.mode].n:"")}</b> ${m.n}문제 대결을 신청했어요.</p>${run&&run.phase!=="over"?`<p class="muted">수락하면 지금 하던 게임은 끝나요.</p>`:""}
+    <div class="row" style="justify-content:flex-end"><button class="ghost" type="button" id="duelNo">거절</button><button class="go" type="button" id="duelYes">수락하고 시작</button></div>`)}
+async function answerInvite(yes){const m=DU.inv;DU.inv=null;closeDuelDlg();if(!m)return;
+  if(!yes){ON.db.doc("matches/"+m.id).update({status:"declined"}).catch(()=>{});setTimeout(showInvite,300);return}
+  try{await ON.db.doc("matches/"+m.id).update({status:"live",startAt:Date.now()+4000})}catch(e){toast("대결을 시작하지 못했어요. 신청이 취소됐을 수 있어요");return}
+  watchMatch(m.id)}
+function watchMatch(id){if(DU.un){DU.un();DU.un=null}
+  DU.un=ON.db.doc("matches/"+id).onSnapshot(s=>{if(!s.exists)return;const m=Object.assign({id},s.data()||{});const prev=DU.match;DU.match=m;
+    if(DU.wait&&DU.wait.id===id){if(m.status==="declined"){endWait(`${duelNick(m,m.b)}님이 대결을 거절했어요`);return}if(m.status==="cancelled"){endWait("");return}}
+    if(m.status==="live"&&(!prev||prev.status!=="live"||prev.id!==id))countdown(m);
+    if(run&&run.duel&&run.duel.id===id){renderHud();if(run.phase==="over")renderPlay()}},()=>{})}
+function countdown(m){clearInterval(DU.cd);DU.wait=null;const go=Number(m.startAt)||Date.now();
+  const draw=()=>{const left=Math.ceil((go-Date.now())/1000);if(left<=0){clearInterval(DU.cd);closeDuelDlg();beginDuel(m);return}
+    duelDlg(`<div class="duelcd"><p>${esc(duelNick(m,m.a))} <span class="vs">VS</span> ${esc(duelNick(m,m.b))}</p><b>${left}</b><p class="muted">${esc(MODES[m.mode].n)} · ${m.n}문제 · 같은 문제가 나와요</p></div>`)};
+  draw();DU.cd=setInterval(draw,250)}
+function beginDuel(m){clearTimeout(advT);cancelAnimationFrame(raf);setTab("game");const opp=duelOther(m);
+  run={m:m.mode,score:0,lives:3,combo:0,maxC:0,n:0,ok:0,deck:null,di:0,cycle:1,q:null,hist:[],phase:"q",r0:null,b0:0,broke:true,kb:false,
+    duel:{id:m.id,opp,N:Number(m.n)||DUELN,seed:Number(m.seed)||1,oppNick:duelNick(m,opp)}};
+  run.deck=seeded(()=>deckFor(run.m),-7);duelPush();nextQ();clearInterval(DU.hb);
+  DU.hb=setInterval(()=>{if(!run||!run.duel){clearInterval(DU.hb);return}if(run.phase!=="over"&&Date.now()-DU.lastW>6000)duelPush();if(run.phase==="over")renderPlay();else renderHud()},3000)}
+function duelPush(){if(!run||!run.duel)return;DU.lastW=Date.now();const d=run.duel;
+  ON.db.doc("matches/"+d.id).update({["st."+ON.uid]:{n:run.n,s:run.score,l:run.lives,ok:run.ok,hb:Date.now(),done:run.phase==="over"||run.lives<=0||run.n>=d.N}}).catch(()=>{})}
+function duelDone(){if(!run||!run.duel)return;clearTimeout(advT);cancelAnimationFrame(raf);run.phase="over";duelPush();renderAll();window.scrollTo({top:0,behavior:"auto"})}
+function duelState(){const m=DU.match,d=run.duel;const st=m&&m.st||{},me=st[ON.uid]||{},op=st[d.opp]||null,now=Date.now();
+  const opLeft=op?(!op.done&&now-(Number(op.hb)||0)>DUEL_LEFT):(m&&m.status==="live"&&now-(Number(m.startAt)||now)>DUEL_LEFT);
+  return{me,op:op||{n:0,s:0,l:3,ok:0},opDone:!!(op&&op.done),opLeft}}
+function duelHudHtml(){if(!run||!run.duel)return"";const{op,opDone,opLeft}=duelState(),d=run.duel;
+  return`<div class="duelbar"><span class="vs">VS</span><b>${esc(d.oppNick)}</b><span>${opLeft?"연결이 끊긴 것 같아요":opDone?"다 풀었어요":`${Math.min(op.n+1,d.N)}/${d.N}번째`}</span><span>점수 <b>${fmt(op.s||0)}</b></span><span class="hearts sm">${[0,1,2].map(i=>heart(i<(op.l??3))).join("")}</span></div>`}
+function duelOverHtml(){const d=run.duel,{op,opDone,opLeft}=duelState(),me={s:run.score,ok:run.ok};
+  const fin=opDone||opLeft;let res="",cls="";
+  if(fin){if(opLeft&&!opDone){res="승리 (상대가 나갔어요)";cls="win"}else if(me.s!==op.s){const w=me.s>op.s;res=w?"승리!":"패배";cls=w?"win":"lose"}else if(me.ok!==op.ok){const w=me.ok>op.ok;res=w?"승리! (정답 수)":"패배 (정답 수)";cls=w?"win":"lose"}else{res="무승부";cls="draw"}}
+  return`<div class="over duelover"><p class="kicker">친선전 · ${esc(MODES[run.m].n)} · ${d.N}문제</p>
+  ${fin?`<h2 class="dres ${cls}">${res}</h2>`:`<h2>다 풀었어요!</h2><p class="muted">${esc(d.oppNick)}님이 끝나기를 기다리는 중이에요 · 지금 ${Math.min(op.n+1,d.N)}/${d.N}번째</p>`}
+  <div class="duelcmp"><div class="me"><small>나 · ${esc(P.nick||"")}</small><b>${fmt(me.s)}</b><small>정답 ${me.ok}개</small></div><span class="vs">VS</span><div><small>${esc(d.oppNick)}</small><b>${fmt(op.s||0)}</b><small>정답 ${op.ok||0}개${opDone?"":" · 진행 중"}</small></div></div>
+  <p class="muted">친선전 점수는 기록·포인트에 남지 않아요.</p>
+  <div class="row">${fin?`<button class="go" type="button" data-frduel="${esc(d.opp)}">${ICON.play}다시 대결 신청</button>`:""}<button class="ghost" id="lobbyBtn" type="button">로비로</button></div>
+  <h3 style="margin-top:22px">정답 다시 보기</h3><div class="flt" id="flt"></div><ul class="rv" id="rv"></ul></div>`}
+function duelClick(t){
+  if(t.dataset.frduel){if(!canFriend()){toast("친선전은 구글로 로그인한 친구끼리 할 수 있어요");return true}openDuelSetup(t.dataset.frduel);return true}
+  if(t.dataset.dmode&&DU.setup){DU.setup.mode=t.dataset.dmode;for(const b of document.querySelectorAll("#duelMode button"))b.setAttribute("aria-pressed",String(b.dataset.dmode===DU.setup.mode));return true}
+  if(t.id==="duelSend"){sendDuel();return true}
+  if(t.id==="duelCancel"){const w=DU.wait;if(w)ON.db.doc("matches/"+w.id).update({status:"cancelled"}).catch(()=>{});endWait("대결 신청을 취소했어요");return true}
+  if(t.id==="duelYes"){answerInvite(true);return true}
+  if(t.id==="duelNo"){answerInvite(false);return true}
+  if(t.dataset.dclose){closeDuelDlg();DU.setup=null;setTimeout(showInvite,300);return true}
+  if(t.dataset.soon){if(!SITE){toast("온라인 1대1은 사이트 정식 출시 후에 열릴 예정이에요");return true}
+    if(!ON.gacct){toast("친선전은 구글로 로그인한 친구끼리 할 수 있어요");setTab("friends");return true}
+    setTab("friends");toast("대결할 친구 옆의 ‘대결 신청’을 눌러 주세요 · 랜덤 매칭은 준비 중이에요");return true}
   return false}
 
 /* ---------- 탭 · 이벤트 ---------- */
 setInterval(()=>{if(tab==="admin")renderAdminTop()},30000);
 function setTab(t){tab=t;for(const b of document.querySelectorAll(".tabs button"))b.setAttribute("aria-selected",String(b.dataset.tab===t));for(const v of["game","board","shop","friends","admin"])$("#v-"+v).hidden=v!==t;clearInterval(FR.poll);if(t==="friends"){renderFriends();loadFriendInfo(false);FR.poll=setInterval(()=>loadFriendInfo(true),60000)}if(t==="shop")renderShop();if(t==="admin")renderAdmin();if(t==="board")renderBoard();if(t==="game"&&run&&run.phase==="q"){const a=$("#ans");if(a&&matchMedia("(pointer:fine)").matches)a.focus({preventScroll:true})}}
 function renderAll(){renderMe();renderPlay();renderBoards();renderRecent();if(tab==="shop")renderShop()}
-const dlgOpen=()=>!$("#nick").hidden||!$("#opt").hidden||!$("#betaDlg").hidden||!$("#fbDlg").hidden;
+const dlgOpen=()=>!$("#nick").hidden||!$("#opt").hidden||!$("#betaDlg").hidden||!$("#fbDlg").hidden||!$("#duelDlg").hidden;
 let betaFrom=null;
 function openBeta(){betaFrom=document.activeElement;$("#betaDlg").hidden=false;$("#betaOk").focus()}
 function closeBeta(){$("#betaDlg").hidden=true;if(betaFrom&&betaFrom.focus)betaFrom.focus({preventScroll:true})}
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")return closeBeta();if(e.target&&e.target.id==="fbDlg")return closeFb();const t=e.target.closest("button");if(!t)return;
   if(t.id==="noticeX"){LS.set(NDKEY,NOTICE.id);renderNotice();return}
   if(adminClick(t))return;
+  if(duelClick(t))return;
   if(friendsClick(t))return;
   if(t.dataset.tab){if(t.dataset.bbm)boardM=t.dataset.bbm;return setTab(t.dataset.tab)}
   if(t.dataset.open==="fb")return openFb("bug",false);if(t.dataset.open==="fbq")return openFb("q",true);
   if(t.dataset.fk){fbKind=t.dataset.fk;renderFbKind();return}if(t.id==="fbCancel")return closeFb();if(t.id==="fbCopy")return copyFb();
-  if(t.dataset.soon){toast("온라인 1대1은 사이트 정식 출시 후에 열릴 예정이에요");return}
   if(t.dataset.open==="opt")return openOpt();if(t.dataset.open==="nick")return openNick();
   if(t.dataset.adv)return setOpt("adv",t.dataset.adv);if(t.dataset.spd)return setOpt("spd",t.dataset.spd);if(t.dataset.sec)return setOpt("sec",+t.dataset.sec);if(t.dataset.fx)return setOpt("fx",t.dataset.fx);
   if(t.id==="admLogin"||t.id==="admLogin2"||t.id==="admLogin3"){if(typeof window.__fbGoogleLogin!=="function"){toast("서버에 연결된 뒤에 다시 눌러 주세요");return}t.disabled=true;
@@ -1847,7 +1948,7 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")retur
   if(t.dataset.bm){ON.view=t.dataset.bm;renderMini();return}
   if(t.dataset.bb){boardM=t.dataset.bb;renderBoard();return}
   if(t.id==="startBtn"||t.id==="againBtn")return startGame();
-  if(t.id==="lobbyBtn"){run=null;renderAll();return}
+  if(t.id==="lobbyBtn"){if(run&&run.duel){clearInterval(DU.hb);if(DU.un){DU.un();DU.un=null}DU.match=null}run=null;renderAll();setTimeout(showInvite,300);return}
   if(t.id==="nextBtn")return advance();
   if(t.id==="passBtn")return answer("");
   if(t.dataset.ox&&run&&run.phase==="q")return answer(t.dataset.ox==="1");
@@ -1866,7 +1967,7 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")retur
 });
 document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="fbf"){submitFb();return}if(e.target.id==="frAddF"){addFriend($("#frIn").value);return}if(adminSubmit(e.target))return;if(e.target.id==="af"){const v=$("#ans").value;if(!v.trim())return;if(run)run.kb=true;answer(v)}if(e.target.id==="nf")submitNick()});
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){if(!$("#fbDlg").hidden)return closeFb();if(!$("#betaDlg").hidden)return closeBeta();if(!$("#opt").hidden)return closeOpt();if(!$("#nick").hidden&&P.nick)return closeNick()}
+  if(e.key==="Escape"){if(!$("#duelDlg").hidden&&DU.setup&&!DU.wait){closeDuelDlg();DU.setup=null;return}if(!$("#fbDlg").hidden)return closeFb();if(!$("#betaDlg").hidden)return closeBeta();if(!$("#opt").hidden)return closeOpt();if(!$("#nick").hidden&&P.nick)return closeNick()}
   if(dlgOpen()||tab!=="game"||!run)return;
   if(e.key==="Enter"&&!e.isComposing&&(run.phase==="fb"||run.phase==="dead")&&performance.now()-run.fbAt>450){e.preventDefault();advance();return}
   if(run.phase!=="q"||e.ctrlKey||e.metaKey||e.altKey)return;
