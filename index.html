@@ -91,6 +91,7 @@ mark.kw{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;
 .tbar i{display:block;height:100%;width:100%;background:var(--bi);transition:background .3s}
 .tbar.low i{background:var(--acc)}
 .af{display:flex;gap:8px;margin-top:16px}
+.af.parked{position:fixed;left:-300vw;top:40vh;width:240px;opacity:0;pointer-events:none}
 .inp{flex:1;font-size:18px;font-weight:500;padding:13px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:54px;width:100%}
 .inp:focus{outline:none;border-color:var(--bi);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 22%,transparent)}
 .go{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:0 22px;font-weight:700;font-size:17px;min-height:54px;cursor:pointer;flex:none}
@@ -582,7 +583,7 @@ body{background-color:var(--ground);background-image:linear-gradient(var(--lat) 
   <div class="wrap">
     <div class="topin">
       <div>
-        <div class="ttlrow"><h1>역사 연표 러쉬</h1><span class="ver" id="verTag">v2.0</span><button class="updbtn" id="updBtn" type="button" aria-haspopup="dialog">업데이트<i class="ndot" id="updDot" hidden></i></button></div>
+        <div class="ttlrow"><h1>역사 연표 러쉬</h1><span class="ver" id="verTag">v2.1</span><button class="updbtn" id="updBtn" type="button" aria-haspopup="dialog">업데이트<i class="ndot" id="updDot" hidden></i></button></div>
         <p class="sub">현대사 · 일제강점기 문제를 풀고 모드별 리더보드에 기록을 세우세요</p>
       </div>
       <div class="me" id="me"></div>
@@ -601,7 +602,7 @@ body{background-color:var(--ground);background-image:linear-gradient(var(--lat) 
 <main class="wrap">
   <section id="v-game" class="view">
     <div class="stage">
-      <div id="play"></div>
+      <div class="playcol"><div id="play"></div><form class="af parked" id="af" autocomplete="off"><input class="inp" id="ans" lang="ko" tabindex="-1" aria-label="답 입력" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" inputmode="text"><button class="go" type="submit" tabindex="-1">확인</button></form><div id="play2"></div></div>
       <aside style="display:grid;gap:16px;align-content:start">
         <div class="panel"><h3>실시간 순위</h3><div class="seg" id="miniSeg"></div><ol class="mini" id="miniBoard"></ol></div>
         <div class="panel" id="pRecent"><h3>방금 세운 기록</h3><ul class="mini" id="recent"></ul></div>
@@ -1818,19 +1819,27 @@ function expHtml(it){
   if(it.kind==="ev")return`<p class="full">${esc(it.y)} · ${esc(whenOf(it))} · ${esc(it.c)} — ${sentence(it,"mark")}</p><p class="muted">${esc(it.h)}</p>`;
   if(it.kind==="match")return`<p class="full">${esc(it.t)} → <b>${esc(it.con)}</b></p><p class="muted">${esc(it.y)} · ${esc(whenOf(it))}</p>`;
   return`<p>${esc(it.ex)}</p>${it.h?`<p class="muted">포인트 · ${esc(it.h)}</p>`:""}`}
-function renderPlay(){const host=$("#play");
-  if(!run||run.phase==="over"){host.innerHTML=run?(run.duel?duelOverHtml():overHtml()):lobbyHtml();if(run)renderReview();return}
+/* 답 입력칸(#ans)은 페이지에 하나만 두고 문제가 바뀌어도 지우거나 새로 만들지 않는다.
+   입력칸을 새로 만들거나 포커스가 버튼으로 옮겨 가면 일부 환경(윈도우 한글 입력기 등)에서 한/영 상태가 영어로 돌아가기 때문.
+   O/X·보기 문제나 정답 해설 동안에는 화면 밖에 숨겨 둔 채 포커스를 그대로 유지한다(마우스·키보드 환경만). */
+const fineP=()=>matchMedia("(pointer:fine)").matches;
+function parkAns(keepFocus,q){const f=$("#af"),a=$("#ans");if(!f)return;if(q&&a&&f._q!==q){f._q=q;a.value=""}f.classList.add("parked");const b=f.querySelector("button");if(b)b.tabIndex=-1;if(a){a.tabIndex=-1;if(!keepFocus&&document.activeElement===a)a.blur()}}
+function showAns(q){const f=$("#af"),a=$("#ans");if(!f||!a)return;f.classList.remove("parked");const b=f.querySelector("button");if(b)b.tabIndex=0;a.tabIndex=0;
+  if(f._q!==q){f._q=q;a.value=""}a.placeholder=PH[q.type]||"";a.setAttribute("aria-label",`답 입력: ${AT[q.type][0]}`)}
+function holdFocus(){const a=$("#ans");if(a&&fineP()&&document.activeElement!==a&&!dlgOpen()&&tab==="game")a.focus({preventScroll:true})}
+function renderPlay(){const host=$("#play"),host2=$("#play2");
+  if(!run||run.phase==="over"){parkAns(false);if(host2)host2.innerHTML="";host.innerHTML=run?(run.duel?duelOverHtml():overHtml()):lobbyHtml();if(run)renderReview();return}
   const q=run.q,it=ITEMS[q.i],done=run.phase!=="q",last=done?run.hist[run.hist.length-1]:null,isOrd=q.type==="order";
   const chip=isOrd?`<span class="cat" style="--c:#7048e8">${q.theme?"주제 · "+esc(q.theme):"여러 분야 섞음"}</span>`:it.kind==="src"?`<span class="cat" style="--c:${CATC.사료}">사료</span>`:it.kind==="ev"?`<span class="cat" style="--c:${CATC[it.c]||"#666"}">${esc(it.c)}</span>`:"";
   const kt=isOrd?"순서":it.kind==="src"?"":KT[it.kind];
   const head=`<div class="qtop"><span class="qtype">${qLabel(it,q.type)}</span>${chip}${kt?`<span class="kt">${esc(kt)}</span>`:""}${run.m!=="mod"&&run.m!=="jpn"?`<span class="kt">${esc(SETN[it.set])}</span>`:""}<span class="qno">${run.n+(done?0:1)}번째${run.cycle>1?` · ${run.cycle}회차`:""}</span></div>`;
   const body=isOrd?orderList(q,done,done?last.a&&/^[ㄱㄴㄷㄹ]+$/.test(last.a)?last.a:"":""):q.type==="name"?`<p class="ev">${done?sentence(it,"mark"):sentence(it,"blank")}</p>`:it.kind==="src"?srcHtml(it):`<p class="ev${it.kind==="ev"?"":" sm"}">${esc(it.t)}</p>`;
   const ctx=!done&&!isOrd&&it.h?`<p class="ctxh"><b>맥락</b>${esc(it.h)}</p>`:"";
-  let controls="";
+  let controls="",pre="";
   if(!done){
     if(typed(q.type)){const hl={gov:"힌트: 연도 보기",era:"힌트: 연도 보기",year:"힌트: 연대 보기",name:"힌트: 초성 보기",order:"힌트: 정부·시기 보기",srcn:"힌트: 초성 보기"}[q.type];
-      controls=`${isOrd?laneHtml():""}<form class="af" id="af" autocomplete="off"><input class="inp" id="ans" aria-label="답 입력: ${AT[q.type][0]}" placeholder="${PH[q.type]}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" inputmode="${q.type==="year"?"numeric":"text"}"><button class="go" type="submit">확인</button></form>
-      ${isOrd?`<div class="keys">${[...ORD].map(c=>`<button class="key" type="button" data-key="${c}" aria-label="${c} 넣기 (이미 넣었으면 빼기)">${c}</button>`).join("")}<button class="key del2" type="button" data-key="back" aria-label="마지막 글자 지우기">지우기</button></div><p class="tip ordk">키보드: ㄱㄴㄷㄹ · 영문 rsef · 숫자 1234 모두 돼요</p>`:""}
+      pre=isOrd?laneHtml():"";
+      controls=`${isOrd?`<div class="keys">${[...ORD].map(c=>`<button class="key" type="button" data-key="${c}" aria-label="${c} 넣기 (이미 넣었으면 빼기)">${c}</button>`).join("")}<button class="key del2" type="button" data-key="back" aria-label="마지막 글자 지우기">지우기</button></div><p class="tip ordk">키보드: ㄱㄴㄷㄹ · 영문 rsef · 숫자 1234 모두 돼요</p>`:""}
       <div class="row"><button class="ghost" id="hintBtn" type="button" ${q.hint?"disabled":""}>${hl} (점수 절반)</button><button class="ghost" id="passBtn" type="button">모르겠어요</button></div>`}
     else if(q.type==="mcq")controls=`<div class="mcq" role="group" aria-label="보기">${q.opts.map((o,k)=>`<button class="opt" type="button" data-opt="${k}" ${q.cut.includes(k)?"disabled":""} aria-keyshortcuts="${k+1}"><b>${k+1}</b><span>${esc(o)}</span></button>`).join("")}</div>
       <div class="row"><button class="ghost" id="hintBtn" type="button" ${q.hint?"disabled":""}>힌트: 보기 2개 지우기 (점수 절반)</button><button class="ghost" id="passBtn" type="button">모르겠어요</button></div>`;
@@ -1845,10 +1854,15 @@ function renderPlay(){const host=$("#play");
       ${auto?`<div class="cd" aria-hidden="true"><i style="animation-duration:${P.opt.sec}s"></i></div>`:""}
       <div class="row"><button class="go" id="nextBtn" type="button">${run.phase==="dead"?"결과 보기":"다음 문제"} <small style="opacity:.8;font-weight:500">Enter</small></button></div>
       <p class="tip">${auto?`${P.opt.sec}초 뒤 자동으로 넘어가요 · `:""}<button class="lnk" data-open="opt" type="button">옵션</button>에서 넘김 방식을 바꿀 수 있어요 · 문제가 이상하면 <button class="lnk" data-open="fbq" type="button">신고하기</button></p></div>`}
+  const tq=!done&&typed(q.type);
   host.innerHTML=`<div class="hud" id="hud"></div><div class="tbar" id="tbar"><i></i></div>
-  <article class="qcard" id="qcard">${atypeHtml(q.type)}${head}${body}${isOrd?"":metaHtml(it,q,done)}${ctx}</article>${done?fb:controls}`;
-  renderHud();drawTimer();dressInp($("#ans"));if(isOrd&&!done){ordCount=0;updOrd("",false)}
-  if(!done){const a=$("#ans");if(a&&(run.kb||matchMedia("(pointer:fine)").matches))a.focus({preventScroll:true})}else{const nb=$("#nextBtn");if(nb&&last.v===0)nb.focus({preventScroll:true})}}
+  <article class="qcard" id="qcard">${atypeHtml(q.type)}${head}${body}${isOrd?"":metaHtml(it,q,done)}${ctx}</article>${pre}`;
+  if(host2)host2.innerHTML=done?fb:controls;
+  if(tq)showAns(q);else parkAns(fineP()||!!run.kb,done?null:q);
+  renderHud();drawTimer();dressInp($("#ans"));if(isOrd&&!done){const a=$("#ans");ordCount=0;updOrd(ordSeq(a?a.value:""),false)}
+  if(tq){const a=$("#ans");if(a&&(run.kb||fineP())&&document.activeElement!==a)a.focus({preventScroll:true})}
+  else if(fineP())holdFocus();
+  else if(done){const nb=$("#nextBtn");if(nb&&last.v===0)nb.focus({preventScroll:true})}}
 /* ---------- 순서 문제 화면 ---------- */
 /* 힌트는 정부·시기 이름만 (재임 연도나 연대까지 보이면 순서가 그대로 드러남) */
 const hintWhen=it=>it.g!=null?GOV[it.g].n:(ERA[it.p].n.match(/\((.*)\)/)||[0,ERA[it.p].n])[1];
@@ -2502,8 +2516,9 @@ document.addEventListener("submit",e=>{if(e.target&&e.target.id==="delF"){e.prev
 
 /* ---------- 버전 · 업데이트 기록 ----------
    정식 출시(독립 사이트 오픈)를 1.0으로 센다. 새 버전을 내면 CHANGES 맨 앞에 한 줄 덩어리를 더하고 VER를 올린다. */
-const VER="2.0";
+const VER="2.1";
 const CHANGES=[
+ {v:"2.1",d:"2026년 12월 2일",t:"자판 고정",items:["문제가 바뀔 때마다 한글 자판이 영어로 바뀌던 문제를 고쳤어요. 한 번 바꾼 한/영 상태가 직접 바꿀 때까지 그대로 유지돼요","정답 이펙트 ‘황금비’ → ‘금빛 소나기’, 칭호 ‘살아있는 교과서’ → ‘실록 편찬자’, ‘역사 그 자체’ → ‘한국사 그랜드마스터’로 이름을 바꿨어요","칭호 ‘인국고 역사왕’ 판매를 끝냈어요 (산 사람은 1,200P를 돌려받아요)"]},
  {v:"2.0",d:"2026년 12월 2일",t:"사료 문제와 새 단장",items:["새 문제 유형 ‘사료 읽기’ 70문항: 옛 법령·선언문·신문 기사를 쉽게 고쳐 쓴 글을 읽고 무엇인지 골라요 (고난도는 이름을 직접 써요)","한국사 교재 내용을 반영해 사건 76개·O/X 34개·사례 묶음 15개를 새로 넣었어요 (의열단 의거, 3부 통합, 국어·역사 연구, 개헌의 역사 등)","화면 디자인을 새로 다듬었어요: 연표 눈금 머리띠, 부드러운 카드, 새 바탕","상점 확장: 새 ‘배경’ 9종, 테마 색 5종, 정답 이펙트 4종, 타이핑 효과 4종, 칭호 13종 (칭호는 등급별 색)","제목 옆 버전 표시와 이 업데이트 기록 창"]},
  {v:"1.5",d:"2026년 11월 30일",t:"이름과 예시 문제",items:["게임 이름을 ‘역사 연표 러쉬’로 바꿨어요","메인 화면 예시 문제가 들어올 때마다 다른 주제로 바뀌어요"]},
  {v:"1.4",d:"2026년 11월 30일",t:"계정 관리",items:["계정 삭제 · 게스트 탈퇴 기능"]},
@@ -2553,7 +2568,7 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")retur
   if(t.dataset.bb){boardM=t.dataset.bb;renderBoard();return}
   if(t.id==="startBtn"||t.id==="againBtn")return startGame();
   if(t.id==="lobbyBtn"){sampleQ=null;if(run&&run.duel)leaveDuel();run=null;renderAll();setTimeout(showInvite,300);return}
-  if(t.id==="nextBtn")return advance();
+  if(t.id==="nextBtn"){advance();return}
   if(t.id==="passBtn")return answer("");
   if(t.dataset.ox&&run&&run.phase==="q")return answer(t.dataset.ox==="1");
   if(t.dataset.opt&&run&&run.phase==="q")return answer(+t.dataset.opt);
@@ -2571,13 +2586,13 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")retur
   if(t.dataset.del){if(!t.classList.contains("arm")){t.classList.add("arm");t.textContent="정말 삭제";setTimeout(()=>{t.classList.remove("arm");t.textContent="삭제"},3000);return}
     const m=boardM||viewMode();admWipe(t.dataset.del,[m]);return}
 });
-document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="fbf"){submitFb();return}if(e.target.id==="frAddF"){addFriend($("#frIn").value);return}if(adminSubmit(e.target))return;if(e.target.id==="af"){const v=$("#ans").value;if(!v.trim())return;if(run)run.kb=true;answer(v)}if(e.target.id==="nf")submitNick()});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="fbf"){submitFb();return}if(e.target.id==="frAddF"){addFriend($("#frIn").value);return}if(adminSubmit(e.target))return;if(e.target.id==="af"){const v=$("#ans").value;if(!v.trim()||!run||run.phase!=="q"||!typed(run.q.type)||e.target.classList.contains("parked"))return;run.kb=true;answer(v)}if(e.target.id==="nf")submitNick()});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){if(!$("#updDlg").hidden)return closeUpd();if(!$("#delDlg").hidden)return closeDel();if(duelEsc())return;if(!$("#fbDlg").hidden)return closeFb();if(!$("#betaDlg").hidden)return closeBeta();if(!$("#opt").hidden)return closeOpt();if(!$("#nick").hidden&&P.nick)return closeNick()}
   if(dlgOpen()||tab!=="game"||!run)return;
   if(e.key==="Enter"&&!e.isComposing&&(run.phase==="fb"||run.phase==="dead")&&performance.now()-run.fbAt>450){e.preventDefault();advance();return}
   if(run.phase!=="q"||e.ctrlKey||e.metaKey||e.altKey)return;
-  const inInput=e.target&&e.target.tagName==="INPUT";if(inInput)return;
+  const inInput=e.target&&e.target.tagName==="INPUT"&&!(e.target.id==="ans"&&!typed(run.q.type));if(inInput)return;
   if(run.q.type==="order"){const c={KeyR:"ㄱ",KeyS:"ㄴ",KeyE:"ㄷ",KeyF:"ㄹ",Digit1:"ㄱ",Digit2:"ㄴ",Digit3:"ㄷ",Digit4:"ㄹ",Numpad1:"ㄱ",Numpad2:"ㄴ",Numpad3:"ㄷ",Numpad4:"ㄹ"}[e.code];
     if(c&&!e.repeat){e.preventDefault();const a=$("#ans");if(a&&!ordSeq(a.value).includes(c))ordPick(c);return}
     if(e.key==="Backspace"){e.preventDefault();ordPick("back");return}
