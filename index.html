@@ -583,7 +583,7 @@ body{background-color:var(--ground);background-image:linear-gradient(var(--lat) 
   <div class="wrap">
     <div class="topin">
       <div>
-        <div class="ttlrow"><h1>역사 연표 러쉬</h1><span class="ver" id="verTag">v2.1</span><button class="updbtn" id="updBtn" type="button" aria-haspopup="dialog">업데이트<i class="ndot" id="updDot" hidden></i></button></div>
+        <div class="ttlrow"><h1>역사 연표 러쉬</h1><span class="ver" id="verTag">v2.3</span><button class="updbtn" id="updBtn" type="button" aria-haspopup="dialog">업데이트<i class="ndot" id="updDot" hidden></i></button></div>
         <p class="sub">현대사 · 일제강점기 문제를 풀고 모드별 리더보드에 기록을 세우세요</p>
       </div>
       <div class="me" id="me"></div>
@@ -1487,6 +1487,23 @@ ITEMS.forEach(it=>{if(it.kind==="ev"){it.one=/^\d{4}$/.test(it.y);it.nm=!NAME_BL
 const SITE=!!window.__SITE;
 /* 사이트 판 보안 규칙의 예약 닉네임과 같게 유지 (관리자 사칭 방지) */
 const RESERVED_NICKS=["Zl존이안","관리자","운영자","admin"];
+/* ---------- 닉네임 비속어 거르기 ----------
+   띄어쓰기·숫자·기호를 빼고 비교하고, 자음·모음을 따로 쳐서 피해 가는 것(ㅅㅣㅂㅏㄹ)도 같은 말로 본다.
+   ‘시발점’처럼 멀쩡한 낱말은 예외로 먼저 지운다. 같은 목록이 Firestore 보안 규칙(badNick)에도 들어 있어서
+   화면을 거치지 않고 저장하려 해도 막힌다. 목록을 고치면 두 곳을 함께 고친다. */
+const BADW="시발|씨발|씨빨|시빨|씨팔|시팔|쓰발|쓰벌|씨벌|시벌|씨바|씌발|싀발|슈발|씹|좆|좃|존나|존내|좆나|조까|좆까|개새|개색|개세|개섀|개년|개놈|개같|개좆|개씹|새끼|색끼|쌔끼|섀끼|병신|븅신|빙신|병싄|등신|지랄|염병|옘병|엠창|엠생|느금|니미|니애미|니엄마|니애비|애미|애비|패드립|썅|쌍놈|쌍년|미친놈|미친년|미친새|또라이|돌아이|찐따|애자|엿먹|호로새|후레자식|섹스|야동|창녀|창놈|딸딸이|자위|강간|보지|자지|한남충|김치녀|맘충|틀딱|급식충|일베|fuck|fuk|fck|fxck|shit|bitch|btch|bastard|asshole|dick|pussy|cunt|nigger|nigga|faggot|slut|whore|porn|sex|wtf|stfu|ssibal|sibal|shibal|tlqkf|qudtls|wlfkf|whssk|rotorl".split("|"),BADA="ㅅㅂ|ㅆㅂ|ㅄ|ㅂㅅ|ㅈㄹ|ㅈㄴ|ㅁㅊ|ㄲㅈ|ㅅㄲ|ㅗㅗ|ㅈ같|ㅅ발|ㅆ발|시ㅂ|씨ㅂ|ㅂ신|병ㅅ|ㅈ까|ㄴㄱㅁ".split("|"),BADOK=new RegExp("시발점|시발역|새끼손가락|새끼발가락|새끼줄|새끼고양이|새끼강아지|새끼곰|새끼오리|새끼돼지|등신대|자위대|보지마|보지않|보지말|보지도|보지못|자지마|자지않|자지말|자지도|자지못|trumpet|computin|disputin","g");
+const NCHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ",NJUNG="ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ",NJONG=["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+const jm=s=>{let o="";for(const ch of s){const c=ch.charCodeAt(0)-0xAC00;o+=c>=0&&c<11172?NCHO[Math.floor(c/588)]+NJUNG[Math.floor(c%588/28)]+NJONG[c%28]:ch}return o};
+const BADJ=BADW.map(jm);
+const nickCore=v=>String(v||"").normalize("NFC").toLowerCase().replace(/[^a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g,"").replace(BADOK,"");
+function swearNick(v){const c=nickCore(v);if(!c)return false;if(BADA.some(a=>c.includes(a)))return true;const j=jm(c);return BADJ.some(w=>j.includes(w))}
+/* 정치인 이름도 닉네임으로 못 쓴다 (보안 규칙 badNick에도 같은 목록) */
+const POLI="이승만|윤보선|박정희|최규하|전두환|노태우|김영삼|김대중|노무현|이명박|박근혜|문재인|윤석열|이재명|김건희|정청래|장동혁|한동훈|이준석|안철수|홍준표|김문수|오세훈|한덕수|한병도|우원식|추미애|나경원|권성동|박찬대|송영길|이해찬|이낙연|정세균|김부겸|황교안|심상정|유승민|원희룡|김종인|트럼프|바이든|오바마|푸틴|시진핑|마오쩌둥|모택동|김일성|김정일|김정은|히틀러|스탈린|무솔리니|trump|biden|obama|putin|xijinping|kimjongun|kimjongil|kimilsung|hitler|stalin|mussolini|moonjaein|yoonsukyeol|leejaemyung|parkgeunhye".split("|"),POLIJ=POLI.map(jm);
+function poliNick(v){const c=nickCore(v);if(!c)return false;const j=jm(c);return POLIJ.some(w=>j.includes(w))}
+function badNick(v){return swearNick(v)||poliNick(v)}
+const nickWhy=v=>swearNick(v)?"닉네임에 쓸 수 없는 말이 들어 있어요. 비속어나 욕설이 없는 닉네임으로 정해 주세요.":"정치인 이름은 닉네임으로 쓸 수 없어요. 다른 닉네임으로 정해 주세요.";
+const maskN=n=>n&&badNick(n)?"(가려진 닉네임)":n;
+
 const MODES={
  mod:{n:"현대사",f:"best",fa:"bestAt",sets:["mod"],d:"1945~2022 · 사건 → 정부, O/X, 사례 묶음, 사료 읽기"},
  jpn:{n:"일제강점기",f:"bestJ",fa:"bestAtJ",sets:["jpn"],d:"1910~1945 · 사건 → 시기, O/X, 사례 묶음, 사료 읽기"},
@@ -1521,7 +1538,7 @@ const rel=t=>{const s=(Date.now()-t)/1000;if(!t)return"";if(s<60)return"방금";
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const KEY="hxr.profile",HKEY="hxr.local";
 const NUMF=["best","bestAt","bestJ","bestAtJ","bestX","bestAtX","bestH","bestAtH","games","points","earned","correct","last","lastAt","recentAt","recentScore"];
-const DEF=()=>({nick:"",best:0,bestAt:0,bestJ:0,bestAtJ:0,bestX:0,bestAtX:0,bestH:0,bestAtH:0,games:0,points:0,earned:0,correct:0,owned:["t:none","b:check","s:base","g:none","h:none"],eq:{t:"none",b:"check",s:"base",g:"none",h:"none"},last:0,lastAt:0,recentAt:0,recentScore:0,recentMode:"",cseen:[],mode:"mod",opt:{adv:"auto",sec:4,spd:"normal",fx:"on"}});
+const DEF=()=>({nick:"",best:0,bestAt:0,bestJ:0,bestAtJ:0,bestX:0,bestAtX:0,bestH:0,bestAtH:0,games:0,points:0,earned:0,correct:0,owned:["t:none","b:check","s:base","g:none","h:none"],eq:{t:"none",b:"check",s:"base",g:"none",h:"none"},last:0,lastAt:0,recentAt:0,recentScore:0,recentMode:"",cseen:[],eggs:[],mode:"mod",opt:{adv:"auto",sec:4,spd:"normal",fx:"on"}});
 function clean(d){const p=DEF();if(!d||typeof d!=="object")return p;p.nick=typeof d.nick==="string"?d.nick.trim().slice(0,12):"";
   for(const k of NUMF){const v=Number(d[k]);p[k]=Number.isFinite(v)&&v>=0?v:0}
   if(Array.isArray(d.owned))p.owned=[...new Set([...p.owned,...d.owned.filter(x=>typeof x==="string"&&SHOPMAP.has(x))])];
@@ -1530,8 +1547,8 @@ function clean(d){const p=DEF();if(!d||typeof d!=="object")return p;p.nick=typeo
   if(d.eq&&typeof d.eq==="object")for(const c of["t","b","s","g","h"])if(p.owned.includes(c+":"+d.eq[c]))p.eq[c]=d.eq[c];
   if(MK.includes(d.recentMode))p.recentMode=d.recentMode;if(MK.includes(d.mode))p.mode=d.mode;
   if(d.opt&&typeof d.opt==="object"){if(d.opt.adv==="enter")p.opt.adv="enter";if([3,4,6,8].includes(+d.opt.sec))p.opt.sec=+d.opt.sec;if(["slow","normal","fast"].includes(d.opt.spd))p.opt.spd=d.opt.spd;if(d.opt.fx==="calm")p.opt.fx="calm"}
-  if(Array.isArray(d.cseen))p.cseen=d.cseen.filter(x=>typeof x==="string").slice(-60);if(typeof d.uid==="string")p.uid=d.uid;return p}
-const toDoc=p=>{const o={nick:p.nick,owned:p.owned,eq:p.eq,recentMode:p.recentMode,mode:p.mode,opt:p.opt,cseen:p.cseen||[]};for(const k of NUMF)o[k]=p[k];return o};
+  if(Array.isArray(d.cseen))p.cseen=d.cseen.filter(x=>typeof x==="string").slice(-60);if(Array.isArray(d.eggs))p.eggs=[...new Set(d.eggs.filter(x=>typeof x==="string"))].slice(0,20);if(typeof d.uid==="string")p.uid=d.uid;return p}
+const toDoc=p=>{const o={nick:p.nick,owned:p.owned,eq:p.eq,recentMode:p.recentMode,mode:p.mode,opt:p.opt,cseen:p.cseen||[],eggs:p.eggs||[]};for(const k of NUMF)o[k]=p[k];return o};
 let P=clean(LS.get(KEY));
 const lsP=()=>{if(!ON.guest)LS.set(KEY,P)};
 const ON={db:null,user:null,uid:null,ref:null,write:null,state:"connecting",boards:{mod:[],jpn:[],mix:[],hard:[]},ok:{mod:false,jpn:false,mix:false,hard:false},guest:false,recent:[],owner:false,view:null};
@@ -1540,7 +1557,7 @@ const viewMode=()=>ON.view||(run?run.m:P.mode);
 
 /* ---------- 순위 ---------- */
 function titleOf(d){const h=d&&d.eq&&typeof d.eq.h==="string"?d.eq.h:"none";const it=SHOPMAP.get("h:"+h);return it&&h!=="none"?it.name:""}
-function rowOf(id,d,m){d=d||{};const b=Number(d[MODES[m].f]);return{id,nick:typeof d.nick==="string"?d.nick.slice(0,12):"",best:Number.isFinite(b)&&b>0?b:0,bestAt:Number(d[MODES[m].fa])||0,games:Number(d.games)||0,title:titleOf(d)}}
+function rowOf(id,d,m){d=d||{};const b=Number(d[MODES[m].f]);return{id,nick:typeof d.nick==="string"?maskN(d.nick.slice(0,12)):"",best:Number.isFinite(b)&&b>0?b:0,bestAt:Number(d[MODES[m].fa])||0,games:Number(d.games)||0,title:titleOf(d)}}
 function boardRows(m){if(ON.ok[m])return ON.boards[m].filter(r=>r.nick&&r.best>0);
   const loc=(LS.get(HKEY)||[]).filter(x=>x&&Number(x.s)>0&&(x.m||"mod")===m).slice(0,30);return loc.map((x,i)=>({id:"l"+i,nick:String(x.nick||"나").slice(0,12),best:Number(x.s),bestAt:Number(x.at)||0,games:0,title:!ON.guest&&P.nick&&String(x.nick)===P.nick?titleOf(P):"",local:true}))}
 /* 리더보드 공개 여부: 관리자가 meta/config에서 켜기 전까지는 ‘개발 중’ (관리자는 늘 볼 수 있음) */
@@ -1583,10 +1600,10 @@ async function connect(){
         /* 다른 기기에서 쓰던 구글 계정으로 바꿨으면, 이 기기에서 익명으로 쌓은 기록을 합친다 */
         let merged=false,mf="";try{mf=sessionStorage.getItem("hxr.mergeFrom")||""}catch(e){}
         if(SITE&&mf&&local.uid===mf&&local.nick&&!ON.guest){for(const m of MK){const f=MODES[m].f,fa=MODES[m].fa;if(local[f]>d[f]){d[f]=local[f];d[fa]=local[fa]}}
-          d.points+=local.points;d.earned+=local.earned;d.games+=local.games;d.correct+=local.correct;d.owned=[...new Set([...d.owned,...local.owned])];merged=true;toast("이 기기에서 쌓은 기록을 구글 계정에 합쳤어요")}
+          d.points+=local.points;d.earned+=local.earned;d.games+=local.games;d.correct+=local.correct;d.owned=[...new Set([...d.owned,...local.owned])];d.eggs=[...new Set([...(d.eggs||[]),...(local.eggs||[])])].slice(0,20);merged=true;toast("이 기기에서 쌓은 기록을 구글 계정에 합쳤어요")}
         if(mf)try{sessionStorage.removeItem("hxr.mergeFrom")}catch(e){}
         const was=P.nick,wasGuest=ON.guest;ON.guest=false;P=d;P.uid=ON.uid;lsP();if(wasGuest)toast("이 계정에 저장된 기록을 불러왔어요");
-        if(!$("#nick").hidden&&P.nick){closeNick();toast(`다시 오셨네요, ${P.nick}님!`)}else if(!was&&P.nick)toast(`다시 오셨네요, ${P.nick}님!`);
+        if(!$("#nick").hidden&&P.nick){closeNick();toast(badNick(P.nick)?"다시 오셨네요! 닉네임을 새로 정해 주세요":`다시 오셨네요, ${P.nick}님!`)}else if(!was&&P.nick)toast(badNick(P.nick)?"다시 오셨네요! 닉네임을 새로 정해 주세요":`다시 오셨네요, ${P.nick}님!`);
         if(ON.write!==false&&(nickTouched||!local.uid||merged))save();
       }else if(!ON.guest){try{sessionStorage.removeItem("hxr.mergeFrom")}catch(e){}let b=null;const r=bakRef();
         if(r){try{const s2=await r.get();if(s2.exists){b=clean(s2.data());if(!b.nick)b=null}}catch(e){}}
@@ -1594,7 +1611,7 @@ async function connect(){
           if(o.nick&&(useB?mine:true))for(const m of MK){const f=MODES[m].f,fa=MODES[m].fa;if(o[f]>d[f]){d[f]=o[f];d[fa]=o[fa]}}
           if(nickTouched&&local.nick)d.nick=local.nick;
           const was=local.nick;P=d;P.uid=ON.uid;lsP();
-          if(!$("#nick").hidden&&P.nick){closeNick();toast(`다시 오셨네요, ${P.nick}님!`)}else if(!was&&P.nick)toast(`다시 오셨네요, ${P.nick}님!`)}
+          if(!$("#nick").hidden&&P.nick){closeNick();toast(badNick(P.nick)?"다시 오셨네요! 닉네임을 새로 정해 주세요":`다시 오셨네요, ${P.nick}님!`)}else if(!was&&P.nick)toast(badNick(P.nick)?"다시 오셨네요! 닉네임을 새로 정해 주세요":`다시 오셨네요, ${P.nick}님!`)}
         if(P.nick){P.uid=ON.uid;save()}}
     }catch(e){}
   }
@@ -1618,7 +1635,7 @@ function subscribe(){
   try{ON.db.doc("meta/config").onSnapshot(c=>{const d=c.exists?c.data()||{}:{};CONFIG={board:typeof d.board==="boolean"?d.board:null,fbmail:okMail(d.fbmail)?d.fbmail.slice(0,120):""};setMode();renderBoards();renderRecent();if(!run||run.phase==="over")renderPlay();else renderHud();if(tab==="admin"){renderAdminTop();renderAdminFb()}},()=>{})}catch(e){}
   t1=setTimeout(()=>{if(!MK.some(m=>ON.ok[m]))$("#boardNote").textContent="리더보드에 아직 연결되지 않았어요. 잠시 후 다시 확인해 주세요."},10000);
   if(SITE)subBoard(viewMode());else MK.forEach(subBoard);
-  ON.db.collection("players").orderBy("recentAt","desc").limit(6).onSnapshot(snap=>{ON.recent=snap.docs.filter(d=>d.exists).map(d=>{const x=d.data()||{};return{id:d.id,nick:typeof x.nick==="string"?x.nick.slice(0,12):"",title:titleOf(x),s:Number(x.recentScore)||0,m:MK.includes(x.recentMode)?x.recentMode:"mod",at:Number(x.recentAt)||0}}).filter(r=>r.nick&&r.s>0);renderRecent()},()=>{});
+  ON.db.collection("players").orderBy("recentAt","desc").limit(6).onSnapshot(snap=>{ON.recent=snap.docs.filter(d=>d.exists).map(d=>{const x=d.data()||{};return{id:d.id,nick:typeof x.nick==="string"?maskN(x.nick.slice(0,12)):"",title:titleOf(x),s:Number(x.recentScore)||0,m:MK.includes(x.recentMode)?x.recentMode:"mod",at:Number(x.recentAt)||0}}).filter(r=>r.nick&&r.s>0);renderRecent()},()=>{});
 }
 function setMode(){const m=$("#mode");if(ON.guest){m.innerHTML=`<span class="dot ro"></span><span>게스트로 플레이 중 · 기록과 상점 아이템이 저장되지 않아요 · <button class="lnk" data-open="nick" type="button">닉네임 만들기</button></span>`;return}const st=!ON.db?(ON.state==="connecting"?"connecting":"off"):(ON.ref&&ON.write!==false?"on":"ro");
   const bo=boardOpen(),txt={connecting:["","서버에 연결하는 중…"],on:["on",bo?"온라인 · 기록이 계정에 저장되고 모드별 리더보드가 실시간으로 갱신돼요.":"온라인 · 기록이 계정에 저장돼요 · 리더보드는 지금 개발 중이에요."],ro:["ro",SITE?"서버에 저장하지 못했어요 · 닉네임을 바꾸면 다시 저장돼요. 그동안 기록은 이 기기에 저장돼요.":bo?"리더보드는 볼 수 있지만 지금 권한으로는 점수를 올릴 수 없어요. 기록은 이 기기에만 저장돼요.":"기록은 이 기기에 저장돼요 · 리더보드는 지금 개발 중이에요."],off:["",SITE?"서버에 연결하지 못했어요 · 인터넷 연결을 확인해 주세요. 기록은 이 기기에 저장돼요.":bo?"오프라인 모드 · Claude에 로그인한 상태로 열면 공유 리더보드에 참여할 수 있어요. 기록은 이 기기에 저장돼요.":"오프라인 모드 · 기록은 이 기기에 저장돼요."]}[st];
@@ -1715,8 +1732,8 @@ function applyEq(){const R0=document.documentElement,pv=ON.preview,s=pv&&pv.c===
 function toast(msg){const d=document.createElement("div");d.className="toast";d.textContent=msg;$("#toasts").appendChild(d);setTimeout(()=>d.remove(),3800)}
 
 /* ---------- 머리말 ---------- */
-function renderMe(){renderAcctFoot();if(P.refund&&P.nick&&!ON.guest){const r=P.refund;delete P.refund;save();setTimeout(()=>toast(`판매가 끝난 칭호 값 ${fmt(r)}P를 돌려드렸어요`),600)}const ttl=titleOf(P);if(ON.guest){$("#me").innerHTML=`<span class="pill"><b>게스트</b></span><span class="pill">포인트 <b>${fmt(P.points)}</b></span><button class="pill pillbtn" data-open="nick" type="button">닉네임 만들기</button><button class="pill pillbtn" data-open="opt" type="button">옵션</button>`;return}
-  $("#me").innerHTML=(P.nick?`<span class="pill">${ttl?`${ttlHtml(ttl)}`:""}<b>${esc(P.nick)}</b></span><span class="pill">포인트 <b>${fmt(P.points)}</b></span><button class="pill pillbtn" data-open="nick" type="button">닉네임 변경</button>`:`<button class="pill pillbtn" data-open="nick" type="button">닉네임 정하기</button>`)+`<button class="pill pillbtn" data-open="opt" type="button">옵션</button>`}
+function renderMe(){renderAcctFoot();if(P.nick&&badNick(P.nick))setTimeout(forceRename,0);if(P.refund&&P.nick&&!ON.guest){const r=P.refund;delete P.refund;save();setTimeout(()=>toast(`판매가 끝난 칭호 값 ${fmt(r)}P를 돌려드렸어요`),600)}const ttl=titleOf(P);if(ON.guest){$("#me").innerHTML=`<span class="pill"><b>게스트</b></span><span class="pill">포인트 <b>${fmt(P.points)}</b></span><button class="pill pillbtn" data-open="nick" type="button">닉네임 만들기</button><button class="pill pillbtn" data-open="opt" type="button">옵션</button>`;return}
+  $("#me").innerHTML=(P.nick?`<span class="pill">${ttl?`${ttlHtml(ttl)}`:""}<b>${esc(badNick(P.nick)?"닉네임 바꾸기 필요":P.nick)}</b></span><span class="pill">포인트 <b>${fmt(P.points)}</b></span><button class="pill pillbtn" data-open="nick" type="button">닉네임 변경</button>`:`<button class="pill pillbtn" data-open="nick" type="button">닉네임 정하기</button>`)+`<button class="pill pillbtn" data-open="opt" type="button">옵션</button>`}
 
 /* ---------- 게임 ---------- */
 const heart=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.6-4.6-9.7-9.3C.8 8.2 3 4.4 6.7 4.4c2.2 0 3.7 1.2 5.3 3 1.6-1.8 3.1-3 5.3-3 3.7 0 5.9 3.8 4.4 7.3C19.6 16.4 12 21 12 21z" fill="${on?"var(--acc)":"none"}" stroke="${on?"var(--acc)":"var(--line)"}" stroke-width="2"/></svg>`;
@@ -1982,6 +1999,9 @@ function renderBoard(){const dev=$("#boardDev"),main=$("#boardMain");if(dev&&mai
 function renderBoards(){renderMini();renderBoard()}
 
 /* ---------- 상점 ---------- */
+function shopEgg(k){if(k!=="whois")return;const ti=$("#tryIn");if(!ti||String(ti.value||"").normalize("NFC").replace(/\s+/g,"")!=="\uae40\uc774\uc548\uc798\uc0dd\uae40")return;
+  if(ON.guest||!P.nick||badNick(P.nick))return;if(!Array.isArray(P.eggs))P.eggs=[];if(P.eggs.includes("ian"))return;
+  P.eggs.push("ian");P.points+=1500;P.earned+=1500;save();renderShop();renderMe();setTimeout(()=>toast("숨겨진 보상을 찾았어요! +1,500P"),1700)}
 function renderShop(){$("#wal").textContent=fmt(P.points);dressInp($("#tryIn"),ON.preview&&ON.preview.c==="t"?ON.preview.k:null);
   $("#shopBody").innerHTML=["s","g","b","t","h"].map(c=>`<h3>${CATN[c]}</h3><div class="items">${SHOP.filter(s=>s.c===c).map(s=>{const own=P.owned.includes(s.id),eq=P.eq[c]===s.k;
     return`<div class="item ${eq?"eq":""}">${s.sw?`<div class="sw">${s.sw.map(x=>`<i style="--c:${x}"></i>`).join("")}</div>`:""}<span class="nm">${s.c==="h"&&s.k!=="none"?ttlHtml(s.name):esc(s.name)}</span><span class="d">${esc(s.d||"")}</span><span class="pr">${own?"보유 중":fmt(s.p)+" P"}</span>
@@ -2001,11 +2021,14 @@ function setNickStep(st){nickStep=st;const ch=st==="choose";$("#siteChoose").hid
   $("#nickLbl").hidden=SITE;$("#backChoose").hidden=!(SITE&&!ch&&!ON.gacct&&!P.nick);$("#admLogin2").hidden=!(SITE&&!ch&&!ON.gacct&&P.nick);
   if(!ch)setTimeout(()=>$("#nickIn").focus(),30);else setTimeout(()=>$("#gStart").focus(),30)}
 function openNick(){$("#guestBox").hidden=SITE||!!(P.nick&&!ON.guest);$("#nickCancel").hidden=!(P.nick);$("#nickT").textContent=P.nick&&!ON.guest?"닉네임 바꾸기":"어떻게 플레이할까요?";$("#nickSub").textContent=SITE?"리더보드에 이 이름으로 올라가요. 이 브라우저에 저장돼 다음에도 이어져요.":ON.db?"리더보드에 이 이름으로 올라가요. Claude 계정과 이 기기에 저장돼 다음에도 이어져요.":"리더보드에 이 이름으로 올라가요. 지금은 Claude에 로그인되어 있지 않아 이 기기에만 저장돼요.";$("#nick").hidden=false;$("#nickIn").value=ON.guest?"":P.nick||"";$("#nickErr").textContent="";if(SITE)setNickStep(!P.nick&&!ON.gacct&&!siteGuestChosen()?"choose":"nick");setTimeout(()=>$("#nickIn").focus(),30)}
-function closeNick(){$("#nick").hidden=true}
+function closeNick(){if(SITE&&P.nick&&!ON.guest&&badNick(P.nick))return;$("#nick").hidden=true}
+function forceRename(){if(!SITE||!P.nick||ON.guest||!badNick(P.nick)||!$("#nick").hidden)return;openNick();setNickStep("nick");$("#nickCancel").hidden=true;$("#nickIn").value="";
+  $("#nickT").textContent="닉네임을 바꿔 주세요";$("#nickErr").textContent=(swearNick(P.nick)?"지금 닉네임에 쓸 수 없는 말이 들어 있어요.":"이제 정치인 이름은 닉네임으로 쓸 수 없어요.")+" 새 닉네임을 정하면 기록은 그대로 이어져요."}
 const siteGuestChosen=()=>LS.get("hxr.start")==="guest";
 function enterGuest(){ON.guest=true;P=DEF();P.nick="게스트";closeNick();setMode();renderAll();toast("게스트로 시작해요 · 기록과 아이템은 저장되지 않아요")}
 async function submitNick(){const v=$("#nickIn").value.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯]/g,"").replace(/\s+/g," ").trim();
   if(v.length<2||v.length>12){$("#nickErr").textContent="2~12자로 정해 주세요.";return}
+  if(badNick(v)){$("#nickErr").textContent=nickWhy(v);return}
   if(SITE&&!ON.owner&&RESERVED_NICKS.includes(v)){$("#nickErr").textContent="이 닉네임은 쓸 수 없어요. 관리자라면 구글로 로그인한 뒤에 정해 주세요.";return}
   if(ON.db&&v!==P.nick){try{const s=await ON.db.collection("players").where("nick","==",v).limit(3).get();if(s.docs.some(d=>d.exists&&d.id!==ON.uid)){$("#nickErr").textContent="이미 누가 쓰고 있는 닉네임이에요.";return}}catch(e){}}
   const first=!P.nick||ON.guest;if(ON.guest){ON.guest=false;setMode()}P.nick=v;nickTouched=true;if(SITE&&ON.write===false&&ON.ref){ON.write=undefined;setMode()}save();closeNick();MK.forEach(upsertMe);renderAll();toast(first?`환영해요, ${v}님!`:`닉네임을 ${v}(으)로 바꿨어요`)}
@@ -2098,7 +2121,7 @@ async function admCmd(uid,cmd){const ref=ON.db.doc("adm/"+uid);let list=[];try{c
   list=list.concat(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),at:Date.now()},cmd)).slice(-30);return ref.set({cmds:list,at:Date.now()})}
 function giveSelf(n){if(ON.guest||!P.nick)return;P.points=Math.max(0,P.points+n);save();refreshSoft();toast(n>=0?`내 계정에 ${fmt(n)}P를 넣었어요`:`내 계정에서 ${fmt(-n)}P를 뺐어요`)}
 async function admGive(uid,n){if(uid===ON.uid)return giveSelf(n);const p=admPlayers.find(x=>x.id===uid);try{await admCmd(uid,{k:"pts",n});toast(`${p?p.d.nick:"플레이어"}님에게 ${n>=0?fmt(n)+"P를 보냈어요":fmt(-n)+"P를 회수했어요"} · 접속 중이면 바로 반영돼요`)}catch(e){toast("보내지 못했어요")}}
-async function admNick(uid,v){v=v.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯]/g,"").replace(/\s+/g," ").trim();if(v.length<2||v.length>12){toast("닉네임은 2~12자로 정해 주세요");return}
+async function admNick(uid,v){v=v.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯]/g,"").replace(/\s+/g," ").trim();if(v.length<2||v.length>12){toast("닉네임은 2~12자로 정해 주세요");return}if(badNick(v)){toast(swearNick(v)?"비속어가 들어 있는 닉네임은 쓸 수 없어요":"정치인 이름은 닉네임으로 쓸 수 없어요");return}
   if(admPlayers.some(x=>x.id!==uid&&x.d.nick===v)){toast("이미 누가 쓰고 있는 닉네임이에요");return}
   if(uid===ON.uid){P.nick=v;save();MK.forEach(upsertMe);refreshSoft();toast(`닉네임을 ${v}(으)로 바꿨어요`);return}
   try{await patch(ON.db.doc("players/"+uid),{nick:v});await admCmd(uid,{k:"nick",v});toast(`닉네임을 ${v}(으)로 바꿨어요`)}catch(e){toast("바꾸지 못했어요")}}
@@ -2206,7 +2229,7 @@ function startFriends(){if(FR.on||!canFriend())return;FR.on=true;try{startDuelSu
     ()=>{if(tab==="friends")renderFriends()});
   heartbeat();FR.hb=setInterval(()=>{if(document.visibilityState==="visible")heartbeat()},60000);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")heartbeat()})}
-function frNick(uid,d){const i=FR.info[uid];return i&&i.nick?i.nick:d&&d.nicks&&typeof d.nicks[uid]==="string"?d.nicks[uid]:"(이름 없음)"}
+function frNick(uid,d){const i=FR.info[uid];return maskN(i&&i.nick?i.nick:d&&d.nicks&&typeof d.nicks[uid]==="string"?d.nicks[uid]:"(이름 없음)")}
 /* 친구들의 닉네임·칭호·점수(players)와 접속 시각(presence)을 1분에 한 번만 새로 읽는다 */
 async function loadFriendInfo(force){if(!canFriend())return;const now=Date.now(),ids=[...new Set(FR.docs.map(otherOf))].filter(u=>u&&(force||!(FR.got[u]>now-60000)));if(!ids.length)return;
   ids.forEach(u=>FR.got[u]=now);
@@ -2281,7 +2304,7 @@ const inDuel=()=>!!(run&&run.duel&&run.phase!=="over");
 const canRand=()=>SITE&&!!ON.db&&!!ON.uid&&!!P.nick&&typeof ON.db.tx==="function";
 const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function duelOther(m){return m.a===ON.uid?m.b:m.a}
-function duelNick(m,u){return m&&m.nicks&&typeof m.nicks[u]==="string"&&m.nicks[u]?m.nicks[u]:"상대"}
+function duelNick(m,u){return m&&m.nicks&&typeof m.nicks[u]==="string"&&m.nicks[u]?maskN(m.nicks[u]):"상대"}
 /* 전적 */
 const recOf=x=>({w:Number(x&&x.w)||0,l:Number(x&&x.l)||0,d:Number(x&&x.d)||0});
 const recTxt=x=>{const r=recOf(x);return r.w+r.l+r.d?`${r.w}승 ${r.l}패${r.d?` ${r.d}무`:""}`:"아직 없음"};
@@ -2516,8 +2539,10 @@ document.addEventListener("submit",e=>{if(e.target&&e.target.id==="delF"){e.prev
 
 /* ---------- 버전 · 업데이트 기록 ----------
    정식 출시(독립 사이트 오픈)를 1.0으로 센다. 새 버전을 내면 CHANGES 맨 앞에 한 줄 덩어리를 더하고 VER를 올린다. */
-const VER="2.1";
+const VER="2.3";
 const CHANGES=[
+ {v:"2.3",d:"2026년 12월 2일",t:"정치인 이름 금지",items:["전·현직 대통령과 정당 대표 같은 정치인 이름(외국 정치인 포함)은 닉네임으로 쓸 수 없어요","이미 정치인 이름으로 된 닉네임을 쓰고 있었다면 접속할 때 새 닉네임을 정해야 해요. 기록은 그대로 이어져요"]},
+ {v:"2.2",d:"2026년 12월 2일",t:"바른 닉네임",items:["닉네임에 비속어·욕설을 쓸 수 없어요 (띄어쓰기·숫자·기호를 넣거나 자음만 써도 걸러져요)","이미 그런 닉네임을 쓰고 있었다면 접속할 때 새 닉네임을 정해야 해요. 기록은 그대로 이어져요","리더보드·친구 목록 등에서 예전에 정해 둔 부적절한 닉네임은 가려서 보여요"]},
  {v:"2.1",d:"2026년 12월 2일",t:"자판 고정",items:["문제가 바뀔 때마다 한글 자판이 영어로 바뀌던 문제를 고쳤어요. 한 번 바꾼 한/영 상태가 직접 바꿀 때까지 그대로 유지돼요","정답 이펙트 ‘황금비’ → ‘금빛 소나기’, 칭호 ‘살아있는 교과서’ → ‘실록 편찬자’, ‘역사 그 자체’ → ‘한국사 그랜드마스터’로 이름을 바꿨어요","칭호 ‘인국고 역사왕’ 판매를 끝냈어요 (산 사람은 1,200P를 돌려받아요)"]},
  {v:"2.0",d:"2026년 12월 2일",t:"사료 문제와 새 단장",items:["새 문제 유형 ‘사료 읽기’ 70문항: 옛 법령·선언문·신문 기사를 쉽게 고쳐 쓴 글을 읽고 무엇인지 골라요 (고난도는 이름을 직접 써요)","한국사 교재 내용을 반영해 사건 76개·O/X 34개·사례 묶음 15개를 새로 넣었어요 (의열단 의거, 3부 통합, 국어·역사 연구, 개헌의 역사 등)","화면 디자인을 새로 다듬었어요: 연표 눈금 머리띠, 부드러운 카드, 새 바탕","상점 확장: 새 ‘배경’ 9종, 테마 색 5종, 정답 이펙트 4종, 타이핑 효과 4종, 칭호 13종 (칭호는 등급별 색)","제목 옆 버전 표시와 이 업데이트 기록 창"]},
  {v:"1.5",d:"2026년 11월 30일",t:"이름과 예시 문제",items:["게임 이름을 ‘역사 연표 러쉬’로 바꿨어요","메인 화면 예시 문제가 들어올 때마다 다른 주제로 바뀌어요"]},
@@ -2581,8 +2606,8 @@ document.addEventListener("click",e=>{if(e.target&&e.target.id==="betaDlg")retur
   if(t.dataset.buy)return buy(t.dataset.buy);
   if(t.dataset.prev){const s=SHOPMAP.get(t.dataset.prev);if(!s)return;ON.preview=s;
     if(s.c==="s"||s.c==="g"){applyEq();toast(`${s.name} 미리보기 · 6초 뒤 원래대로 돌아가요`);clearTimeout(ON.pvT);ON.pvT=setTimeout(()=>{if(ON.preview===s){ON.preview=null;applyEq()}},6000);return}
-    if(s.c==="b"){burst(t.closest(".item")||$("#shopBody"),s.k);if(calm())toast("옵션에서 화면 효과를 ‘줄이기’로 해 두어서 반짝임만 보여요")}else demoType(s);return}
-  if(t.id==="tryBurst")return burst(t.closest(".try")||$("#shopBody"),ON.preview&&ON.preview.c==="b"?ON.preview.k:null);
+    if(s.c==="b"){burst(t.closest(".item")||$("#shopBody"),s.k);shopEgg(s.k);if(calm())toast("옵션에서 화면 효과를 ‘줄이기’로 해 두어서 반짝임만 보여요")}else demoType(s);return}
+  if(t.id==="tryBurst"){const k=ON.preview&&ON.preview.c==="b"?ON.preview.k:null;burst(t.closest(".try")||$("#shopBody"),k);shopEgg(k||P.eq.b);return}
   if(t.dataset.del){if(!t.classList.contains("arm")){t.classList.add("arm");t.textContent="정말 삭제";setTimeout(()=>{t.classList.remove("arm");t.textContent="삭제"},3000);return}
     const m=boardM||viewMode();admWipe(t.dataset.del,[m]);return}
 });
@@ -2616,7 +2641,7 @@ function start(data){data=data||{};renderVer();if(SITE)delAfterLoad();
   connect().then(askNick).catch(()=>{ON.state="off";setMode();askNick()})}
 /* 계정 기록을 불러오는 동안 닉네임 창을 바로 띄우지 않는다 (불러오면 그대로 이어서 플레이) */
 let nickWait=0;
-function askNick(){clearTimeout(nickWait);if(!P.nick&&!ON.guest&&$("#nick").hidden)openNick()}
+function askNick(){clearTimeout(nickWait);if(!P.nick&&!ON.guest&&$("#nick").hidden)openNick();else forceRename()}
 try{if(hot&&typeof hot.ready==="function")hot.ready(start);else start(hot&&hot.data)}catch(e){start({})}
 
 }
