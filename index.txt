@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>역사 연표 러쉬 · 주소가 바뀌었어요</title>
+<meta http-equiv="refresh" content="8;url=https://historyrush.github.io/history-rush/">
+<link rel="canonical" href="https://historyrush.github.io/history-rush/">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,"Malgun Gothic",sans-serif;background:#151e38;color:#fffefa}
+.box{max-width:420px;margin:24px;padding:28px;border-radius:16px;background:#1f2a4d;text-align:center;line-height:1.6}
+h1{font-size:22px;margin:0 0 12px}
+a.go{display:inline-block;margin-top:14px;padding:12px 20px;border-radius:10px;background:#e03131;color:#fff;font-weight:700;text-decoration:none}
+.tip{margin-top:16px;font-size:14px;color:#c9cfe0}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>역사 연표 러쉬 주소가 바뀌었어요</h1>
+<p>새 주소로 곧 이동해요 (<span id="s">8</span>초).</p>
+<a class="go" href="https://historyrush.github.io/history-rush/">지금 새 주소로 가기</a>
+<p class="tip">구글로 로그인해 두었던 기록은 새 주소에서 구글 로그인하면 그대로 이어져요.<br>게스트로만 했던 기록은 새 주소로 옮겨지지 않아요.</p>
+</div>
+<script>
+var n=8,el=document.getElementById("s");
+setInterval(function(){n--;if(n>=0)el.textContent=n;if(n===0)location.replace("https://historyrush.github.io/history-rush/")},1000);
+</script>
+</body>
+</html>
